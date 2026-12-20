@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title is the range in the words people search with, then the brand. Under 60 characters. -->
+  <title>Wall-Mounted Air Conditioners and Heat Pumps | Holmvent</title>
+
+  <!-- SEO: the description names the three models, the sizes, where they are made and how to buy. About 150 characters. -->
+  <meta name="description" content="Wall-mounted air conditioners and heat pumps from 2.5 to 7.0 kW, made in Sheffield. Compare the Aero, Linea and Aero Pro, then find an approved installer.">
+
+  <!--
+    SEO: one address for the range. Filtering or sorting adds to the address (?capacity=35) so a
+    choice can be shared, but those addresses show the same page, so they all name this one as
+    canonical and never compete with it.
+  -->
+  <link rel="canonical" href="https://holmvent.example/products/wall-mounted">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Holmvent">
+  <meta property="og:title" content="Wall-mounted air conditioners and heat pumps">
+  <meta property="og:description" content="Three wall-mounted models that cool and heat, from 2.5 to 7.0 kW, made in Sheffield and fitted by approved installers.">
+  <meta property="og:url" content="https://holmvent.example/products/wall-mounted">
+  <meta property="og:image" content="https://holmvent.example/assets/img/aero-hero-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="The Aero indoor unit in white, seen from the front left, on a pale grey background">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E46FF'/%3E%3Cpath d='M9.5 8v16M22.5 8v16' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='M9.5 12.6h13M9.5 16h13M9.5 19.4h13' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+
+  <!-- Every phone number on the page is already a link, so phones are told not to guess at others, such as model codes. -->
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Speed: the three photos of the lineup are the largest things on the first screen, so the browser fetches them before anything else. Each is a few kilobytes. -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w"
+        imagesizes="(min-width: 700px) 32vw, 100vw">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/linea-hero-768.avif 768w, assets/img/linea-hero-1536.avif 1536w"
+        imagesizes="(min-width: 700px) 32vw, 50vw">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/aero-pro-hero-768.avif 768w, assets/img/aero-pro-hero-1536.avif 1536w"
+        imagesizes="(min-width: 700px) 32vw, 50vw">
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main one is fetched early. font-display: swap shows the text at once in a fallback font. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/range.css">
+
+  <!--
+    SEO: structured data for the range, in one graph.
+
+    The page is a CollectionPage: a page whose main job is to list products. Its main entity is an
+    ItemList of every model and size on the page, in the same order, with the same names and the
+    addresses the cards link to. Search engines and AI assistants can read the whole range as a
+    list without working it out from the layout.
+
+    The maker is named by reference to the one organisation node (described in full on the home
+    page), so there is only ever one description of the business. No prices and no ratings: the
+    range does not sell online, and the page never invents either to win a rich result.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://holmvent.example/#organisation",
+        "name": "Holmvent",
+        "url": "https://holmvent.example/",
+        "logo": "https://holmvent.example/assets/img/holmvent-logo.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://holmvent.example/products/wall-mounted#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://holmvent.example/" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://holmvent.example/products" },
+          { "@type": "ListItem", "position": 3, "name": "Wall-mounted", "item": "https://holmvent.example/products/wall-mounted" }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://holmvent.example/products/wall-mounted#webpage",
+        "url": "https://holmvent.example/products/wall-mounted",
+        "name": "Wall-mounted air conditioners and heat pumps",
+        "description": "The Holmvent wall-mounted range: the Aero, Linea and Aero Pro split air conditioners, which cool and heat, in capacities from 2.5 to 7.0 kW, assembled in Sheffield and fitted by approved installers.",
+        "inLanguage": "en-GB",
+        "isPartOf": { "@id": "https://holmvent.example/#website" },
+        "publisher": { "@id": "https://holmvent.example/#organisation" },
+        "breadcrumb": { "@id": "https://holmvent.example/products/wall-mounted#breadcrumb" },
+        "primaryImageOfPage": "https://holmvent.example/assets/img/aero-hero-1536.webp",
+        "mainEntity": {
+          "@type": "ItemList",
+          "@id": "https://holmvent.example/products/wall-mounted#models",
+          "name": "Wall-mounted models",
+          "numberOfItems": 9,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "url": "https://holmvent.example/products/wall-mounted/aero?capacity=25", "name": "Aero 25 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 2, "url": "https://holmvent.example/products/wall-mounted/aero?capacity=35", "name": "Aero 35 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 3, "url": "https://holmvent.example/products/wall-mounted/aero?capacity=50", "name": "Aero 50 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 4, "url": "https://holmvent.example/products/wall-mounted/aero?capacity=70", "name": "Aero 70 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 5, "url": "https://holmvent.example/products/wall-mounted/linea?capacity=25", "name": "Linea 25 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 6, "url": "https://holmvent.example/products/wall-mounted/linea?capacity=35", "name": "Linea 35 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 7, "url": "https://holmvent.example/products/wall-mounted/aero-pro?capacity=25", "name": "Aero Pro 25 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 8, "url": "https://holmvent.example/products/wall-mounted/aero-pro?capacity=35", "name": "Aero Pro 35 wall-mounted air conditioner and heat pump" },
+            { "@type": "ListItem", "position": 9, "url": "https://holmvent.example/products/wall-mounted/aero-pro?capacity=50", "name": "Aero Pro 50 wall-mounted air conditioner and heat pump" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- SEO: the same five questions and answers that are visible lower down the page, word for word. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Which wall-mounted air conditioner is the quietest?", "acceptedAnswer": { "@type": "Answer", "text": "The Linea 25 and the Aero Pro 25 are the quietest, at 18 dB(A) in quiet mode. Every model in the range runs at 28 dB(A) or less in quiet mode, and the larger sizes are a little louder because they move more air." } },
+      { "@type": "Question", "name": "What is the difference between the Aero, the Linea and the Aero Pro?", "acceptedAnswer": { "@type": "Answer", "text": "All three cool and heat, have Wi-Fi built in and carry the same 7-year warranty; they differ in looks, efficiency and filtering. The Aero is our standard model in four sizes, the Linea is a slim, flat-fronted design in two sizes, and the Aero Pro adds an air purifier filter and the highest efficiency in the range, up to SEER 9.1." } },
+      { "@type": "Question", "name": "What size wall-mounted air conditioner do I need?", "acceptedAnswer": { "@type": "Answer", "text": "Choose by the floor area of the room: 2.5 kW for rooms up to 25 m², 3.5 kW for 25 to 35 m², 5.0 kW for 35 to 50 m² and 7.0 kW for 50 to 70 m². High ceilings, large south-facing windows and poor insulation can push a room up a size, so your installer checks the room before quoting. Our guide to which size air conditioner you need shows how to work it out." } },
+      { "@type": "Question", "name": "Do wall-mounted air conditioners heat as well as cool?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, every Holmvent wall-mounted model is an air-to-air heat pump that heats as well as cools. In winter it takes heat from the outdoor air and moves it into the room. It warms the air in the room it is fitted in, not radiators or hot water." } },
+      { "@type": "Question", "name": "How much does a wall-mounted air conditioner cost to fit?", "acceptedAnswer": { "@type": "Answer", "text": "An Aero 25 costs from about £1,800 to buy and fit, and a Linea from about £2,100, depending on the job. Holmvent does not sell direct: an approved installer surveys the room and gives you a written quote for the unit and the fitting. Larger sizes, longer pipe runs and harder access cost more." } }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the range</a>
+
+  <header class="site-header grid">
+    <a class="logo" href="index.html" aria-label="Holmvent home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" fill="#1E46FF"/>
+        <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+        <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+      </svg>
+      <span>Holmvent</span>
+    </a>
+
+    <div class="site-header__bar">
+      <!-- SEO: plain text links to the main parts of the catalogue, in the HTML, on every page. -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="products.html" aria-current="true">Products</a></li>
+          <li><a href="sectors.html">Sectors</a></li>
+          <li><a href="find-an-installer.html">Find an installer</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="trade.html">Trade</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <a class="site-header__link" href="search.html">Search</a>
+        <a class="site-header__phone" href="tel:+441144960723">0114 496 0723</a>
+        <a class="button button--small" href="request-a-quote.html">Request a quote</a>
+        <a class="menu-link" href="#footer-nav" data-menu aria-controls="site-nav">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== First screen ===== -->
+    <div class="r-hero grid">
+      <!-- SEO: the breadcrumb links the range up to the catalogue and the home page. It matches the BreadcrumbList data above. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><span aria-current="page">Wall-mounted</span></li>
+        </ol>
+      </nav>
+
+      <!-- SEO: one H1. It names the range in the words people search with. -->
+      <h1 class="h1">Wall-mounted air conditioners and heat pumps</h1>
+
+      <!-- SEO: two sentences in the HTML, above the products, that say what the range is, the sizes, that every model heats as well as cools, and how it is bought. AI answers lift lines like these. -->
+      <p class="r-hero__intro">Our wall-mounted range is three models of split air conditioner, the Aero, the Linea and the Aero Pro, in capacities from 2.5 to 7.0&nbsp;kW for rooms up to 70&nbsp;m². Every model cools and heats, is assembled in Sheffield and is fitted by our approved installers.</p>
+    </div>
+
+    <!-- SEO: the range in figures, as real text. Each figure says which model it belongs to. -->
+    <section class="r-strip datastrip grid" aria-labelledby="strip-heading">
+      <div class="datastrip__cell r-strip__head">
+        <h2 class="r-strip__title" id="strip-heading">Wall-mounted range in figures</h2>
+        <p class="r-strip__codes">HV-AER, HV-LIN, HV-APR</p>
+      </div>
+      <dl class="datastrip__cell r-strip__cell">
+        <dt>Models in the range</dt>
+        <dd><data class="figure-xl" value="3">3</data><span class="r-strip__note">Aero, Linea and Aero Pro</span></dd>
+      </dl>
+      <dl class="datastrip__cell r-strip__cell r-strip__cell--wide">
+        <dt>Cooling capacity</dt>
+        <dd><span class="figure-xl"><data value="2.5">2.5</data> <span class="r-to">to</span> <data value="7.0">7.0</data></span><span class="unit">kW</span><span class="r-strip__note">in four sizes</span></dd>
+      </dl>
+      <dl class="datastrip__cell r-strip__cell">
+        <dt>Best SEER, cooling</dt>
+        <dd><data class="figure-xl" value="9.1">9.1</data><data class="energy" value="A+++">A+++</data><span class="r-strip__note">Aero Pro 25</span></dd>
+      </dl>
+      <dl class="datastrip__cell r-strip__cell">
+        <dt>Quietest, quiet mode</dt>
+        <dd><data class="figure-xl" value="18">18</data><span class="unit">dB(A)</span><span class="r-strip__note">Linea 25 and Aero Pro 25</span></dd>
+      </dl>
+    </section>
+
+    <!--
+      The lineup: the three wall-mounted models side by side on a blue drawing stage. Each name is a
+      link to its product page.
+      Speed: these photos are on the first screen, so they load straight away. The first is preloaded.
+    -->
+    <div class="r-lineup stage stage--blue stage--grid stage--marked">
+      <div class="r-lineup__row grid">
+        <figure class="r-plate">
+          <div class="r-plate__stage stage stage--grid">
+            <picture>
+              <source type="image/avif" srcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w" sizes="(min-width: 700px) 32vw, 100vw">
+              <source type="image/webp" srcset="assets/img/aero-hero-768.webp 768w, assets/img/aero-hero-1536.webp 1536w" sizes="(min-width: 700px) 32vw, 100vw">
+              <img src="assets/img/aero-hero-1536.webp" width="1536" height="1024" alt="The Aero indoor unit in white, seen from the front left, on a pale grey background" fetchpriority="high" decoding="async">
+            </picture>
+            <span class="r-plate__ref">HV-AER</span>
+          </div>
+          <figcaption class="r-plate__cap">
+            <span class="ref">Fig. 1</span>
+            <a class="r-plate__name" href="aero-wall-mounted-air-conditioner.html">Aero</a>
+            <span class="r-plate__what">Our standard wall unit, in four sizes</span>
+            <dl class="r-plate__data"><div><dt>Capacity</dt><dd>2.5 to 7.0 kW</dd></div><div><dt>Best SEER</dt><dd>8.5</dd></div><div><dt>Quiet mode</dt><dd>from 19 dB(A)</dd></div></dl>
+          </figcaption>
+        </figure>
+        <figure class="r-plate">
+          <div class="r-plate__stage stage stage--grid">
+            <picture>
+              <source type="image/avif" srcset="assets/img/linea-hero-768.avif 768w, assets/img/linea-hero-1536.avif 1536w" sizes="(min-width: 700px) 32vw, 50vw">
+              <source type="image/webp" srcset="assets/img/linea-hero-768.webp 768w, assets/img/linea-hero-1536.webp 1536w" sizes="(min-width: 700px) 32vw, 50vw">
+              <img src="assets/img/linea-hero-1536.webp" width="1536" height="1024" alt="The Linea indoor unit: a slim, flat-fronted white wall unit on a pale grey background" fetchpriority="high" decoding="async">
+            </picture>
+            <span class="r-plate__ref">HV-LIN</span>
+          </div>
+          <figcaption class="r-plate__cap">
+            <span class="ref">Fig. 2</span>
+            <a class="r-plate__name" href="linea-wall-mounted-air-conditioner.html">Linea</a>
+            <span class="r-plate__what">A slim, flat-fronted design, in two sizes</span>
+            <dl class="r-plate__data"><div><dt>Capacity</dt><dd>2.5 and 3.5 kW</dd></div><div><dt>Best SEER</dt><dd>8.8</dd></div><div><dt>Quiet mode</dt><dd>from 18 dB(A)</dd></div></dl>
+          </figcaption>
+        </figure>
+        <figure class="r-plate">
+          <div class="r-plate__stage stage stage--grid">
+            <picture>
+              <source type="image/avif" srcset="assets/img/aero-pro-hero-768.avif 768w, assets/img/aero-pro-hero-1536.avif 1536w" sizes="(min-width: 700px) 32vw, 50vw">
+              <source type="image/webp" srcset="assets/img/aero-pro-hero-768.webp 768w, assets/img/aero-pro-hero-1536.webp 1536w" sizes="(min-width: 700px) 32vw, 50vw">
+              <img src="assets/img/aero-pro-hero-1536.webp" width="1536" height="1024" alt="The Aero Pro indoor unit in white with a dark grey lower trim, on a pale grey background" fetchpriority="high" decoding="async">
+            </picture>
+            <span class="r-plate__ref">HV-APR</span>
+          </div>
+          <figcaption class="r-plate__cap">
+            <span class="ref">Fig. 3</span>
+            <a class="r-plate__name" href="aero-pro-wall-mounted-air-conditioner.html">Aero Pro</a>
+            <span class="r-plate__what">High efficiency, with an air purifier filter</span>
+            <dl class="r-plate__data"><div><dt>Capacity</dt><dd>2.5 to 5.0 kW</dd></div><div><dt>Best SEER</dt><dd>9.1</dd></div><div><dt>Quiet mode</dt><dd>from 18 dB(A)</dd></div></dl>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== The models, with filters ===== -->
+    <section class="section r-models" id="models" aria-labelledby="models-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="models-heading">Wall-mounted models</h2>
+        <p>Every model and size in the range. Narrow the list by capacity, room size, energy class or feature<span class="r-js-only">, or tick up to four products to compare them side by side</span>.</p>
+      </div>
+
+      <div class="r-catalogue grid">
+        <!--
+          SEO: the filters are a real form that sends a GET request, so they work without a script:
+          the form submits and the full list shows. With the script the list filters at once, the
+          count updates and the choice is kept in the address (?capacity=35). Those addresses name
+          the plain range page as canonical, so filtered views are never indexed as pages of their own.
+          Every product is in the HTML whatever the filters say, so search engines always see all nine.
+        -->
+        <form class="r-filters" id="filters" action="wall-mounted.html#models" method="get" data-filters>
+          <button class="r-filters__toggle" type="button" aria-expanded="true" aria-controls="filter-body" hidden data-filter-toggle>Filter and sort</button>
+
+          <div class="r-filters__body" id="filter-body">
+            <p class="r-filters__title">Filter the range</p>
+
+            <fieldset class="r-fs">
+              <legend>Cooling capacity</legend>
+              <div class="r-seg">
+                <label><input type="checkbox" name="capacity" value="25"><span>2.5 kW</span></label>
+                <label><input type="checkbox" name="capacity" value="35"><span>3.5 kW</span></label>
+                <label><input type="checkbox" name="capacity" value="50"><span>5.0 kW</span></label>
+                <label><input type="checkbox" name="capacity" value="70"><span>7.0 kW</span></label>
+              </div>
+            </fieldset>
+
+            <div class="r-fs field">
+              <label for="room">Room size</label>
+              <select id="room" name="room">
+                <option value="">Any room size</option>
+                <option value="25">Up to 25 m²</option>
+                <option value="35">25 to 35 m²</option>
+                <option value="50">35 to 50 m²</option>
+                <option value="70">50 to 70 m²</option>
+              </select>
+              <p class="field__hint">The floor area of the room. <a class="link" href="guides/what-size-air-conditioner.html">How to work it out</a></p>
+            </div>
+
+            <fieldset class="r-fs">
+              <legend>Energy class, cooling</legend>
+              <div class="r-seg" style="--n: 3">
+                <label><input type="radio" name="energy" value="" checked><span>Any</span></label>
+                <label><input type="radio" name="energy" value="A+++"><span>A+++</span></label>
+                <label><input type="radio" name="energy" value="A++"><span>A++</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="r-fs">
+              <legend>Features</legend>
+              <div class="r-fs__checks">
+                <label class="r-check"><input type="checkbox" name="feature" value="purifier"><span>Air purifier filter</span></label>
+                <label class="r-check"><input type="checkbox" name="feature" value="slim"><span>Slim design</span></label>
+              </div>
+            </fieldset>
+
+            <div class="r-filters__actions">
+              <button class="button r-filters__submit" type="submit" data-submit>Show products</button>
+              <a class="link" href="wall-mounted.html#models" data-clear>Clear all</a>
+            </div>
+          </div>
+        </form>
+
+        <div class="r-results">
+          <div class="r-results__bar">
+            <p class="r-count" aria-live="polite"><span data-count>9 products</span></p>
+            <div class="r-sort field">
+              <label for="sort">Sort</label>
+              <!-- The sort sits beside the results but belongs to the same form, through its form attribute. -->
+              <select id="sort" name="sort" form="filters">
+                <option value="model">By model</option>
+                <option value="quiet">Quietest first</option>
+                <option value="seer">Most efficient first</option>
+                <option value="capacity">Smallest capacity first</option>
+              </select>
+            </div>
+          </div>
+
+          <!--
+            SEO: one card per model and size. The name is a link inside a heading, so its words say
+            exactly where it goes, and the key figures are written in the HTML, not drawn in by a script.
+            The order and names match the ItemList data above.
+          -->
+          <ul class="r-grid" role="list" data-results>
+            <li class="r-card" data-product data-name="Aero 25" data-code="HV-AER-25" data-kw="25" data-cooling="2.5" data-seer="8.5" data-energy="A+++" data-quiet="19" data-room="up to 25" data-features="">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-hero-768.webp" srcset="assets/img/aero-hero-768.webp 768w, assets/img/aero-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero 25 indoor unit, a white wall-mounted split unit" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></h3>
+                <p class="r-card__code">HV-AER-25</p>
+              </div>
+              <p class="r-card__design">Our standard wall unit</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="2.5">2.5</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="8.5">8.5</data><data class="energy" value="A+++">A+++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="19">19</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>up to 25 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-AER-25" data-compare><span>Compare<span class="visually-hidden"> the Aero 25</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Aero 35" data-code="HV-AER-35" data-kw="35" data-cooling="3.5" data-seer="8.1" data-energy="A+++" data-quiet="20" data-room="25 to 35" data-features="">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-hero-768.webp" srcset="assets/img/aero-hero-768.webp 768w, assets/img/aero-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero 35 indoor unit, a white wall-mounted split unit" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></h3>
+                <p class="r-card__code">HV-AER-35</p>
+              </div>
+              <p class="r-card__design">Our standard wall unit</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="3.5">3.5</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="8.1">8.1</data><data class="energy" value="A+++">A+++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="20">20</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>25 to 35 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-AER-35" data-compare><span>Compare<span class="visually-hidden"> the Aero 35</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Aero 50" data-code="HV-AER-50" data-kw="50" data-cooling="5.0" data-seer="7.4" data-energy="A++" data-quiet="24" data-room="35 to 50" data-features="">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-hero-768.webp" srcset="assets/img/aero-hero-768.webp 768w, assets/img/aero-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero 50 indoor unit, a white wall-mounted split unit" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></h3>
+                <p class="r-card__code">HV-AER-50</p>
+              </div>
+              <p class="r-card__design">Our standard wall unit</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="5.0">5.0</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="7.4">7.4</data><data class="energy" value="A++">A++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="24">24</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>35 to 50 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-AER-50" data-compare><span>Compare<span class="visually-hidden"> the Aero 50</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Aero 70" data-code="HV-AER-70" data-kw="70" data-cooling="7.0" data-seer="6.8" data-energy="A++" data-quiet="28" data-room="50 to 70" data-features="">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-hero-768.webp" srcset="assets/img/aero-hero-768.webp 768w, assets/img/aero-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero 70 indoor unit, a white wall-mounted split unit" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></h3>
+                <p class="r-card__code">HV-AER-70</p>
+              </div>
+              <p class="r-card__design">Our standard wall unit</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="7.0">7.0</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="6.8">6.8</data><data class="energy" value="A++">A++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="28">28</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>50 to 70 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-AER-70" data-compare><span>Compare<span class="visually-hidden"> the Aero 70</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Linea 25" data-code="HV-LIN-25" data-kw="25" data-cooling="2.5" data-seer="8.8" data-energy="A+++" data-quiet="18" data-room="up to 25" data-features="slim">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/linea-hero-768.avif 768w, assets/img/linea-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/linea-hero-768.webp" srcset="assets/img/linea-hero-768.webp 768w, assets/img/linea-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Linea 25 indoor unit, a slim, flat-fronted white wall unit" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="linea-wall-mounted-air-conditioner.html?capacity=25">Linea 25</a></h3>
+                <p class="r-card__code">HV-LIN-25</p>
+              </div>
+              <p class="r-card__design">Slim design, flat front</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="2.5">2.5</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="8.8">8.8</data><data class="energy" value="A+++">A+++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="18">18</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>up to 25 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-LIN-25" data-compare><span>Compare<span class="visually-hidden"> the Linea 25</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Linea 35" data-code="HV-LIN-35" data-kw="35" data-cooling="3.5" data-seer="8.5" data-energy="A+++" data-quiet="19" data-room="25 to 35" data-features="slim">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/linea-hero-768.avif 768w, assets/img/linea-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/linea-hero-768.webp" srcset="assets/img/linea-hero-768.webp 768w, assets/img/linea-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Linea 35 indoor unit, a slim, flat-fronted white wall unit" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="linea-wall-mounted-air-conditioner.html?capacity=35">Linea 35</a></h3>
+                <p class="r-card__code">HV-LIN-35</p>
+              </div>
+              <p class="r-card__design">Slim design, flat front</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="3.5">3.5</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="8.5">8.5</data><data class="energy" value="A+++">A+++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="19">19</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>25 to 35 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-LIN-35" data-compare><span>Compare<span class="visually-hidden"> the Linea 35</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Aero Pro 25" data-code="HV-APR-25" data-kw="25" data-cooling="2.5" data-seer="9.1" data-energy="A+++" data-quiet="18" data-room="up to 25" data-features="purifier">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-pro-hero-768.avif 768w, assets/img/aero-pro-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-pro-hero-768.webp" srcset="assets/img/aero-pro-hero-768.webp 768w, assets/img/aero-pro-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero Pro 25 indoor unit, white with a dark grey lower trim" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-pro-wall-mounted-air-conditioner.html?capacity=25">Aero Pro 25</a></h3>
+                <p class="r-card__code">HV-APR-25</p>
+              </div>
+              <p class="r-card__design">High efficiency, air purifier filter</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="2.5">2.5</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="9.1">9.1</data><data class="energy" value="A+++">A+++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="18">18</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>up to 25 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-APR-25" data-compare><span>Compare<span class="visually-hidden"> the Aero Pro 25</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Aero Pro 35" data-code="HV-APR-35" data-kw="35" data-cooling="3.5" data-seer="8.8" data-energy="A+++" data-quiet="19" data-room="25 to 35" data-features="purifier">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-pro-hero-768.avif 768w, assets/img/aero-pro-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-pro-hero-768.webp" srcset="assets/img/aero-pro-hero-768.webp 768w, assets/img/aero-pro-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero Pro 35 indoor unit, white with a dark grey lower trim" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-pro-wall-mounted-air-conditioner.html?capacity=35">Aero Pro 35</a></h3>
+                <p class="r-card__code">HV-APR-35</p>
+              </div>
+              <p class="r-card__design">High efficiency, air purifier filter</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="3.5">3.5</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="8.8">8.8</data><data class="energy" value="A+++">A+++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="19">19</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>25 to 35 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-APR-35" data-compare><span>Compare<span class="visually-hidden"> the Aero Pro 35</span></span></label>
+            </li>
+            <li class="r-card" data-product data-name="Aero Pro 50" data-code="HV-APR-50" data-kw="50" data-cooling="5.0" data-seer="7.9" data-energy="A++" data-quiet="22" data-room="35 to 50" data-features="purifier">
+              <div class="r-card__stage">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/aero-pro-hero-768.avif 768w, assets/img/aero-pro-hero-1536.avif 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw">
+                  <img src="assets/img/aero-pro-hero-768.webp" srcset="assets/img/aero-pro-hero-768.webp 768w, assets/img/aero-pro-hero-1536.webp 1536w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 48vw, 40vw" width="1536" height="1024" alt="Aero Pro 50 indoor unit, white with a dark grey lower trim" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="r-card__head">
+                <h3 class="h3"><a class="r-card__link" href="aero-pro-wall-mounted-air-conditioner.html?capacity=50">Aero Pro 50</a></h3>
+                <p class="r-card__code">HV-APR-50</p>
+              </div>
+              <p class="r-card__design">High efficiency, air purifier filter</p>
+              <dl class="r-card__specs">
+                <div><dt>Cooling</dt><dd><data value="5.0">5.0</data> kW</dd></div>
+                <div><dt>SEER</dt><dd><data value="7.9">7.9</data><data class="energy" value="A++">A++</data></dd></div>
+                <div><dt>Quiet mode</dt><dd><data value="22">22</data> dB(A)</dd></div>
+                <div><dt>Room size</dt><dd>35 to 50 m²</dd></div>
+              </dl>
+              <label class="r-check r-card__compare"><input type="checkbox" value="HV-APR-50" data-compare><span>Compare<span class="visually-hidden"> the Aero Pro 50</span></span></label>
+            </li>
+          </ul>
+
+          <p class="r-empty" hidden data-empty>No model matches all of these filters. No model has both an air purifier filter and the slim design, for example. <a class="link" href="wall-mounted.html#models" data-clear>Clear the filters</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Compare ===== -->
+    <!--
+      SEO: the comparison is a real HTML table with a caption, column headers and row headers, so
+      search engines and AI assistants can read each figure against its model. Without the script
+      it compares the three models at 3.5 kW. With it, ticking two to four products above and
+      choosing Compare rebuilds this table for those products.
+    -->
+    <section class="section r-compare" id="compare" aria-labelledby="compare-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="compare-heading" tabindex="-1">Compare the <span class="nowrap">wall-mounted</span> models</h2>
+        <div>
+          <p data-compare-intro>The three models at 3.5&nbsp;kW, side by side.</p>
+          <p>Blue marks the best figure in a row where one is better: the highest SEER and the lowest sound.<span class="r-js-only"> Tick up to four products above to compare your own choice.</span></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="spec-wrap r-compare__wrap" tabindex="0" role="region" aria-labelledby="compare-caption" data-compare-table>
+          <table class="spec r-ctable">
+            <caption id="compare-caption">The Aero 35, Linea 35 and Aero Pro 35 compared at 3.5 kW</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Specification</span></th>
+                <th scope="col">Aero 35<span class="mono">HV-AER-35</span></th>
+                <th scope="col">Linea 35<span class="mono">HV-LIN-35</span></th>
+                <th scope="col">Aero Pro 35<span class="mono">HV-APR-35</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group"><th scope="rowgroup">Performance</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Cooling capacity</th><td>3.5 kW</td><td>3.5 kW</td><td>3.5 kW</td></tr>
+              <tr><th scope="row">SEER, cooling (energy class)</th><td>8.1<span class="energy">A+++</span></td><td>8.5<span class="energy">A+++</span></td><td class="is-best">8.8<span class="energy">A+++</span><span class="visually-hidden"> (best)</span></td></tr>
+              <tr><th scope="row">Indoor unit, quiet mode</th><td>20 dB(A)</td><td class="is-best">19 dB(A)<span class="visually-hidden"> (best)</span></td><td class="is-best">19 dB(A)<span class="visually-hidden"> (best)</span></td></tr>
+              <tr><th scope="row">Suggested room size</th><td>25 to 35 m²</td><td>25 to 35 m²</td><td>25 to 35 m²</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup">Design and features</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Slim, flat-front design</th><td>No</td><td>Yes</td><td>No</td></tr>
+              <tr><th scope="row">Air purifier filter</th><td>No</td><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">Heats as well as cools</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Wi-Fi, app and voice control</th><td>Built in</td><td>Built in</td><td>Built in</td></tr>
+              <tr><th scope="row">Warranty, parts and labour</th><td>7 years</td><td>7 years</td><td>7 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Buying guide ===== -->
+    <!-- SEO: helpful words under the products that answer what people ask before they choose, with a link to the full sizing guide. -->
+    <section class="section section--paper r-guide" aria-labelledby="guide-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="guide-heading">How to choose a <span class="nowrap">wall-mounted</span> air conditioner</h2>
+        <p>Three things decide it: the size of the room, how quiet it needs to be and how much it costs to run. Your installer checks all three at the survey.</p>
+      </div>
+
+      <div class="grid">
+        <!-- The sizing rule drawn as a scale. Every label is text, so it reads the same without the drawing. -->
+        <figure class="r-scale" aria-labelledby="scale-caption">
+          <ol class="r-scale__bands" role="list">
+            <li style="--w: 25"><span class="r-scale__kw">2.5 kW</span><span class="r-scale__room">up to 25 m²</span></li>
+            <li style="--w: 10"><span class="r-scale__kw">3.5 kW</span><span class="r-scale__room">25 to 35 m²</span></li>
+            <li style="--w: 15"><span class="r-scale__kw">5.0 kW</span><span class="r-scale__room">35 to 50 m²</span></li>
+            <li style="--w: 20"><span class="r-scale__kw">7.0 kW</span><span class="r-scale__room">50 to 70 m²</span></li>
+          </ol>
+          <div class="r-scale__axis" aria-hidden="true">
+            <span style="--at: 0">0</span>
+            <span style="--at: 25">25</span>
+            <span style="--at: 35">35</span>
+            <span style="--at: 50">50</span>
+            <span style="--at: 70">70 m²</span>
+          </div>
+          <figcaption id="scale-caption"><span class="ref">Fig. 4</span><span>Suggested cooling capacity by the floor area of the room</span></figcaption>
+        </figure>
+
+        <div class="r-guide__step">
+          <p class="r-guide__num">01</p>
+          <h3 class="h3">Size it by the room</h3>
+          <p>Choose the capacity by the floor area of the room, as on the scale above. High ceilings, large south-facing windows and poor insulation can push a room up a size. Our guide to <a class="link" href="guides/what-size-air-conditioner.html">which size air conditioner you need</a> shows how to work it out.</p>
+          <p class="r-guide__figure"><span class="figure-xl">4</span><span class="small">sizes, from 2.5 to 7.0 kW</span></p>
+        </div>
+        <div class="r-guide__step">
+          <p class="r-guide__num">02</p>
+          <h3 class="h3">Check the quiet mode figure</h3>
+          <p>Quiet mode is the indoor unit on its lowest fan speed, the setting it runs at overnight. For a bedroom, look for 20&nbsp;dB(A) or less. Every model here runs at 28&nbsp;dB(A) or less in quiet mode.</p>
+          <p class="r-guide__figure"><span class="figure-xl">18<span class="unit">dB(A)</span></span><span class="small">Linea 25 and Aero Pro 25</span></p>
+        </div>
+        <div class="r-guide__step">
+          <p class="r-guide__num">03</p>
+          <h3 class="h3">Compare the efficiency</h3>
+          <p>SEER is the seasonal efficiency in cooling: how much cooling you get for each unit of electricity over a summer. The higher it is, the less the unit costs to run. Every model here is A++ or A+++ on its ErP energy label.</p>
+          <p class="r-guide__figure"><span class="figure-xl">9.1</span><span class="small">SEER, Aero Pro 25 (A+++)</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Other ranges ===== -->
+    <!-- SEO: links across to the other ranges, with the range name as the link text, so search engines learn how the catalogue fits together. -->
+    <section class="section r-others" aria-labelledby="others-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="others-heading">Other Holmvent ranges</h2>
+        <p>When a unit high on the wall does not suit the room, one of these will. The same approved installers fit every range.</p>
+      </div>
+
+      <div class="grid">
+        <ul class="r-others__list" role="list">
+          <li class="r-other">
+            <div class="r-other__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/terra-hero-768.avif 768w, assets/img/terra-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/terra-hero-768.webp" srcset="assets/img/terra-hero-768.webp 768w, assets/img/terra-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Terra floor-standing console on a pale grey background" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="r-other__link" href="floor-standing-consoles.html">Floor-standing consoles</a></h3>
+            <p class="r-other__data">Terra, 2.5 and 3.5 kW</p>
+            <p>Low on the wall, under a window or in a loft room where there is no space up high.</p>
+          </li>
+          <li class="r-other">
+            <div class="r-other__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/quad-hero-768.avif 768w, assets/img/quad-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/quad-hero-768.webp" srcset="assets/img/quad-hero-768.webp 768w, assets/img/quad-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Quad ceiling cassette seen from below at an angle" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="r-other__link" href="ceiling-cassettes.html">Ceiling cassettes</a></h3>
+            <p class="r-other__data">Quad, 3.5 to 10.0 kW</p>
+            <p>Flush in a suspended ceiling, blowing four ways, for open-plan offices and shops.</p>
+          </li>
+          <li class="r-other">
+            <div class="r-other__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/duct-hero-768.avif 768w, assets/img/duct-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/duct-hero-768.webp" srcset="assets/img/duct-hero-768.webp 768w, assets/img/duct-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Duct ducted unit, a long flat metal box" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="r-other__link" href="ducted-units.html">Ducted units</a></h3>
+            <p class="r-other__data">Duct, 5.0 to 12.5 kW</p>
+            <p>Hidden above the ceiling with only the grilles on show, for hotels, offices and homes.</p>
+          </li>
+          <li class="r-other">
+            <div class="r-other__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/multi-hero-768.avif 768w, assets/img/multi-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/multi-hero-768.webp" srcset="assets/img/multi-hero-768.webp 768w, assets/img/multi-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Multi 3 outdoor unit, a wide white unit with two fans" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="r-other__link" href="multi-split-systems.html">Multi-split systems</a></h3>
+            <p class="r-other__data">Multi 2 and Multi 3</p>
+            <p>One outdoor unit for two or three indoor units, for a home or office with more than one room to do.</p>
+          </li>
+        </ul>
+        <p class="r-others__more">Also in the catalogue: <a class="link" href="outdoor-units.html">outdoor units</a> and <a class="link" href="controls-and-accessories.html">controls and accessories</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== Questions ===== -->
+    <!-- SEO: the questions people ask about the whole range, each answered in its first sentence. Matches the FAQ data in the head word for word. -->
+    <section class="section r-faq" aria-labelledby="faq-heading">
+      <div class="r-faq__grid grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="r-faq__side">
+          <h2 class="h2" id="faq-heading">Wall-mounted questions</h2>
+          <p>Anything else, call us on <a class="link" href="tel:+441144960723">0114 496 0723</a>, Monday to Friday, 8am to 5.30pm. Installers, choose option 2 for technical support.</p>
+        </div>
+        <div class="qa-list r-faq__list">
+          <details class="qa">
+            <summary><h3 class="h3">Which wall-mounted air conditioner is the quietest?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>The Linea 25 and the Aero Pro 25 are the quietest, at 18 dB(A) in quiet mode. Every model in the range runs at 28 dB(A) or less in quiet mode, and the larger sizes are a little louder because they move more air.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">What is the difference between the Aero, the Linea and the Aero Pro?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>All three cool and heat, have Wi-Fi built in and carry the same 7-year warranty; they differ in looks, efficiency and filtering. The Aero is our standard model in four sizes, the Linea is a slim, flat-fronted design in two sizes, and the Aero Pro adds an air purifier filter and the highest efficiency in the range, up to SEER 9.1.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">What size wall-mounted air conditioner do I need?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Choose by the floor area of the room: 2.5 kW for rooms up to 25 m², 3.5 kW for 25 to 35 m², 5.0 kW for 35 to 50 m² and 7.0 kW for 50 to 70 m². High ceilings, large south-facing windows and poor insulation can push a room up a size, so your installer checks the room before quoting. Our guide to <a href="guides/what-size-air-conditioner.html">which size air conditioner you need</a> shows how to work it out.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">Do wall-mounted air conditioners heat as well as cool?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Yes, every Holmvent wall-mounted model is an air-to-air heat pump that heats as well as cools. In winter it takes heat from the outdoor air and moves it into the room. It warms the air in the room it is fitted in, not radiators or hot water.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">How much does a wall-mounted air conditioner cost to fit?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>An Aero 25 costs from about £1,800 to buy and fit, and a Linea from about £2,100, depending on the job. Holmvent does not sell direct: an approved installer surveys the room and gives you a written quote for the unit and the fitting. Larger sizes, longer pipe runs and harder access cost more.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Find an installer ===== -->
+    <!--
+      B2B: how to buy, said plainly. Holmvent sells through approved installers, so the range ends
+      with a real GET form that opens the installer finder with the postcode filled in.
+    -->
+    <section class="band-blue r-installer" id="find-an-installer" aria-labelledby="installer-heading" data-buybar-hide>
+      <div class="r-installer__grid grid grid--ruled">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="r-installer__text">
+          <h2 class="h2" id="installer-heading">Find an approved installer for a <span class="nowrap">wall-mounted</span> unit</h2>
+          <p class="lead">We sell every wall-mounted model through approved installers. Yours surveys the room, recommends the model and size, fits both units and registers your <span class="nowrap">7-year</span> warranty.</p>
+        </div>
+
+        <form class="r-installer__form" action="find-an-installer.html" method="get">
+          <div class="field">
+            <label for="installer-postcode">Your postcode</label>
+            <div class="r-installer__row">
+              <input id="installer-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" required>
+              <button class="button button--white" type="submit">Find an installer</button>
+            </div>
+          </div>
+          <p class="r-installer__more">Prefer us to pass your details on? <a href="request-a-quote.html">Request a quote</a> and an approved installer near you will call. Installers: <a href="trade.html">open a trade account</a>.</p>
+        </form>
+
+        <div class="r-installer__stat stat">
+          <p class="stat__figure">640</p>
+          <p class="stat__what">approved installers across the UK and Ireland</p>
+        </div>
+        <div class="r-installer__stat r-installer__stat--b stat">
+          <p class="stat__figure">7<span class="unit">years</span></p>
+          <p class="stat__what">parts and labour warranty, fitted and registered by an approved installer</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEO: the company's name, address and phone as plain text, the same on every page and in the Organization data. -->
+  <footer class="footer grid">
+    <div class="footer__firm">
+      <a class="logo" href="index.html" aria-label="Holmvent home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" fill="#1E46FF"/>
+          <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+          <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+        </svg>
+        <span>Holmvent</span>
+      </a>
+      <p class="footer__about">Air conditioning and air-to-air heat pumps, designed in the UK and assembled in Sheffield since 1996.</p>
+      <address>Holmvent<br>Holmvent Works, Calder Way<br>Sheffield S9 4HV</address>
+      <a class="footer__phone" href="tel:+441144960723">0114 496 0723</a>
+      <p class="footer__hours">Monday to Friday, 8am to 5.30pm. Technical support for installers on the same number, option 2. <a href="mailto:sales@holmvent.example">sales@holmvent.example</a></p>
+    </div>
+
+    <nav id="footer-nav" aria-labelledby="footer-products">
+      <h2 id="footer-products">Products</h2>
+      <ul role="list">
+        <li><a href="wall-mounted.html">Wall-mounted</a></li>
+        <li><a href="floor-standing-consoles.html">Floor-standing consoles</a></li>
+        <li><a href="ceiling-cassettes.html">Ceiling cassettes</a></li>
+        <li><a href="ducted-units.html">Ducted units</a></li>
+        <li><a href="multi-split-systems.html">Multi-split systems</a></li>
+        <li><a href="outdoor-units.html">Outdoor units</a></li>
+        <li><a href="controls-and-accessories.html">Controls and accessories</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-support">
+      <h2 id="footer-support">Support</h2>
+      <ul role="list">
+        <li><a href="find-an-installer.html">Find an installer</a></li>
+        <li><a href="request-a-quote.html">Request a quote</a></li>
+        <li><a href="guides/what-size-air-conditioner.html">Sizing guide</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="warranty.html">Warranty</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-trade">
+      <h2 id="footer-trade">Trade</h2>
+      <ul role="list">
+        <li><a href="trade.html">Open a trade account</a></li>
+        <li><a href="technical-support.html">Technical support</a></li>
+        <li><a href="downloads.html">CAD and BIM library</a></li>
+        <li><a href="approved-installers.html">Become an approved installer</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-company">
+      <h2 id="footer-company">Company</h2>
+      <ul role="list">
+        <li><a href="about.html">About Holmvent</a></li>
+        <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__legal">
+      <p>© 2026 Holmvent. Designed in the UK, assembled in Sheffield.</p>
+      <ul role="list">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!--
+    The compare bar. It only appears once the script is running and a product is ticked, so it is
+    hidden in the HTML. It names what is chosen and opens the comparison table above.
+  -->
+  <div class="r-comparebar" role="region" aria-label="Compare products" hidden data-compare-bar>
+    <div class="r-comparebar__inner grid">
+      <p class="r-comparebar__count" aria-live="polite" data-compare-count>0 of 4 chosen</p>
+      <ul class="r-comparebar__list" role="list" data-compare-list></ul>
+      <div class="r-comparebar__actions">
+        <button class="button button--white" type="button" data-compare-go>Compare</button>
+        <button class="button r-button--clear" type="button" data-compare-clear>Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B: on a phone, the two next steps stay in reach. The script hides the bar while the installer search is on screen. -->
+  <div class="buybar sticky-buy" data-buybar>
+    <a class="button" href="request-a-quote.html">Request a quote</a>
+    <a class="button button--ink" href="find-an-installer.html">Find an installer</a>
+  </div>
+
+  <!-- Speed: two small scripts, loaded after the page has been read. The page works without them. -->
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/range.js" defer></script>
+</body>
+</html>

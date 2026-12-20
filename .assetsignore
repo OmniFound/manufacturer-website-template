@@ -1,0 +1,11 @@
+# Files Cloudflare Workers leaves off the website.
+.git
+/.github
+/.nojekyll
+/.vercelignore
+.DS_Store
+node_modules
+wrangler.*
+/package.json
+/*.md
+/LICENCE.txt

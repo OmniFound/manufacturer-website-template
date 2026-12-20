@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Holmvent: find an installer. Only what this page needs; everything shared
+   is in site.css.
+
+   1. First screen: the search and the blue count
+   2. Results: filters, the list of installers, the map
+   3. Nothing found
+   4. What an approved installer does: the dimension chain
+   5. Are you an installer? The blue band
+   6. Questions
+   7. Motion
+   8. Small screens
+   ========================================================================== */
+
+/* Parts the script shows and hides keep their hidden state, whatever display they have. */
+.f-filters[hidden], .f-results__body[hidden], .f-results__empty[hidden], .f-map[hidden], .f-none[hidden] { display: none; }
+
+/* 1. First screen --------------------------------------------------------- */
+
+.f-hero { align-items: stretch; }
+
+.f-hero__text {
+  grid-column: 1 / span 7;
+  display: flex; flex-direction: column;
+  padding-block: 1.5rem clamp(2.5rem, 1.8rem + 2vw, 4rem);
+}
+.f-hero__text .h1 { margin-top: clamp(1.5rem, 0.8rem + 1.8vw, 2.25rem); max-width: 12em; }
+.f-hero__lead { margin-top: 1.1rem; max-width: 42ch; }
+
+/* The search: one big field and its button, on a strong rule. Mono, because a postcode is data. */
+.f-search { margin-top: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); max-width: 46rem; }
+.f-search__label { display: block; padding-top: 1.1rem; margin-bottom: 0.8rem; border-top: 2px solid var(--ink); font-size: 1rem; font-weight: 600; }
+.f-search__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.f-search__row input {
+  width: 100%; min-width: 0; min-height: 4.75rem; padding: 0.8rem 1.25rem;
+  border: 2px solid var(--ink); border-right: 0; background: var(--white); color: var(--ink);
+  font-family: var(--mono); font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.8rem); font-weight: 500; letter-spacing: -0.03em;
+}
+.f-search__row input:focus-visible { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.f-search__go { min-height: 4.75rem; padding-inline: clamp(1.25rem, 1rem + 1vw, 2rem); font-size: 1.1rem; }
+.f-search__hint { margin-top: 0.8rem; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* The two other ways in, ruled cells at the foot of the column. */
+.f-routes { margin-top: auto; padding-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); max-width: 46rem; }
+.f-routes p { padding-top: 0.9rem; border-top: 1px solid var(--hair); font-size: var(--fs-small); color: var(--ink-2); }
+.f-routes strong { display: block; margin-bottom: 0.3rem; color: var(--ink); font-weight: 600; }
+.f-routes__phone { display: block; font-family: var(--mono); font-size: 1.45rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); text-decoration: none; }
+.f-routes__phone:hover { text-decoration: underline; }
+
+/* The blue field: the count as a figure, and one square for each installer. It runs off the right edge. */
+.f-hero__count {
+  grid-column: 8 / -1;
+  margin-right: calc(var(--gutter) * -1);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: clamp(2.5rem, 2rem + 2vw, 3.75rem) clamp(1.5rem, 1rem + 2vw, 3rem) 4.25rem;
+}
+.f-count { position: relative; z-index: 2; display: grid; gap: 0.9rem; }
+.f-count__figure {
+  font-family: var(--mono); font-weight: 500;
+  font-size: clamp(5rem, 2.6rem + 6.6vw, 10.5rem); line-height: 0.82; letter-spacing: -0.07em;
+}
+.f-count__what { max-width: 17ch; font-size: var(--fs-lead); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; }
+.f-count__matrix { position: relative; z-index: 2; width: 100%; height: auto; }
+.f-hero__count .fig-label { top: auto; bottom: 1.5rem; }
+
+/* 2. Results -------------------------------------------------------------- */
+
+.f-results__bar { row-gap: 1rem; margin-bottom: 1.75rem; }
+
+/* Filters: square chips that tick, and the shared segmented bar. Only shown when the script runs. */
+html:not(.js) .f-filters { display: none; }
+.f-filters {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 2.5rem;
+  padding: 1.25rem 0 1.4rem;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair);
+}
+.f-filter legend, .f-filter.selector legend { margin-bottom: 0.6rem; font-size: var(--fs-small); color: var(--ink-2); }
+.f-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.f-chip { position: relative; display: inline-flex; cursor: pointer; }
+.f-chip input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.f-chip span {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  min-height: 2.75rem; padding: 0.4rem 0.9rem;
+  border: 1px solid var(--ink); background: var(--white);
+  font-size: 0.95rem; font-weight: 500; white-space: nowrap;
+}
+/* A square box that fills when ticked. */
+.f-chip span::before { content: ""; flex: none; width: 0.75rem; height: 0.75rem; border: 1px solid currentColor; }
+.f-chip:hover span { background: var(--paper); }
+.f-chip input:checked + span { border-color: var(--blue); background: var(--blue); color: var(--on-blue); }
+.f-chip input:checked + span::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--blue); }
+.f-chip input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+.f-filter--for { min-width: min(100%, 22rem); }
+.f-filter--for .selector__face { min-height: 2.75rem; padding: 0.4rem 0.9rem; justify-content: center; }
+
+.f-results__status { grid-column: 1 / -1; font-family: var(--mono); font-size: var(--fs-small); color: var(--ink-2); }
+
+.f-results__body { align-items: start; }
+.f-results__col { grid-column: 1 / span 7; }
+
+/* One installer a row, numbered to match its pin on the map. */
+.f-results__list { border-top: 2px solid var(--ink); }
+.result {
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; column-gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  padding: 1.6rem 0 1.7rem;
+  border-bottom: 1px solid var(--hair);
+}
+/* The highlight runs a little past the text on both sides. */
+.result.is-on { background: var(--paper); box-shadow: -0.9rem 0 0 var(--paper), 0.9rem 0 0 var(--paper); }
+.result__pin {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  background: var(--blue); color: var(--on-blue);
+  font-family: var(--mono); font-size: 0.9rem; font-weight: 600;
+}
+.result.is-on .result__pin { background: var(--ink); }
+.result__name { font-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.45rem); }
+.result__where { margin-top: 0.25rem; color: var(--ink-2); }
+.result__fits { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+.result__fits li { padding: 0.22rem 0.5rem; border: 1px solid var(--ink); font-family: var(--mono); font-size: var(--fs-micro); line-height: 1.3; }
+.result__facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 0.9rem; font-size: var(--fs-small); }
+.result__facts div { display: flex; gap: 0.45rem; }
+.result__facts dt { color: var(--ink-2); }
+.result__facts dd { font-weight: 500; }
+.result__facts .mono { font-weight: 500; }
+.result__contact { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; text-align: right; }
+.result__distance { font-family: var(--mono); font-weight: 500; font-size: clamp(1.9rem, 1.4rem + 1.3vw, 2.7rem); line-height: 1; letter-spacing: -0.055em; white-space: nowrap; }
+.result__distance .unit { margin-left: 0.3em; font-size: 0.38em; letter-spacing: 0; }
+.result__phone { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--mono); font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.result__phone:hover { text-decoration: underline; }
+
+.f-results__empty { display: grid; justify-items: start; gap: 1rem; padding-top: 1.75rem; border-top: 2px solid var(--ink); }
+.f-results__empty p:not(.h3) { max-width: 52ch; color: var(--ink-2); }
+
+/*
+  The map: a schematic drawing on a grey stage, not map tiles. The searched place is in the middle,
+  rings mark the distances and each numbered pin matches the list. It stays beside the list as it scrolls.
+*/
+.f-map {
+  grid-column: 8 / -1;
+  position: sticky; top: 1.25rem;
+  aspect-ratio: 1;
+  margin-right: calc(var(--gutter) * -1);
+  padding: 3.75rem 1.5rem 2rem;
+}
+.f-map__plot { position: relative; z-index: 2; width: 100%; height: 100%; }
+.f-map__svg { width: 100%; height: 100%; color: var(--ink); --ln-w: 2; --ln-fine: 1.1; }
+.f-map__ring { opacity: 0.6; }
+/* Inside the outer ring the stage turns white, so the area searched reads as one clean disc. */
+.f-map__scope { fill: var(--white); }
+.f-map__axis { stroke-dasharray: 3 7; opacity: 0.55; }
+.f-map__north { stroke-width: 1.6; }
+.f-map__svg text { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.f-map__ring-label, .f-map__centre-label, .f-map__reach-label {
+  font-size: 15px; font-weight: 500; fill: var(--ink-2);
+  paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round;
+}
+.f-map__centre-label { font-size: 16px; font-weight: 600; fill: var(--ink); }
+.f-map__centre { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+.f-map__pin { cursor: pointer; }
+.f-map__pin rect { fill: var(--blue); stroke: var(--paper); stroke-width: 3; }
+.f-map__pin text { fill: var(--on-blue); font-size: 17px; font-weight: 600; text-anchor: middle; }
+.f-map__pin.is-on rect { fill: var(--ink); transform: scale(1.16); }
+/* The line from the centre to the installer you point at, with its distance. */
+.f-map__reach { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.f-map__reach.is-drawn { stroke-dashoffset: 0; }
+.f-map__reach-label { font-size: 16px; font-weight: 600; fill: var(--ink); }
+
+/* 3. Nothing found -------------------------------------------------------- */
+
+.f-none {
+  grid-column: 1 / span 8;
+  display: grid; justify-items: start; gap: 1.25rem;
+  padding-top: 1.75rem; border-top: 2px solid var(--ink);
+}
+.f-none__title { font-size: var(--fs-h3); max-width: 30ch; }
+.f-none p:not(.f-none__title) { max-width: 58ch; color: var(--ink-2); }
+.f-none__note { font-size: var(--fs-small); }
+
+/* 4. What an approved installer does -------------------------------------- */
+
+/* The band is a drawing sheet: grey, with the measurement grid's strong lines on the twelve columns. */
+.f-work.stage--grid::after {
+  background-image:
+    linear-gradient(to right, var(--grid-ink-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-ink-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px);
+  background-size: calc((100% - var(--gutter) * 2 + var(--gap)) / 12) 100%, 100% 120px, 24px 24px, 24px 24px;
+  background-position: calc(var(--gutter) - var(--gap) / 2) 0, 0 -1px, -1px -1px, -1px -1px;
+}
+
+/*
+  The five steps hang from one line, like a chain of dimensions on a drawing:
+  a tick and an extension line where each step starts, and one at the far end.
+*/
+.f-steps { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gap); }
+.f-steps::before { content: ""; position: absolute; top: 0.75rem; left: 0; right: 0; height: 2px; background: var(--ink); }
+.f-steps::after, .f-step::before {
+  content: ""; position: absolute; top: 0; width: 1px; height: 2rem; background: var(--ink);
+}
+.f-steps::after { right: 0; }
+.f-step { position: relative; display: flex; flex-direction: column; gap: 0.7rem; padding: 2.75rem clamp(0.5rem, 1.5vw, 1.5rem) 0 0; }
+.f-step::before { left: 0; }
+/* The tick: a short slash across the line, as on the product drawings. */
+.f-step::after {
+  content: ""; position: absolute; top: calc(0.75rem - 0.55rem + 1px); left: -0.55rem; width: 1.1rem; height: 1.1rem;
+  background: linear-gradient(to top right, transparent calc(50% - 1.2px), var(--ink) calc(50% - 1.2px), var(--ink) calc(50% + 1.2px), transparent calc(50% + 1.2px));
+}
+.f-step__num { font-family: var(--mono); font-size: clamp(2.1rem, 1.6rem + 1.6vw, 3.2rem); font-weight: 500; line-height: 1; letter-spacing: -0.06em; color: var(--blue); }
+.f-step .h3 { margin-top: 0.4rem; }
+.f-step p:not(.f-step__num) { font-size: var(--fs-small); color: var(--ink-2); max-width: 32ch; }
+
+/* 5. Are you an installer? ------------------------------------------------ */
+
+.f-trade__grid { align-items: stretch; }
+.f-trade__body {
+  grid-column: 1 / span 6;
+  display: grid; gap: 1.75rem; align-content: start;
+  padding-block: var(--section);
+}
+.f-trade__body .h2 { padding-top: clamp(1rem, 0.7rem + 1vw, 1.75rem); border-top: 1px solid var(--white); }
+.f-trade__body .lead { max-width: 44ch; }
+.f-trade__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.f-trade__stats .stat { padding-top: 1rem; border-top: 1px solid var(--hair-on-blue); }
+.f-trade__list { border-top: 1px solid var(--hair-on-blue); }
+.f-trade__list li { padding: 0.75rem 0; border-bottom: 1px solid var(--hair-on-blue); font-size: var(--fs-small); max-width: 60ch; }
+.f-trade__more { font-size: var(--fs-small); }
+.f-trade__more a { font-weight: 600; }
+.f-trade__photo { grid-column: 8 / -1; position: relative; min-height: 26rem; margin-right: calc(var(--gutter) * -1); background: var(--paper); }
+.f-trade__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+
+/* 6. Questions ------------------------------------------------------------ */
+
+.f-faq__side { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 2rem; padding-right: 2rem; }
+/* A small blue block with the number to call, set as data. */
+.f-faq__call { display: grid; gap: 0.4rem; justify-items: start; padding: 1.4rem 1.5rem 1.5rem; background: var(--blue); color: var(--on-blue); }
+.f-faq__call p { font-size: var(--fs-small); }
+.f-faq__phone { font-family: var(--mono); font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.2rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.1; text-decoration: none; color: var(--on-blue); }
+.f-faq__phone:hover { text-decoration: underline; }
+.f-faq__call :focus-visible { outline-color: var(--white); }
+.f-faq__hours { color: var(--on-blue-2); }
+.f-faq .qa-list { grid-column: 5 / -1; border-top: 0; }
+
+/* 7. Motion --------------------------------------------------------------- */
+
+/* One piece of motion: the line from the centre to an installer draws in. Nothing moves with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .f-chip span, .result, .result__pin, .f-map__pin rect { transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease, color var(--t-ui) ease, fill var(--t-ui) ease, box-shadow var(--t-ui) ease; }
+  .f-map__reach.is-drawn { transition: stroke-dashoffset 380ms var(--ease); }
+}
+
+/* 8. Small screens -------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .f-steps { column-gap: 1rem; }
+}
+
+@media (max-width: 1099px) {
+  .f-results__col { grid-column: 1 / span 7; }
+  .f-map { padding: 2.75rem 1rem 2.25rem; }
+  .f-trade__body { grid-column: 1 / span 7; }
+  .f-faq__side { grid-column: 1 / -1; padding-right: 0; margin-bottom: 2rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .f-faq .qa-list { grid-column: 1 / -1; }
+}
+
+@media (max-width: 899px) {
+  /* One column: the search, then the blue count across the full width. */
+  .f-hero__text { grid-column: 1 / -1; padding-bottom: 2.25rem; }
+  .f-hero__count {
+    grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: end; gap: 1.5rem;
+    padding: 3rem var(--gutter) 4rem;
+  }
+
+  /* The map comes above the list, no longer pinned. */
+  .f-results__col { grid-column: 1 / -1; }
+  .f-map { grid-column: 1 / -1; grid-row: 1; position: relative; top: auto; aspect-ratio: 5 / 4; margin: 0 calc(var(--gutter) * -1) 2rem; padding: 3.5rem var(--gutter) 1.5rem; }
+
+  /* The steps stand in a column, hanging from a line down the left. */
+  .f-steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .f-steps::before { top: 0; bottom: 0; left: 0.75rem; right: auto; width: 2px; height: auto; }
+  .f-steps::after { top: auto; bottom: 0; left: 0; right: auto; width: 2rem; height: 1px; }
+  .f-step { padding: 0 0 2.25rem 3rem; }
+  .f-step::before { top: 0; left: 0; width: 2rem; height: 1px; }
+  .f-step::after { top: -0.55rem; left: calc(0.75rem - 0.55rem + 1px); }
+  .f-step p:not(.f-step__num) { max-width: 52ch; }
+
+  .f-trade__body { grid-column: 1 / -1; padding-block: var(--section) 2.5rem; }
+  .f-trade__photo { grid-column: 1 / -1; grid-row: 2; min-height: 0; aspect-ratio: 3 / 2; margin-inline: calc(var(--gutter) * -1); }
+}
+
+@media (max-width: 699px) {
+  .f-hero__text { padding-top: 1rem; }
+  .f-hero__text .h1 { margin-top: 1.25rem; }
+  .f-search { padding-top: 1.75rem; }
+  .f-search__row { grid-template-columns: minmax(0, 1fr); }
+  .f-search__row input { min-height: 4rem; border-right: 2px solid var(--ink); }
+  .f-search__go { min-height: 3.5rem; margin-top: 0.5rem; }
+
+  .f-hero__count { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-top: 2.5rem; }
+  .f-hero__count .fig-label { bottom: 1.1rem; }
+
+  .f-filters { gap: 1.1rem; }
+  .f-chip span { min-height: 2.6rem; padding-inline: 0.7rem; font-size: 0.9rem; }
+  .f-filter--for { width: 100%; }
+
+  .result { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.9rem; }
+  .result__pin { width: 2.25rem; height: 2.25rem; font-size: 0.85rem; }
+  .result__contact {
+    grid-column: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem 1rem;
+    margin-top: 1.1rem; text-align: left;
+  }
+  .result__distance { font-size: 1.9rem; }
+  .result__phone { justify-self: end; }
+  .result__contact .button { grid-column: 1 / -1; width: 100%; }
+  .result.is-on { box-shadow: -0.5rem 0 0 var(--paper), 0.5rem 0 0 var(--paper); }
+
+  .f-map { aspect-ratio: auto; padding: 4.25rem 0.5rem 1.75rem; }
+  .f-map__plot { aspect-ratio: 1; height: auto; }
+
+  .f-routes { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 2rem; }
+  .f-none .actions { display: grid; width: 100%; }
+
+  .f-trade__stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .f-faq__side { grid-template-columns: minmax(0, 1fr); }
+}

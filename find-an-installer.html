@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title is the search people type ("air conditioning installer near me"), then the brand. Under 60 characters. -->
+  <title>Find an Air Conditioning Installer Near You | Holmvent</title>
+
+  <!-- SEO: the description says what the page does, how many installers there are and what approved means. About 150 characters. -->
+  <meta name="description" content="Find a Holmvent approved installer by postcode or town: 640 across the UK and Ireland, F-gas certified, trained on our units, with a 7-year warranty.">
+
+  <!--
+    SEO: one address for the finder. A search adds ?postcode= to the address so it can be shared,
+    and every one of those addresses points back here, so search engines see one page, not thousands.
+  -->
+  <link rel="canonical" href="https://holmvent.example/find-an-installer">
+
+  <!-- SEO: lets Google and AI answers show a large image and a full text snippet. -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <!-- Sharing cards for social and messaging apps. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Holmvent">
+  <meta property="og:title" content="Find a Holmvent approved installer">
+  <meta property="og:description" content="Search 640 approved installers across the UK and Ireland by postcode or town. Each one is trained on Holmvent units, F-gas certified and registers your 7-year warranty.">
+  <meta property="og:url" content="https://holmvent.example/find-an-installer">
+  <meta property="og:image" content="https://holmvent.example/assets/img/case-roof-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Two installers connecting a row of outdoor units on a flat roof">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E46FF'/%3E%3Cpath d='M9.5 8v16M22.5 8v16' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='M9.5 12.6h13M9.5 16h13M9.5 19.4h13' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+
+  <!-- Every phone number on the page is already a link, so phones are told not to guess at others, such as installer numbers. -->
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Speed: there is no photo on the first screen, so nothing is preloaded. The largest paint is the heading and the blue count, which need only the fonts. -->
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main one is fetched early. font-display: swap shows the text at once in a fallback font. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/installer.css">
+
+  <!-- Speed: says straight away that scripts run, so the filters appear in place without the page jumping. Without scripts the page shows the full Leeds list and no filters. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    SEO: structured data for the organisation, the breadcrumb, the page and the installers it lists, in one graph.
+
+    The installers are an ItemList of HVACBusiness entries (a kind of LocalBusiness), nearest first, each
+    with its name, town, phone number and its membership of the Holmvent approved installer programme.
+    They are the installers in the HTML as it is sent, the Leeds list, so the data and the page always
+    match. Lists drawn by the script for other places are not in the data. This is not for a rich result:
+    it tells search engines and AI assistants which firms are approved to fit Holmvent units, and where.
+    Each installer's own page and reviews belong on its own site.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://holmvent.example/#organisation",
+        "name": "Holmvent",
+        "url": "https://holmvent.example/",
+        "logo": "https://holmvent.example/assets/img/holmvent-logo.png",
+        "telephone": "+44 114 496 0723",
+        "email": "sales@holmvent.example",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Holmvent Works, Calder Way",
+          "addressLocality": "Sheffield",
+          "postalCode": "S9 4HV",
+          "addressCountry": "GB"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://holmvent.example/find-an-installer#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://holmvent.example/" },
+          { "@type": "ListItem", "position": 2, "name": "Find an installer", "item": "https://holmvent.example/find-an-installer" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://holmvent.example/find-an-installer",
+        "url": "https://holmvent.example/find-an-installer",
+        "name": "Find an Air Conditioning Installer Near You | Holmvent",
+        "description": "Find a Holmvent approved installer by postcode or town: 640 across the UK and Ireland, F-gas certified, trained on our units, with a 7-year warranty.",
+        "inLanguage": "en-GB",
+        "breadcrumb": { "@id": "https://holmvent.example/find-an-installer#breadcrumb" },
+        "publisher": { "@id": "https://holmvent.example/#organisation" },
+        "mainEntity": { "@id": "https://holmvent.example/find-an-installer#installers" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://holmvent.example/find-an-installer?postcode={postcode}" },
+          "query-input": "required name=postcode"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://holmvent.example/find-an-installer#installers",
+        "name": "Holmvent approved installers near Leeds",
+        "description": "Approved installers within 12 miles of Leeds city centre, nearest first.",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": 8,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0218",
+              "name": "Holbeck Air Conditioning",
+              "description": "Holmvent approved installer since 2009. Fits wall-mounted units, ceiling cassettes, ducted units and multi-split systems for homes and businesses.",
+              "telephone": "+44 1632 960214",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Leeds",
+                "postalCode": "LS11",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0218",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0377",
+              "name": "Marlowe Air Systems",
+              "description": "Holmvent approved installer since 2016. Fits wall-mounted units, multi-split systems and heat pumps for homes for homes.",
+              "telephone": "+44 1632 960377",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Pudsey",
+                "postalCode": "LS28",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0377",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0153",
+              "name": "Oldroyd Cooling",
+              "description": "Holmvent approved installer since 2006. Fits wall-mounted units, ceiling cassettes and ducted units for businesses.",
+              "telephone": "+44 1632 960153",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Morley",
+                "postalCode": "LS27",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0153",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0491",
+              "name": "Brightmore Mechanical",
+              "description": "Holmvent approved installer since 2019. Fits wall-mounted units, ceiling cassettes, multi-split systems and heat pumps for homes for homes and businesses.",
+              "telephone": "+44 1632 960491",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Rothwell",
+                "postalCode": "LS26",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0491",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0266",
+              "name": "Hollins and Webb",
+              "description": "Holmvent approved installer since 2012. Fits wall-mounted units, multi-split systems and heat pumps for homes for homes.",
+              "telephone": "+44 1632 960266",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Horsforth",
+                "postalCode": "LS18",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0266",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0532",
+              "name": "Garside Refrigeration",
+              "description": "Holmvent approved installer since 2021. Fits ceiling cassettes, ducted units and multi-split systems for businesses.",
+              "telephone": "+44 1632 960532",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Garforth",
+                "postalCode": "LS25",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0532",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0408",
+              "name": "Pennock Air Conditioning",
+              "description": "Holmvent approved installer since 2017. Fits wall-mounted units, multi-split systems and heat pumps for homes for homes.",
+              "telephone": "+44 1632 960408",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Otley",
+                "postalCode": "LS21",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0408",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "HVACBusiness",
+              "@id": "https://holmvent.example/find-an-installer#hv-i-0119",
+              "name": "Stannard Building Services",
+              "description": "Holmvent approved installer since 2004. Fits wall-mounted units, ceiling cassettes, ducted units and multi-split systems for businesses.",
+              "telephone": "+44 1632 960119",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Wetherby",
+                "postalCode": "LS22",
+                "addressCountry": "GB"
+              },
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Holmvent approved installer",
+                "membershipNumber": "HV-I-0119",
+                "hostingOrganization": {
+                  "@id": "https://holmvent.example/#organisation"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- SEO: the same five questions and answers that are visible lower down the page, word for word. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What does approved mean?", "acceptedAnswer": { "@type": "Answer", "text": "A Holmvent approved installer has been trained by us on our products, holds F-gas certification to work with refrigerant, and registers your 7-year parts and labour warranty when the job is finished. Every installer on this page is approved." } },
+      { "@type": "Question", "name": "Do I need an approved installer for the warranty?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The 7-year parts and labour warranty applies when a Holmvent approved installer fits the unit and registers it with us. Ask your installer for the registration confirmation when the job is finished." } },
+      { "@type": "Question", "name": "How soon can someone visit?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the installer and the time of year, so ask when you call. Early summer is the busiest time, when most people want cooling, so a survey in spring or autumn is usually quicker to book." } },
+      { "@type": "Question", "name": "Does Holmvent install?", "acceptedAnswer": { "@type": "Answer", "text": "No, Holmvent does not install. We design our units and assemble them at our works in Sheffield, and our approved installers survey, fit and commission them and register the warranty. Your quote and your contract are with the installer." } },
+      { "@type": "Question", "name": "What if there is no installer near me?", "acceptedAnswer": { "@type": "Answer", "text": "Call us on 0114 496 0723, Monday to Friday, 8am to 5.30pm, or request a quote, and we will pass your details to the nearest approved installer who covers your area. Installers often travel some distance for a job, so the nearest one may still come to you." } }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the installer search</a>
+
+  <header class="site-header grid">
+    <a class="logo" href="index.html" aria-label="Holmvent home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" fill="#1E46FF"/>
+        <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+        <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+      </svg>
+      <span>Holmvent</span>
+    </a>
+
+    <div class="site-header__bar">
+      <!-- SEO: plain text links to the main parts of the catalogue, in the HTML, on every page. -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="products.html">Products</a></li>
+          <li><a href="sectors.html">Sectors</a></li>
+          <li><a href="find-an-installer.html" aria-current="page">Find an installer</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="trade.html">Trade</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <a class="site-header__link" href="search.html">Search</a>
+        <a class="site-header__phone" href="tel:+441144960723">0114 496 0723</a>
+        <a class="button button--small" href="request-a-quote.html">Request a quote</a>
+        <a class="menu-link" href="#footer-nav" data-menu aria-controls="site-nav">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== First screen ===== -->
+    <div class="f-hero grid">
+      <div class="f-hero__text">
+        <!-- SEO: the breadcrumb matches the BreadcrumbList data above. -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">Find an installer</span></li>
+          </ol>
+        </nav>
+
+        <!-- SEO: one H1. It says what the page does, with the brand, in the words people use. -->
+        <h1 class="h1">Find a Holmvent approved installer</h1>
+
+        <!-- SEO: one sentence that says what "approved" means. It is the first thing people and AI answers want to know about a list like this. -->
+        <p class="f-hero__lead lead">Every installer here is trained on Holmvent products, F-gas certified, and registers your 7-year warranty when the job is done.</p>
+
+        <!--
+          The search: a real GET form. Without the script it sends ?postcode= to this page, as the form on
+          every product page does; on a live site the server answers with the nearest installers. In this
+          demo the script answers, and without it the page shows the full Leeds list below.
+        -->
+        <form class="f-search" id="search" action="find-an-installer.html" method="get" role="search" data-finder data-buybar-hide>
+          <label class="f-search__label" for="postcode">Your postcode or town</label>
+          <div class="f-search__row">
+            <input id="postcode" name="postcode" type="text" autocomplete="postal-code" spellcheck="false" required aria-describedby="postcode-hint">
+            <button class="button f-search__go" type="submit">Find installers</button>
+          </div>
+          <p class="f-search__hint" id="postcode-hint">For example LS6 3AB, S9, Harrogate or York. We list the nearest first.</p>
+        </form>
+
+        <!-- B2B: the two other ways in, for people who would rather not choose an installer themselves. -->
+        <div class="f-routes">
+          <p><strong>Rather we chose for you?</strong> <a class="link" href="request-a-quote.html">Request a quote</a> and we pass it to the nearest approved installer for your area.</p>
+          <p><strong>Or call us</strong> <a class="f-routes__phone" href="tel:+441144960723">0114 496 0723</a> <span>Monday to Friday, 8am to 5.30pm</span></p>
+        </div>
+      </div>
+
+      <!-- The bold part of the first screen: the count, as a figure, and as one square for every approved installer. -->
+      <div class="f-hero__count stage stage--blue stage--grid stage--marked">
+        <p class="f-count">
+          <span class="f-count__figure">640</span>
+          <span class="f-count__what">approved installers across the UK and Ireland</span>
+        </p>
+        <svg class="f-count__matrix" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="one-installer" width="10" height="10" patternUnits="userSpaceOnUse">
+              <rect x="1.5" y="1.5" width="7" height="7" fill="#fff"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="200" fill="url(#one-installer)"/>
+        </svg>
+        <p class="f-count__key fig-label"><span class="ref">Fig. 1</span><span>One square for each approved installer, 32 by 20</span></p>
+      </div>
+    </div>
+
+    <!-- ===== Results ===== -->
+    <!--
+      SEO: the list is real HTML, not drawn by a map widget, so it reads without the script and search
+      engines see every installer, town and phone number. It matches the ItemList data in the head.
+    -->
+    <section class="section f-results" id="results" aria-labelledby="results-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="results-heading" data-results-title>Approved installers near Leeds</h2>
+        <p data-results-intro>Nearest first, with the units each one fits and how long it has been approved. Call an installer direct, or ask for a quote and they will call you back.</p>
+      </div>
+
+      <div class="f-results__bar grid">
+        <!-- The filters only appear when the script runs: they sort the list in the browser. -->
+        <form class="f-filters" aria-label="Filter the installers" data-filters>
+          <fieldset class="f-filter f-filter--fits">
+            <legend>Fits</legend>
+            <div class="f-chips">
+              <label class="f-chip"><input type="checkbox" name="fits" value="wall"><span>Wall-mounted</span></label>
+              <label class="f-chip"><input type="checkbox" name="fits" value="cassette"><span>Ceiling cassettes</span></label>
+              <label class="f-chip"><input type="checkbox" name="fits" value="ducted"><span>Ducted</span></label>
+              <label class="f-chip"><input type="checkbox" name="fits" value="multi"><span>Multi-split</span></label>
+              <label class="f-chip"><input type="checkbox" name="fits" value="home"><span>Heat pumps for homes</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="f-filter f-filter--for selector">
+            <legend>Works for</legend>
+            <div class="selector__bar" style="--options: 3">
+              <label class="selector__option"><input type="radio" name="for" value="all" checked><span class="selector__face"><span class="selector__name">Anyone</span></span></label>
+              <label class="selector__option"><input type="radio" name="for" value="homes"><span class="selector__face"><span class="selector__name">Homes</span></span></label>
+              <label class="selector__option"><input type="radio" name="for" value="businesses"><span class="selector__face"><span class="selector__name">Businesses</span></span></label>
+            </div>
+          </fieldset>
+        </form>
+        <p class="f-results__status" data-results-status aria-live="polite">8 approved installers near Leeds, nearest first.</p>
+      </div>
+
+      <div class="f-results__body grid" data-results-body>
+        <div class="f-results__col">
+          <ol class="f-results__list" role="list" data-results>
+          <li class="result" id="hv-i-0218" data-installer="hv-i-0218">
+            <span class="result__pin" aria-hidden="true">01</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Holbeck Air Conditioning</h3>
+              <p class="result__where">Leeds LS11</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Ceiling cassettes</li><li>Ducted</li><li>Multi-split</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Homes and businesses</dd></div>
+                <div><dt>Approved</dt><dd>since 2009, 17 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0218</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="1.4">1.4</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960214"><span class="visually-hidden">Call Holbeck Air Conditioning on </span>01632 960 214</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0218">Ask for a quote<span class="visually-hidden"> from Holbeck Air Conditioning</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0377" data-installer="hv-i-0377">
+            <span class="result__pin" aria-hidden="true">02</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Marlowe Air Systems</h3>
+              <p class="result__where">Pudsey LS28</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Multi-split</li><li>Heat pumps for homes</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Homes</dd></div>
+                <div><dt>Approved</dt><dd>since 2016, 10 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0377</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="4.6">4.6</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960377"><span class="visually-hidden">Call Marlowe Air Systems on </span>01632 960 377</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0377">Ask for a quote<span class="visually-hidden"> from Marlowe Air Systems</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0153" data-installer="hv-i-0153">
+            <span class="result__pin" aria-hidden="true">03</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Oldroyd Cooling</h3>
+              <p class="result__where">Morley LS27</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Ceiling cassettes</li><li>Ducted</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Businesses</dd></div>
+                <div><dt>Approved</dt><dd>since 2006, 20 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0153</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="5.1">5.1</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960153"><span class="visually-hidden">Call Oldroyd Cooling on </span>01632 960 153</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0153">Ask for a quote<span class="visually-hidden"> from Oldroyd Cooling</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0491" data-installer="hv-i-0491">
+            <span class="result__pin" aria-hidden="true">04</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Brightmore Mechanical</h3>
+              <p class="result__where">Rothwell LS26</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Ceiling cassettes</li><li>Multi-split</li><li>Heat pumps for homes</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Homes and businesses</dd></div>
+                <div><dt>Approved</dt><dd>since 2019, 7 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0491</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="5.4">5.4</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960491"><span class="visually-hidden">Call Brightmore Mechanical on </span>01632 960 491</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0491">Ask for a quote<span class="visually-hidden"> from Brightmore Mechanical</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0266" data-installer="hv-i-0266">
+            <span class="result__pin" aria-hidden="true">05</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Hollins and Webb</h3>
+              <p class="result__where">Horsforth LS18</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Multi-split</li><li>Heat pumps for homes</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Homes</dd></div>
+                <div><dt>Approved</dt><dd>since 2012, 14 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0266</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="5.8">5.8</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960266"><span class="visually-hidden">Call Hollins and Webb on </span>01632 960 266</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0266">Ask for a quote<span class="visually-hidden"> from Hollins and Webb</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0532" data-installer="hv-i-0532">
+            <span class="result__pin" aria-hidden="true">06</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Garside Refrigeration</h3>
+              <p class="result__where">Garforth LS25</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Ceiling cassettes</li><li>Ducted</li><li>Multi-split</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Businesses</dd></div>
+                <div><dt>Approved</dt><dd>since 2021, 5 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0532</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="7.2">7.2</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960532"><span class="visually-hidden">Call Garside Refrigeration on </span>01632 960 532</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0532">Ask for a quote<span class="visually-hidden"> from Garside Refrigeration</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0408" data-installer="hv-i-0408">
+            <span class="result__pin" aria-hidden="true">07</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Pennock Air Conditioning</h3>
+              <p class="result__where">Otley LS21</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Multi-split</li><li>Heat pumps for homes</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Homes</dd></div>
+                <div><dt>Approved</dt><dd>since 2017, 9 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0408</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="9.6">9.6</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960408"><span class="visually-hidden">Call Pennock Air Conditioning on </span>01632 960 408</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0408">Ask for a quote<span class="visually-hidden"> from Pennock Air Conditioning</span></a>
+            </div>
+          </li>
+          <li class="result" id="hv-i-0119" data-installer="hv-i-0119">
+            <span class="result__pin" aria-hidden="true">08</span>
+            <div class="result__main">
+              <h3 class="result__name h3">Stannard Building Services</h3>
+              <p class="result__where">Wetherby LS22</p>
+              <ul class="result__fits" role="list" aria-label="Fits"><li>Wall-mounted</li><li>Ceiling cassettes</li><li>Ducted</li><li>Multi-split</li></ul>
+              <dl class="result__facts">
+                <div><dt>Works for</dt><dd>Businesses</dd></div>
+                <div><dt>Approved</dt><dd>since 2004, 22 years</dd></div>
+                <div><dt>Installer no.</dt><dd class="mono">HV-I-0119</dd></div>
+              </dl>
+            </div>
+            <div class="result__contact">
+              <p class="result__distance"><data value="11.8">11.8</data><span class="unit">miles</span></p>
+              <a class="result__phone" href="tel:+441632960119"><span class="visually-hidden">Call Stannard Building Services on </span>01632 960 119</a>
+              <a class="button button--small" href="request-a-quote.html?installer=hv-i-0119">Ask for a quote<span class="visually-hidden"> from Stannard Building Services</span></a>
+            </div>
+          </li>
+          </ol>
+          <div class="f-results__empty" data-empty hidden>
+            <p class="h3">None of the installers near here fit everything you chose.</p>
+            <p>Untick a service, or choose Anyone. Most installers fit more than they list, so it is worth a call.</p>
+            <button class="button button--line" type="button" data-clear>Clear the filters</button>
+          </div>
+        </div>
+
+        <!-- The map is a drawing, not map tiles: no third-party script, nothing to slow the page, and the list carries every fact. -->
+        <figure class="f-map stage stage--grid stage--marked" data-map>
+          <div class="f-map__plot" data-map-plot>
+            <svg class="drawing f-map__svg" viewBox="0 0 600 600" role="img" aria-labelledby="map-title" focusable="false">
+              <title id="map-title">Schematic map of the 8 approved installers listed around Leeds, numbered as in the list</title>
+              <circle class="f-map__scope" cx="300" cy="300" r="246"></circle>
+              <path class="ln ln--fine f-map__axis" d="M300 18V582M18 300H582"></path>
+              <circle class="ln ln--fine f-map__ring" cx="300" cy="300" r="89.8"></circle><text class="f-map__ring-label" x="313.1" y="211.1" text-anchor="middle">2 mi</text><circle class="ln ln--fine f-map__ring" cx="300" cy="300" r="142.0"></circle><text class="f-map__ring-label" x="320.3" y="159.4" text-anchor="middle">5 mi</text><circle class="ln ln--fine f-map__ring" cx="300" cy="300" r="200.9"></circle><text class="f-map__ring-label" x="328.5" y="101.1" text-anchor="middle">10 mi</text><circle class="ln ln--fine f-map__ring" cx="300" cy="300" r="246.0"></circle><text class="f-map__ring-label" x="334.8" y="56.4" text-anchor="middle">15 mi</text>
+              <path class="ln f-map__north" d="M574 550V584M567 560L574 550L581 560"></path>
+              <text class="f-map__ring-label" x="574" y="542" text-anchor="middle">N</text>
+              <path class="f-map__reach" d="M300 300L300 300" pathLength="1"></path>
+              <rect class="f-map__centre" x="292" y="292" width="16" height="16"></rect>
+              <path class="ln ln--fine" d="M286 300H314M300 286V314"></path>
+              <text class="f-map__centre-label" x="303.6" y="278.3" text-anchor="middle">Leeds LS1</text>
+              <g class="f-map__pin" data-pin="hv-i-0218" transform="translate(274.3 370.6)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">01</text></g><g class="f-map__pin" data-pin="hv-i-0377" transform="translate(163.9 304.8)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">02</text></g><g class="f-map__pin" data-pin="hv-i-0153" transform="translate(204.0 406.6)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">03</text></g><g class="f-map__pin" data-pin="hv-i-0491" transform="translate(394.9 413.1)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">04</text></g><g class="f-map__pin" data-pin="hv-i-0266" transform="translate(197.6 186.3)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">05</text></g><g class="f-map__pin" data-pin="hv-i-0532" transform="translate(468.8 323.7)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">06</text></g><g class="f-map__pin" data-pin="hv-i-0408" transform="translate(213.7 123.1)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">07</text></g><g class="f-map__pin" data-pin="hv-i-0119" transform="translate(446.0 137.9)"><rect x="-21" y="-21" width="42" height="42"></rect><text y="6">08</text></g>
+              <text class="f-map__reach-label" x="300" y="300" text-anchor="middle"></text>
+            </svg>
+          </div>
+          <figcaption class="fig-label"><span class="ref">Fig. 2</span><span data-map-label>Installers around Leeds LS1, schematic, in miles</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- Said plainly when a search finds nobody, with the two ways to get help. -->
+      <div class="grid">
+        <div class="f-none" data-none hidden>
+          <p class="f-none__title h3">We could not find an approved installer for “<span data-none-query></span>”.</p>
+          <p>Check the postcode or the spelling of the town and search again. Or call us on <a class="link" href="tel:+441144960723">0114 496 0723</a>, Monday to Friday, 8am to 5.30pm, and we will find the nearest approved installer for you.</p>
+          <div class="actions">
+            <a class="button" href="request-a-quote.html">Request a quote</a>
+            <a class="button button--line" href="tel:+441144960723">Call 0114 496 0723</a>
+          </div>
+          <p class="f-none__note">A quote request comes to us, and we pass it to an approved installer who covers your area.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== What an approved installer does ===== -->
+    <!-- SEO: the job as a real numbered list, in order. Search engines and AI assistants read an ordered list as a sequence, which answers "what happens when I get air conditioning fitted". -->
+    <section class="section f-work stage stage--grid" aria-labelledby="work-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="work-heading">What an approved installer does</h2>
+        <p>Five jobs, in this order, from the first visit to your warranty. The same on every Holmvent installation, at home or at work.</p>
+      </div>
+
+      <div class="grid">
+        <ol class="f-steps" role="list">
+          <li class="f-step">
+            <p class="f-step__num" aria-hidden="true">01</p>
+            <h3 class="h3">Survey</h3>
+            <p>Visits you, measures the room and checks the walls, the route for the pipes and the power supply.</p>
+          </li>
+          <li class="f-step">
+            <p class="f-step__num" aria-hidden="true">02</p>
+            <h3 class="h3">Size</h3>
+            <p>Works out how much cooling and heating the room needs, then picks the unit and capacity. Our <a class="link" href="guides/what-size-air-conditioner.html">sizing guide</a> shows how.</p>
+          </li>
+          <li class="f-step">
+            <p class="f-step__num" aria-hidden="true">03</p>
+            <h3 class="h3">Fit</h3>
+            <p>Fixes the indoor unit to its mounting plate and the outdoor unit on brackets or a stand, then runs the two insulated copper pipes, the drain and the cable.</p>
+          </li>
+          <li class="f-step">
+            <p class="f-step__num" aria-hidden="true">04</p>
+            <h3 class="h3">Commission</h3>
+            <p>Tests the pipework for leaks, releases the refrigerant and checks the unit in cooling and heating. Then sets up the app and shows you how it works.</p>
+          </li>
+          <li class="f-step">
+            <p class="f-step__num" aria-hidden="true">05</p>
+            <h3 class="h3">Register</h3>
+            <p>Registers your 7-year parts and labour warranty with Holmvent and gives you the paperwork.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Are you an installer? ===== -->
+    <!-- B2B: the same page serves the trade. Installers are sent to a trade account, with the link text saying where it goes. -->
+    <section class="band-blue f-trade" aria-labelledby="trade-heading">
+      <div class="f-trade__grid grid">
+        <div class="f-trade__body">
+          <h2 class="h2" id="trade-heading">Are you an installer?</h2>
+          <p class="lead">Open a trade account for trade prices, technical support and training on our units. Once you are trained and approved, your firm is listed on this page with the units you fit.</p>
+
+          <div class="f-trade__stats">
+            <div class="stat">
+              <p class="stat__figure">640</p>
+              <p class="stat__what">installers already approved across the UK and Ireland</p>
+            </div>
+            <div class="stat">
+              <p class="stat__figure">7<span class="unit">years</span></p>
+              <p class="stat__what">parts and labour warranty to offer on every job you register</p>
+            </div>
+          </div>
+
+          <ul class="f-trade__list" role="list">
+            <li>Trade prices on the full range, from wall-mounted units to ducted and multi-split systems</li>
+            <li>Technical support on 0114 496 0723, option 2, Monday to Friday, 8am to 5.30pm</li>
+            <li>Training on Holmvent units, then a listing on this page as an approved installer</li>
+            <li>Data sheets, CAD drawings and BIM objects for every unit, free to download</li>
+          </ul>
+
+          <div class="actions">
+            <a class="button button--white" href="trade.html">Open a trade account</a>
+          </div>
+          <p class="f-trade__more"><a href="approved-installers.html">How to become an approved installer</a></p>
+        </div>
+
+        <figure class="f-trade__photo">
+          <picture>
+            <source type="image/avif" srcset="assets/img/case-roof-768.avif 768w, assets/img/case-roof-1536.avif 1536w" sizes="(min-width: 900px) 46vw, 100vw">
+            <source type="image/webp" srcset="assets/img/case-roof-768.webp 768w, assets/img/case-roof-1536.webp 1536w" sizes="(min-width: 900px) 46vw, 100vw">
+            <img src="assets/img/case-roof-1536.webp" width="1536" height="1024" alt="Two installers in hard hats and high-visibility vests, seen from behind, connecting a row of four outdoor units on a flat roof, with the pipework in a cable tray" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Questions ===== -->
+    <!-- SEO: the questions people ask before they call an installer, each answered in its first sentence. Matches the FAQ data in the head word for word. -->
+    <section class="section f-faq" aria-labelledby="faq-heading">
+      <div class="f-faq__grid grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="f-faq__side">
+          <h2 class="h2" id="faq-heading">Questions about approved installers</h2>
+          <div class="f-faq__call">
+            <p>Can't find one? Call us and we will.</p>
+            <a class="f-faq__phone" href="tel:+441144960723">0114 496 0723</a>
+            <p class="f-faq__hours">Monday to Friday, 8am to 5.30pm</p>
+          </div>
+        </div>
+        <div class="qa-list">
+          <details class="qa">
+            <summary><h3 class="h3">What does approved mean?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>A Holmvent approved installer has been trained by us on our products, holds F-gas certification to work with refrigerant, and registers your 7-year parts and labour warranty when the job is finished. Every installer on this page is approved.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">Do I need an approved installer for the warranty?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Yes. The 7-year parts and labour warranty applies when a Holmvent approved installer fits the unit and registers it with us. Ask your installer for the registration confirmation when the job is finished.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">How soon can someone visit?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>It depends on the installer and the time of year, so ask when you call. Early summer is the busiest time, when most people want cooling, so a survey in spring or autumn is usually quicker to book.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">Does Holmvent install?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>No, Holmvent does not install. We design our units and assemble them at our works in Sheffield, and our approved installers survey, fit and commission them and register the warranty. Your quote and your contract are with the installer.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">What if there is no installer near me?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Call us on 0114 496 0723, Monday to Friday, 8am to 5.30pm, or request a quote, and we will pass your details to the nearest approved installer who covers your area. Installers often travel some distance for a job, so the nearest one may still come to you.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEO: the company's name, address and phone as plain text, the same on every page and in the Organization data. -->
+  <footer class="footer grid">
+    <div class="footer__firm">
+      <a class="logo" href="index.html" aria-label="Holmvent home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" fill="#1E46FF"/>
+          <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+          <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+        </svg>
+        <span>Holmvent</span>
+      </a>
+      <p class="footer__about">Air conditioning and air-to-air heat pumps, designed in the UK and assembled in Sheffield since 1996.</p>
+      <address>Holmvent<br>Holmvent Works, Calder Way<br>Sheffield S9 4HV</address>
+      <a class="footer__phone" href="tel:+441144960723">0114 496 0723</a>
+      <p class="footer__hours">Monday to Friday, 8am to 5.30pm. Technical support for installers on the same number, option 2. <a href="mailto:sales@holmvent.example">sales@holmvent.example</a></p>
+    </div>
+
+    <nav id="footer-nav" aria-labelledby="footer-products">
+      <h2 id="footer-products">Products</h2>
+      <ul role="list">
+        <li><a href="wall-mounted.html">Wall-mounted</a></li>
+        <li><a href="floor-standing-consoles.html">Floor-standing consoles</a></li>
+        <li><a href="ceiling-cassettes.html">Ceiling cassettes</a></li>
+        <li><a href="ducted-units.html">Ducted units</a></li>
+        <li><a href="multi-split-systems.html">Multi-split systems</a></li>
+        <li><a href="outdoor-units.html">Outdoor units</a></li>
+        <li><a href="controls-and-accessories.html">Controls and accessories</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-support">
+      <h2 id="footer-support">Support</h2>
+      <ul role="list">
+        <li><a href="find-an-installer.html">Find an installer</a></li>
+        <li><a href="request-a-quote.html">Request a quote</a></li>
+        <li><a href="guides/what-size-air-conditioner.html">Sizing guide</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="warranty.html">Warranty</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-trade">
+      <h2 id="footer-trade">Trade</h2>
+      <ul role="list">
+        <li><a href="trade.html">Open a trade account</a></li>
+        <li><a href="technical-support.html">Technical support</a></li>
+        <li><a href="downloads.html">CAD and BIM library</a></li>
+        <li><a href="approved-installers.html">Become an approved installer</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-company">
+      <h2 id="footer-company">Company</h2>
+      <ul role="list">
+        <li><a href="about.html">About Holmvent</a></li>
+        <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__legal">
+      <p>© 2026 Holmvent. Designed in the UK, assembled in Sheffield.</p>
+      <ul role="list">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- B2B: on a phone, the next steps stay in reach. The script hides the bar while the search form is on screen. -->
+  <div class="buybar sticky-buy" data-buybar>
+    <a class="button" href="request-a-quote.html">Request a quote</a>
+    <a class="button button--ink" href="#search">Search again</a>
+  </div>
+
+  <!-- Speed: two small scripts, loaded after the page has been read. The page works without them. -->
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/installer.js" defer></script>
+</body>
+</html>

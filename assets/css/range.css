@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Holmvent: the range page (wall-mounted). Only what this page needs;
+   everything shared is in site.css.
+
+   1. First screen: heading, the range in figures, the blue lineup
+   2. Filters
+   3. Product cards
+   4. Compare: the bar and the table
+   5. Buying guide and the sizing scale
+   6. Other ranges
+   7. Questions
+   8. Find an installer: the blue band
+   9. Small screens
+   ========================================================================== */
+
+/* Anything this page hides with the hidden attribute stays hidden, whatever its display. */
+.r-catalogue [hidden], .r-comparebar[hidden], .r-filters__toggle[hidden] { display: none !important; }
+
+/* Text that only makes sense once the script is running, such as "tick to compare". */
+.r-js-only { display: none; }
+.js .r-js-only { display: inline; }
+
+/* 1. First screen --------------------------------------------------------- */
+
+.r-hero { align-items: end; row-gap: 0; padding-block: 1.5rem clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); }
+.r-hero .breadcrumb { grid-column: 1 / -1; }
+.r-hero .h1 { grid-column: 1 / span 7; margin-top: clamp(1.25rem, 0.8rem + 1.4vw, 2rem); max-width: 13em; }
+.r-hero__intro { grid-column: 8 / -1; max-width: 50ch; padding-bottom: 0.3rem; font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem); line-height: 1.5; color: var(--ink-2); }
+
+/* The range in figures: a ruled strip on white. The first cell lines up with the filters below. */
+.r-strip { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.r-strip .datastrip__cell { grid-column: span 2; gap: 0.75rem; padding-block: 1.1rem 1.15rem; }
+.r-strip__head { grid-column: 1 / span 3 !important; }
+.r-strip .r-strip__cell--wide { grid-column: span 3; }
+.r-strip__title { font-size: 1.05rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; }
+.r-strip__codes { font-family: var(--mono); font-size: var(--fs-small); color: var(--ink-2); }
+.r-strip .figure-xl { font-size: clamp(1.7rem, 1.1rem + 1.9vw, 3rem); }
+.r-strip .unit { font-size: 0.95rem; }
+.r-strip__note { flex-basis: 100%; font-size: var(--fs-micro); color: var(--ink-2); }
+
+/*
+  The lineup: the three models side by side, each on its own grey plate, on a full-width blue
+  drawing stage. Here the strong lines of the measurement grid fall on the twelve columns.
+*/
+.r-lineup { padding-block: clamp(2.25rem, 1.6rem + 2vw, 3.5rem) clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); }
+.r-lineup.stage--grid::after {
+  background-image:
+    linear-gradient(to right, var(--grid-on-blue-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-on-blue-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-on-blue) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-on-blue) 1px, transparent 1px);
+  background-size: calc((100% - var(--gutter) * 2 + var(--gap)) / 12) 100%, 100% 120px, 24px 24px, 24px 24px;
+  background-position: calc(var(--gutter) - var(--gap) / 2) 0, 0 -1px, -1px -1px, -1px -1px;
+}
+.r-lineup__row { position: relative; z-index: 2; row-gap: 2rem; }
+.r-plate { grid-column: span 4; display: flex; flex-direction: column; }
+.r-plate__stage { aspect-ratio: 2 / 1; }
+.r-plate__stage picture { position: absolute; inset: 0; }
+.r-plate__stage img { transform: translateX(var(--shift, 0%)); }
+
+/*
+  The studio photos have the unit right of centre. Each is moved by its own amount so the unit sits
+  in the middle of its plate or card. The photo's grey matches the stage, so the edge never shows.
+*/
+img[src*="aero-hero"] { --shift: -10.25%; }
+img[src*="linea-hero"] { --shift: -11%; }
+img[src*="aero-pro-hero"] { --shift: -7.4%; }
+.r-plate__ref { position: absolute; z-index: 4; top: 0.9rem; left: 1rem; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; color: var(--ink); }
+
+.r-plate__cap { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: 0.2rem; padding-top: 0.9rem; border-top: 0; color: var(--on-blue); }
+.r-plate__cap .ref { grid-row: 1; padding-top: 0.45rem; color: var(--on-blue-2); }
+.r-plate__name { grid-column: 2; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-decoration: none; justify-self: start; }
+.r-plate__name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.r-plate__what { grid-column: 2; font-size: var(--fs-small); color: var(--on-blue-2); }
+/* Three figures for each model, in ruled cells. */
+.r-plate__data { grid-column: 2; display: grid; grid-template-columns: 1.25fr 0.8fr 1fr; margin-top: 0.55rem; border-top: 1px solid var(--hair-on-blue); }
+.r-plate__data > div { padding: 0.45rem 0.6rem 0 0; }
+.r-plate__data > div + div { padding-left: 0.6rem; border-left: 1px solid var(--hair-on-blue); }
+.r-plate__data dt { font-size: 0.7rem; color: var(--on-blue-2); }
+.r-plate__data dd { font-family: var(--mono); font-size: 0.82rem; font-weight: 500; white-space: nowrap; letter-spacing: -0.02em; }
+.r-lineup :focus-visible { outline-color: var(--white); }
+
+/* 2. Filters -------------------------------------------------------------- */
+
+.r-models .section-head { margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+.r-catalogue { align-items: start; row-gap: 1.5rem; }
+
+/* The filters run down columns 1 to 3 and stay in view while the products scroll past. */
+.r-filters { grid-column: 1 / span 3; position: sticky; top: 1.25rem; }
+.r-filters__title { padding: 0.85rem 0 0.9rem; border-top: 2px solid var(--ink); font-weight: 600; letter-spacing: -0.012em; }
+.r-fs { padding: 0.95rem 0 1.1rem; border-top: 1px solid var(--hair); }
+/* A legend floated into the box behaves like any other label. */
+.r-fs legend { float: left; width: 100%; margin-bottom: 0.6rem; font-size: var(--fs-small); font-weight: 600; }
+.r-fs legend + * { clear: both; }
+.r-fs.field { gap: 0.6rem; }
+.r-fs .field__hint { font-size: var(--fs-micro); }
+.r-fs__checks { display: grid; }
+
+/* A segmented bar of real checkboxes or radios: capacity and energy class. */
+.r-seg { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); border: 1px solid var(--ink); }
+.r-seg label { position: relative; display: block; cursor: pointer; }
+.r-seg label + label { border-left: 1px solid var(--ink); }
+.r-seg input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.r-seg span { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.4rem 0.2rem; font-family: var(--mono); font-size: 0.82rem; font-weight: 500; white-space: nowrap; letter-spacing: -0.02em; }
+.r-seg label:hover span { background: var(--paper); }
+.r-seg input:checked + span { background: var(--blue); color: var(--on-blue); }
+.r-seg input:focus-visible + span { position: relative; outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Selects: square, with a small drawn chevron. */
+.r-models select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111214' stroke-width='1.5'/%3E%3C/svg%3E") right 0.95rem center / 0.75rem no-repeat;
+  cursor: pointer;
+}
+.r-fs select { min-height: 2.9rem; }
+
+/* A square checkbox, solid blue with a white tick when on. */
+.r-check { position: relative; display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-size: 0.95rem; cursor: pointer; }
+.r-check input {
+  appearance: none; -webkit-appearance: none;
+  flex: none; width: 1.25rem; height: 1.25rem; margin: 0;
+  border: 1px solid var(--ink); background: var(--white) center / 0.8rem no-repeat;
+  cursor: pointer;
+}
+.r-check input:checked {
+  border-color: var(--blue); background-color: var(--blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.3' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+.r-check input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.r-check input:disabled, .r-check input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+.r-check:hover input:not(:checked):not(:disabled) { background-color: var(--paper); }
+
+.r-filters__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--hair); }
+.r-filters__actions .button { min-height: 2.9rem; }
+.r-filters__actions .link { font-size: var(--fs-small); }
+/* With the script on a wide screen the list filters at once, so the button is not needed. */
+@media (min-width: 1100px) {
+  .js .r-filters__submit { display: none; }
+}
+
+/* The toggle that folds the filters away on smaller screens. Only the script shows it. */
+.r-filters__toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 3.25rem; padding: 0 1rem;
+  border: 1px solid var(--ink); background: var(--white); color: var(--ink);
+  font-weight: 600; cursor: pointer;
+}
+.r-filters__toggle::after { content: ""; width: 0.6rem; height: 0.6rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-25%) rotate(45deg); }
+.r-filters__toggle[aria-expanded="true"] { background: var(--ink); color: var(--white); }
+.r-filters__toggle[aria-expanded="true"]::after { transform: translateY(25%) rotate(-135deg); }
+
+/* The bar over the results: how many show, and the sort. */
+.r-results { grid-column: 4 / -1; }
+.r-results__bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.55rem 0 1.25rem; border-top: 2px solid var(--ink); }
+.r-count { font-family: var(--mono); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; padding-bottom: 0.45rem; }
+.r-sort { flex-direction: row; align-items: center; gap: 0.75rem; }
+.r-sort select { width: auto; min-width: 14rem; min-height: 2.9rem; }
+
+.r-empty { margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--ink); max-width: 60ch; }
+
+/* 3. Product cards -------------------------------------------------------- */
+
+/* Three to a row, laid on the grid: nine columns, three each. Square corners, a strong rule on top. */
+.r-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem var(--gap); }
+.r-card { position: relative; display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+.r-card__stage { position: relative; aspect-ratio: 3 / 2; margin-top: 0.75rem; overflow: hidden; background: var(--paper); }
+.r-card__stage picture { position: absolute; inset: 0; }
+.r-card__stage img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.017); transform: translateX(var(--shift, 0%)); }
+.r-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; padding-top: 1rem; }
+.r-card__head .h3 { font-size: clamp(1.12rem, 1.02rem + 0.4vw, 1.4rem); }
+.r-card__link { text-decoration: none; }
+/* The whole card is the link's target. */
+.r-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.r-card__link:focus-visible { outline: none; }
+.r-card:focus-within:has(.r-card__link:focus-visible) { outline: 2px solid var(--blue); outline-offset: 4px; }
+.r-card__code { font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+.r-card__design { margin-top: 0.2rem; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* The key figures in a two by two ruled block, in mono. */
+.r-card__specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; border-top: 1px solid var(--ink); }
+.r-card__specs > div { padding: 0.6rem 0 0.65rem; border-bottom: 1px solid var(--hair); }
+.r-card__specs > div:nth-child(odd) { padding-right: 0.75rem; }
+.r-card__specs > div:nth-child(even) { padding-left: 0.75rem; border-left: 1px solid var(--hair); }
+.r-card__specs dt { font-size: var(--fs-micro); color: var(--ink-2); }
+.r-card__specs dd { margin-top: 0.15rem; font-family: var(--mono); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.08rem); font-weight: 500; letter-spacing: -0.025em; white-space: nowrap; }
+.r-card__specs .energy { margin-left: 0.4rem; padding: 0.05rem 0.3rem; font-size: 0.68rem; vertical-align: 0.12em; letter-spacing: 0; }
+
+/* Compare sits above the card's link, so ticking it never opens the product. Hidden until the script can use it. */
+.r-card__compare { z-index: 2; align-self: flex-start; margin-top: 0.4rem; font-size: var(--fs-small); font-weight: 500; }
+html:not(.js) .r-card__compare { visibility: hidden; }
+
+.r-card:hover { border-top-color: var(--blue); }
+.r-card:hover .r-card__link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+/* A card chosen for comparison: a blue rule on top and a blue edge round its plate. */
+.r-card.is-chosen { border-top-color: var(--blue); }
+.r-card.is-chosen .r-card__stage::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--blue); pointer-events: none; }
+
+/* 4. Compare -------------------------------------------------------------- */
+
+/* The bar: fixed to the bottom of the screen once something is ticked. Blue, like every next step. */
+.r-comparebar {
+  position: fixed; z-index: 70; left: 0; right: 0; bottom: 0;
+  border-top: 1px solid var(--ink);
+  background: var(--blue); color: var(--on-blue);
+}
+.r-comparebar__inner { align-items: center; row-gap: 0.6rem; padding-block: 0.8rem calc(0.8rem + env(safe-area-inset-bottom)); }
+.r-comparebar__count { grid-column: 1 / span 3; font-family: var(--mono); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; }
+.r-comparebar__list { grid-column: 4 / span 6; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.r-comparebar__list li { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.35rem 0 0.75rem; border: 1px solid var(--hair-on-blue); font-size: var(--fs-small); font-weight: 600; }
+.r-comparebar__list button { min-height: 2rem; padding: 0 0.5rem; border: 0; background: transparent; color: var(--on-blue-2); font-size: var(--fs-micro); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.r-comparebar__list button:hover { color: var(--on-blue); }
+.r-comparebar__actions { grid-column: 10 / -1; display: flex; justify-content: flex-end; gap: 0.5rem; }
+.r-comparebar .button { min-height: 2.9rem; }
+.r-comparebar .button:disabled { opacity: 0.55; cursor: not-allowed; }
+.r-comparebar .button--white:disabled:hover { border-color: var(--white); background: var(--white); color: var(--blue); }
+.r-button--clear { border-color: var(--white); background: transparent; color: var(--on-blue); }
+.r-button--clear:hover { border-color: var(--white); background: var(--white); color: var(--blue); }
+.r-comparebar :focus-visible { outline-color: var(--white); }
+/* While the bar is up it carries the next step, so the phone bar steps aside and the footer keeps room for it. */
+.has-compare .buybar { display: none !important; }
+.has-compare .footer { padding-bottom: 6.5rem; }
+
+/* The comparison table is the shared spec table. The best figure in a row turns solid blue. */
+.r-compare .section-head h2:focus { outline: none; }
+.r-compare__wrap { grid-column: 1 / -1; }
+.r-ctable tbody th { width: 28%; }
+.r-ctable thead th .mono { display: block; margin-top: 0.2rem; font-size: var(--fs-micro); font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.r-ctable td.is-best { background: var(--blue); color: var(--on-blue); border-bottom-color: var(--hair-on-blue); }
+
+/* 5. Buying guide --------------------------------------------------------- */
+
+.r-guide .grid { row-gap: 2.5rem; }
+
+/*
+  The sizing scale: the floor area from 0 to 70 m² across the full width, cut into the four
+  capacities at their true proportions. Each band is a list item with its text, so it reads
+  the same to a screen reader and a search engine as it does on screen.
+*/
+.r-scale { grid-column: 1 / -1; }
+.r-scale__bands { display: grid; grid-template-columns: 25fr 10fr 15fr 20fr; background: var(--blue); color: var(--on-blue); }
+.r-scale__bands li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 8.5rem; padding: 1rem 1rem 0.95rem; }
+.r-scale__bands li + li { border-left: 2px solid var(--white); }
+.r-scale__kw { font-family: var(--mono); font-size: clamp(1.5rem, 1rem + 1.6vw, 2.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+.r-scale__room { font-family: var(--mono); font-size: var(--fs-small); color: var(--on-blue-2); white-space: nowrap; }
+/* The axis under the bands: a dimension line with a tick and a value at each boundary. */
+.r-scale__axis { position: relative; height: 2.6rem; border-top: 1px solid var(--ink); }
+.r-scale__axis span {
+  position: absolute; top: 0; left: calc(var(--at) / 70 * 100%);
+  padding-top: 0.75rem;
+  font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500;
+  transform: translateX(-50%);
+}
+.r-scale__axis span::before { content: ""; position: absolute; top: -6px; left: 50%; width: 1px; height: 12px; background: var(--ink); transform: rotate(45deg); }
+.r-scale__axis span:first-child { transform: none; }
+.r-scale__axis span:first-child::before { left: 0; }
+.r-scale__axis span:last-child { transform: translateX(-100%); }
+.r-scale__axis span:last-child::before { left: auto; right: 0; }
+.r-scale figcaption { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+.r-scale figcaption .ref { color: var(--ink); }
+
+.r-guide__step { grid-column: span 4; display: flex; flex-direction: column; gap: 0.85rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
+.r-guide__num { font-family: var(--mono); font-size: var(--fs-small); font-weight: 500; color: var(--blue); }
+.r-guide__step > p:not(.r-guide__num):not(.r-guide__figure) { max-width: 46ch; color: var(--ink-2); }
+.r-guide__figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--hair); }
+.r-guide__figure .figure-xl { font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); }
+.r-guide__figure .unit { margin-left: 0.3em; }
+.r-guide__figure .small { color: var(--ink-2); }
+
+/* 6. Other ranges --------------------------------------------------------- */
+
+.r-others__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.r-other { position: relative; display: flex; flex-direction: column; gap: 0.4rem; border-top: 2px solid var(--ink); }
+.r-other__stage { position: relative; aspect-ratio: 4 / 3; margin: 0.75rem 0 0.6rem; overflow: hidden; background: var(--paper); }
+.r-other__stage picture { position: absolute; inset: 0; }
+.r-other__stage img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.017); }
+.r-other__link { text-decoration: none; }
+.r-other__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.r-other__link:focus-visible { outline: none; }
+.r-other:focus-within { outline: 2px solid var(--blue); outline-offset: 4px; }
+.r-other__data { font-family: var(--mono); font-size: var(--fs-small); }
+.r-other p:not(.r-other__data) { max-width: 36ch; font-size: var(--fs-small); color: var(--ink-2); }
+.r-other:hover { border-top-color: var(--blue); }
+.r-other:hover .r-other__link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.r-others__more { grid-column: 1 / -1; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); color: var(--ink-2); }
+
+/* 7. Questions ------------------------------------------------------------ */
+
+.r-faq__side { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 1rem; padding-right: 2rem; }
+.r-faq__side p { max-width: 34ch; color: var(--ink-2); }
+.r-faq__list { grid-column: 5 / -1; border-top: 0; }
+
+/* 8. Find an installer ---------------------------------------------------- */
+
+/* The visible grid shows through the blue: a hairline in every gap between the twelve columns. */
+.r-installer { --rule: rgba(255, 255, 255, 0.2); }
+.r-installer__grid { padding-block: var(--section); row-gap: 2.5rem; align-items: start; }
+.r-installer__grid .grid-rule { margin-bottom: 0; }
+.r-installer__text { grid-column: 1 / span 5; display: grid; gap: 1.25rem; }
+.r-installer__text .lead { max-width: 40ch; color: var(--on-blue); }
+.r-installer__form { grid-column: 7 / -1; display: grid; gap: 1.25rem; padding: clamp(1.25rem, 1rem + 1vw, 2rem); background: var(--blue); border: 1px solid var(--white); }
+.r-installer__form label { font-size: var(--fs-small); }
+.r-installer__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+.r-installer__row input { min-height: 4rem; font-family: var(--mono); font-size: 1.3rem; letter-spacing: 0.02em; text-transform: uppercase; border-color: var(--white); }
+.r-installer__row .button { min-height: 4rem; padding-inline: 1.6rem; }
+.r-installer__more { font-size: var(--fs-small); color: var(--on-blue-2); }
+.r-installer__more a { color: var(--on-blue); font-weight: 600; }
+.r-installer__stat { grid-column: 7 / span 3; padding-top: 1rem; border-top: 1px solid var(--white); }
+.r-installer__stat--b { grid-column: 10 / span 3; }
+.r-installer .stat__what { color: var(--on-blue-2); }
+
+/* 9. Small screens -------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .r-hero .h1 { grid-column: 1 / span 7; }
+  .r-hero__intro { grid-column: 8 / -1; }
+  .r-plate__data { font-size: 0.7rem; }
+}
+
+/* Below 1100px the filters fold into a panel above the results, opened with the toggle. */
+@media (max-width: 1099px) {
+  .r-hero .h1 { grid-column: 1 / -1; }
+  .r-hero__intro { grid-column: 1 / span 9; margin-top: 1rem; }
+
+  .r-strip__head { grid-column: 1 / -1 !important; padding-left: 0; border-bottom: 1px solid var(--hair); padding-block: 1rem !important; }
+  .r-strip__head { flex-direction: row; align-items: baseline; justify-content: space-between; }
+  .r-strip__title { max-width: none; }
+  .r-strip .datastrip__cell:nth-child(2) { padding-left: 0; border-left: 0; }
+  .r-strip .r-strip__cell { grid-column: span 3; }
+  .r-strip .figure-xl { font-size: clamp(1.45rem, 1rem + 1.4vw, 1.9rem); }
+  .r-strip .r-to { font-size: 0.55em; letter-spacing: 0; }
+
+  /* The lineup captions: one column, and the three figures as ruled rows. */
+  .r-plate__cap { grid-template-columns: minmax(0, 1fr); }
+  .r-plate__cap .ref, .r-plate__name, .r-plate__what, .r-plate__data { grid-column: 1; grid-row: auto; }
+  .r-plate__cap .ref { padding-top: 0; }
+  .r-plate__data { grid-template-columns: minmax(0, 1fr); }
+  .r-plate__data > div, .r-plate__data > div + div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding: 0.35rem 0; border-left: 0; border-bottom: 1px solid var(--hair-on-blue); }
+
+  .r-filters { grid-column: 1 / -1; position: static; }
+  .r-filters__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .r-filters__body > * { grid-column: span 6; }
+  .r-filters__title { grid-column: 1 / -1; }
+  .js .r-filters__title { display: none; }
+  .js .r-filters__body { padding: 0.5rem 1rem 1rem; border: 1px solid var(--ink); border-top: 0; }
+  .r-filters__actions { grid-column: 1 / -1; }
+  .r-results { grid-column: 1 / -1; }
+
+  .r-comparebar__count { grid-column: 1 / span 4; }
+  .r-comparebar__list { grid-column: 5 / span 8; }
+  .r-comparebar__actions { grid-column: 1 / -1; justify-content: flex-start; }
+
+  .r-faq__side { grid-column: 1 / -1; padding-right: 0; margin-bottom: 1.5rem; }
+  .r-faq__list { grid-column: 1 / -1; }
+
+  .r-installer__text { grid-column: 1 / span 8; }
+  .r-installer__form { grid-column: 1 / span 10; }
+  .r-installer__stat { grid-column: 1 / span 5; }
+  .r-installer__stat--b { grid-column: 6 / span 5; }
+}
+
+@media (max-width: 899px) {
+  /* The range in figures: two a row. */
+  .r-strip .r-strip__cell { grid-column: span 6; padding-block: 1rem 1.1rem; }
+  .r-strip .datastrip__cell:nth-child(even) { padding-left: 0; border-left: 0; }
+  .r-strip .datastrip__cell:nth-child(odd):not(:first-child) { padding-left: 1rem; border-left: 1px solid var(--hair); }
+  .r-strip .datastrip__cell:nth-child(n + 4) { border-top: 1px solid var(--hair); }
+
+  .r-plate__cap { column-gap: 0.75rem; }
+  .r-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-others__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-guide__step { grid-column: 1 / -1; }
+  .r-guide__step > p:not(.r-guide__num):not(.r-guide__figure) { max-width: 60ch; }
+  .r-scale__bands li { padding: 0.85rem 0.7rem; min-height: 7rem; }
+  .r-scale__room { white-space: normal; }
+}
+
+/* Phones */
+@media (max-width: 699px) {
+  .r-hero { padding-top: 1rem; }
+  .r-hero .h1 { margin-top: 1.25rem; }
+  .r-hero__intro { grid-column: 1 / -1; }
+
+  .r-strip__head { padding-block: 0.9rem !important; }
+  .r-strip__codes { display: none; }
+  .r-strip .figure-xl { font-size: 1.45rem; }
+  .r-strip .unit { font-size: 0.85rem; }
+  .r-strip dd { column-gap: 0.4rem; }
+
+  /* The lineup: the Aero across the full width, the other two side by side below it. */
+  .r-plate { grid-column: span 6; }
+  .r-plate:first-child { grid-column: 1 / -1; }
+  .r-lineup__row { row-gap: 1.75rem; }
+  .r-plate__name { font-size: 1.2rem; }
+  /* The full-width Aero plate keeps its three figures side by side. */
+  .r-plate:first-child .r-plate__data { grid-template-columns: 1.25fr 0.8fr 1fr; }
+  .r-plate:first-child .r-plate__data > div { display: block; padding: 0.45rem 0.6rem 0 0; border-bottom: 0; }
+  .r-plate:first-child .r-plate__data > div + div { padding-left: 0.6rem; border-left: 1px solid var(--hair-on-blue); }
+  .r-plate:not(:first-child) .r-plate__ref { top: 0.6rem; left: 0.7rem; }
+  .r-plate:not(:first-child) .r-plate__what { font-size: var(--fs-micro); }
+
+  .r-filters__body > * { grid-column: 1 / -1; }
+  .js .r-filters__body { padding-inline: 0.85rem; }
+  .r-results__bar { align-items: center; }
+  .r-sort { width: 100%; }
+  .r-sort select { flex: 1; min-width: 0; }
+
+  /* A card becomes a row: the photo on the left, the name and figures on the right. */
+  .r-grid { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .r-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 0.9rem; align-content: start; padding-bottom: 1.25rem; border-top-width: 1px; }
+  .r-card:first-child { border-top-width: 2px; }
+  .r-card > * { grid-column: 2; }
+  .r-card__stage { grid-column: 1; grid-row: 1 / span 4; align-self: start; margin-top: 1rem; aspect-ratio: 1 / 1; }
+  .r-card__stage img { object-fit: contain; transform: scale(1.3) translateX(var(--shift, 0%)); }
+  .r-card__head { padding-top: 0.9rem; }
+  .r-card__specs { grid-template-columns: minmax(0, 1fr); margin-top: 0.6rem; }
+  .r-card__specs > div, .r-card__specs > div:nth-child(odd), .r-card__specs > div:nth-child(even) { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0; border-left: 0; }
+  .r-card__specs dd { margin-top: 0; font-size: 0.9rem; }
+  .r-card__compare { margin-top: 0.15rem; }
+
+  .r-comparebar__inner { padding-block: 0.65rem calc(0.65rem + env(safe-area-inset-bottom)); }
+  .r-comparebar__count { grid-column: 1 / -1; font-size: 0.95rem; }
+  .r-comparebar__list { display: none; }
+  .r-comparebar__actions { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; }
+
+  .r-scale__bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-scale__bands li + li { border-left: 0; }
+  .r-scale__bands li:nth-child(even) { border-left: 2px solid var(--white); }
+  .r-scale__bands li:nth-child(n + 3) { border-top: 2px solid var(--white); }
+  .r-scale__axis { display: none; }
+  .r-scale figcaption { padding-top: 0.75rem; }
+
+  .r-others__list { column-gap: 0.75rem; row-gap: 2rem; }
+  .r-other .h3 { font-size: 1rem; }
+
+  .r-installer__text, .r-installer__form { grid-column: 1 / -1; }
+  .r-installer__form { padding: 1rem; }
+  .r-installer__row { grid-template-columns: minmax(0, 1fr); }
+  .r-installer__stat { grid-column: 1 / span 6; }
+  .r-installer__stat--b { grid-column: 7 / span 6; }
+}

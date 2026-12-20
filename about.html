@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title leads with the name of the firm, then what it makes and where. Under 60 characters. -->
+  <title>About Holmvent | Air Conditioning Made in Sheffield</title>
+
+  <!-- SEO: the description says who, what, where, since when and how the products are sold. About 150 characters. -->
+  <meta name="description" content="Holmvent designs and makes air conditioners and heat pumps at its Sheffield works, founded in 1996, and sells them through 640 approved installers.">
+
+  <link rel="canonical" href="https://holmvent.example/about">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Holmvent">
+  <meta property="og:title" content="About Holmvent: air conditioning made in Sheffield">
+  <meta property="og:description" content="A UK designer and maker of air conditioners and air-to-air heat pumps, at its Sheffield works since 1996, selling through 640 approved installers.">
+  <meta property="og:url" content="https://holmvent.example/about">
+  <meta property="og:image" content="https://holmvent.example/assets/img/works-assembly-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Gloved hands fitting the front panel to an indoor unit on the assembly line at the Holmvent works in Sheffield">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E46FF'/%3E%3Cpath d='M9.5 8v16M22.5 8v16' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='M9.5 12.6h13M9.5 16h13M9.5 19.4h13' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Speed: the works photo is the largest thing on the first screen, so the browser fetches it first, in the smallest format it can show. -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/works-assembly-768.avif 768w, assets/img/works-assembly-1536.avif 1536w"
+        imagesizes="(min-width: 1100px) 50vw, 100vw">
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main one is fetched early. font-display: swap shows text straight away in a fallback font. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/about.css">
+
+  <!--
+    SEO: structured data for the breadcrumb, the page and the company, in one graph.
+
+    This is the page that describes Holmvent in full. The AboutPage says its main subject is the
+    Organization, and the Organization node carries the @id every other page points to
+    (https://holmvent.example/#organisation). Its founding date, founder, address, number of
+    employees, phone, email and the areas it serves all match the text on this page, so search
+    engines and AI assistants can check one against the other.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://holmvent.example/about#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://holmvent.example/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://holmvent.example/about" }
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://holmvent.example/about#webpage",
+        "url": "https://holmvent.example/about",
+        "name": "About Holmvent: air conditioning made in Sheffield",
+        "description": "Who Holmvent is: a UK designer and maker of air conditioners and air-to-air heat pumps, at its Sheffield works since 1996, with its history, how a unit is made and tested, why it sells through approved installers, its 7-year warranty and how to visit the works.",
+        "inLanguage": "en-GB",
+        "isPartOf": { "@type": "WebSite", "@id": "https://holmvent.example/#website", "name": "Holmvent", "url": "https://holmvent.example/" },
+        "breadcrumb": { "@id": "https://holmvent.example/about#breadcrumb" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://holmvent.example/assets/img/works-assembly-1536.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        "mainEntity": { "@id": "https://holmvent.example/#organisation" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://holmvent.example/#organisation",
+        "name": "Holmvent",
+        "url": "https://holmvent.example/",
+        "logo": "https://holmvent.example/assets/img/holmvent-logo.png",
+        "image": "https://holmvent.example/assets/img/works-assembly-1536.webp",
+        "description": "Holmvent is a UK designer and manufacturer of air conditioning and air-to-air heat pumps, founded in 1996. Its products are designed in the UK, assembled at the Holmvent works in Sheffield and sold through 640 approved installers across the UK and Ireland.",
+        "foundingDate": "1996",
+        "foundingLocation": { "@type": "Place", "name": "Sheffield", "address": { "@type": "PostalAddress", "addressLocality": "Sheffield", "addressCountry": "GB" } },
+        "founder": {
+          "@type": "Person",
+          "name": "Margaret Holt",
+          "jobTitle": "Founder",
+          "description": "Refrigeration engineer who founded Holmvent in Sheffield in 1996 with five colleagues."
+        },
+        "numberOfEmployees": { "@type": "QuantitativeValue", "value": 220 },
+        "telephone": "+44 114 496 0723",
+        "email": "sales@holmvent.example",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Holmvent Works, Calder Way",
+          "addressLocality": "Sheffield",
+          "postalCode": "S9 4HV",
+          "addressCountry": "GB"
+        },
+        "areaServed": ["GB", "IE"],
+        "knowsAbout": ["Air conditioning", "Air-to-air heat pumps", "Wall-mounted air conditioners", "Ceiling cassettes", "Ducted air conditioning", "Multi-split systems"],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "telephone": "+44 114 496 0723",
+            "email": "sales@holmvent.example",
+            "areaServed": ["GB", "IE"],
+            "availableLanguage": "en-GB",
+            "hoursAvailable": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30" }
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "technical support",
+            "description": "Technical support for installers: call the main number and choose option 2.",
+            "telephone": "+44 114 496 0723",
+            "areaServed": ["GB", "IE"],
+            "availableLanguage": "en-GB",
+            "hoursAvailable": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header grid">
+    <a class="logo" href="index.html" aria-label="Holmvent home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" fill="#1E46FF"/>
+        <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+        <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+      </svg>
+      <span>Holmvent</span>
+    </a>
+
+    <div class="site-header__bar">
+      <!-- SEO: plain text links to the main parts of the catalogue, in the HTML, on every page. -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="products.html">Products</a></li>
+          <li><a href="sectors.html">Sectors</a></li>
+          <li><a href="find-an-installer.html">Find an installer</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="trade.html">Trade</a></li>
+          <li><a href="about.html" aria-current="true">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <a class="site-header__link" href="search.html">Search</a>
+        <a class="site-header__phone" href="tel:+441144960723">0114 496 0723</a>
+        <a class="button button--small" href="request-a-quote.html">Request a quote</a>
+        <a class="menu-link" href="#footer-nav" data-menu aria-controls="site-nav">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== First screen ===== -->
+    <div class="ab-hero grid">
+      <div class="ab-hero__text">
+        <!-- SEO: the breadcrumb, matching the BreadcrumbList data above. -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">About</span></li>
+          </ol>
+        </nav>
+
+        <!-- SEO: one H1 that names the firm and says what it does and where. -->
+        <h1 class="h1">About Holmvent: air conditioning made in Sheffield</h1>
+
+        <!-- SEO: who, what, where, since when and how it sells, in two sentences. AI answers often quote a passage like this when someone asks who a company is. -->
+        <p class="ab-hero__lead lead">Holmvent is a UK designer and maker of air conditioners and air-to-air heat pumps. We have built them at our works in Sheffield since 1996, and we sell them only through 640 approved installers across the UK and Ireland.</p>
+        <p class="ab-hero__more">Margaret Holt, a refrigeration engineer, started the company with five colleagues in a rented unit by the River Don. Today 220 people design, build, test and support every unit we make.</p>
+
+        <div class="actions" data-buybar-hide>
+          <a class="button" href="find-an-installer.html">Find an installer</a>
+          <a class="button button--line" href="trade.html">Open a trade account</a>
+        </div>
+      </div>
+
+      <!-- Speed: the largest paint on the first screen. Preloaded in the head, fetchpriority="high", never lazy-loaded. -->
+      <figure class="ab-hero__stage stage stage--blue stage--grid stage--marked">
+        <div class="ab-hero__plate">
+          <picture>
+            <source type="image/avif" srcset="assets/img/works-assembly-768.avif 768w, assets/img/works-assembly-1536.avif 1536w" sizes="(min-width: 1100px) 50vw, 100vw">
+            <source type="image/webp" srcset="assets/img/works-assembly-768.webp 768w, assets/img/works-assembly-1536.webp 1536w" sizes="(min-width: 1100px) 50vw, 100vw">
+            <img src="assets/img/works-assembly-1536.webp" width="1536" height="1024" alt="Gloved hands fitting the front panel to an indoor unit on the assembly line at the Holmvent works, with finished units further down the line" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption class="fig-label"><span class="ref">Fig. 1</span><span>Indoor unit assembly line, Holmvent Works, Sheffield</span></figcaption>
+      </figure>
+    </div>
+
+    <!-- SEO: the key facts as labels and values. Each can be quoted on its own, and each matches the Organization data. -->
+    <section class="ab-facts" aria-labelledby="facts-heading">
+      <h2 class="visually-hidden" id="facts-heading">Holmvent key facts</h2>
+      <dl class="ab-facts__strip datastrip grid">
+        <div class="datastrip__cell">
+          <dt>Founded</dt>
+          <dd><span class="figure-xl">1996</span></dd>
+          <dd class="ab-facts__note">by Margaret Holt</dd>
+        </div>
+        <div class="datastrip__cell">
+          <dt>Made at</dt>
+          <dd><span class="figure-xl">Sheffield</span></dd>
+          <dd class="ab-facts__note">Holmvent Works, S9 4HV</dd>
+        </div>
+        <div class="datastrip__cell">
+          <dt>People at the works</dt>
+          <dd><span class="figure-xl">220</span></dd>
+          <dd class="ab-facts__note">from design to dispatch</dd>
+        </div>
+        <div class="datastrip__cell">
+          <dt>Approved installers</dt>
+          <dd><span class="figure-xl">640</span></dd>
+          <dd class="ab-facts__note">across the UK and Ireland</dd>
+        </div>
+        <div class="datastrip__cell">
+          <dt>Warranty</dt>
+          <dd><span class="figure-xl">7</span><span class="unit">years</span></dd>
+          <dd class="ab-facts__note">parts and labour</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===== History ===== -->
+    <!--
+      SEO: the history as dated, checkable facts: a year, what happened and the size of the firm at
+      the time. "Founded in Sheffield in 1996 by Margaret Holt" can be quoted; a general line about
+      experience cannot.
+    -->
+    <section class="section" id="history" aria-labelledby="history-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="history-heading">Holmvent history, 1996 to 2026</h2>
+        <p>Thirty years in six dates. Under each are the people at the works and the approved installers at the time; the blue bars show how the installer network grew.</p>
+      </div>
+
+      <div class="grid">
+        <ol class="ab-timeline" role="list">
+          <li class="ab-year" style="--v: 0.019">
+            <div class="ab-year__chart" aria-hidden="true"><span class="ab-year__bar"><span>12</span></span></div>
+            <p class="ab-year__date"><time datetime="1996">1996</time></p>
+            <h3 class="h3">Founded in Sheffield</h3>
+            <p>Margaret Holt, a refrigeration engineer, starts Holmvent with five colleagues in a rented unit by the River Don, to design a quieter wall-mounted unit.</p>
+            <dl class="ab-year__facts"><div><dt>People</dt><dd>6</dd></div><div><dt>Installers</dt><dd>12</dd></div></dl>
+          </li>
+          <li class="ab-year" style="--v: 0.148">
+            <div class="ab-year__chart" aria-hidden="true"><span class="ab-year__bar"><span>95</span></span></div>
+            <p class="ab-year__date"><time datetime="2003">2003</time></p>
+            <h3 class="h3">The works on Calder Way</h3>
+            <p>We move to the Holmvent Works on Calder Way, with our first assembly line and room to add ceiling cassettes and ducted units.</p>
+            <dl class="ab-year__facts"><div><dt>People</dt><dd>48</dd></div><div><dt>Installers</dt><dd>95</dd></div></dl>
+          </li>
+          <li class="ab-year" style="--v: 0.375">
+            <div class="ab-year__chart" aria-hidden="true"><span class="ab-year__bar"><span>240</span></span></div>
+            <p class="ab-year__date"><time datetime="2009">2009</time></p>
+            <h3 class="h3">Our own test chambers</h3>
+            <p>Our first test chambers are built at the works, from −25 to 50&nbsp;°C, and from then on every unit is run in one before it leaves.</p>
+            <dl class="ab-year__facts"><div><dt>People</dt><dd>110</dd></div><div><dt>Installers</dt><dd>240</dd></div></dl>
+          </li>
+          <li class="ab-year" style="--v: 0.641">
+            <div class="ab-year__chart" aria-hidden="true"><span class="ab-year__bar"><span>410</span></span></div>
+            <p class="ab-year__date"><time datetime="2016">2016</time></p>
+            <h3 class="h3">A 7-year warranty</h3>
+            <p>Units fitted and registered by an approved installer get a 7-year parts and labour warranty, which we still give today.</p>
+            <dl class="ab-year__facts"><div><dt>People</dt><dd>160</dd></div><div><dt>Installers</dt><dd>410</dd></div></dl>
+          </li>
+          <li class="ab-year" style="--v: 0.875">
+            <div class="ab-year__chart" aria-hidden="true"><span class="ab-year__bar"><span>560</span></span></div>
+            <p class="ab-year__date"><time datetime="2021">2021</time></p>
+            <h3 class="h3">R32 across the range</h3>
+            <p>Every unit moves to R32 refrigerant, which has about a third of the warming effect of the refrigerant it replaced.</p>
+            <dl class="ab-year__facts"><div><dt>People</dt><dd>195</dd></div><div><dt>Installers</dt><dd>560</dd></div></dl>
+          </li>
+          <li class="ab-year ab-year--now" style="--v: 1">
+            <div class="ab-year__chart" aria-hidden="true"><span class="ab-year__bar"><span>640</span></span></div>
+            <p class="ab-year__date"><time datetime="2026">2026</time></p>
+            <h3 class="h3">Wi-Fi in every wall unit</h3>
+            <p>Every wall-mounted unit now has Wi-Fi and the Holmvent app built in, and 640 approved installers fit our units across the UK and Ireland.</p>
+            <dl class="ab-year__facts"><div><dt>People</dt><dd>220</dd></div><div><dt>Installers</dt><dd>640</dd></div></dl>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== How a unit is made and tested ===== -->
+    <!-- SEO: how the product is made, as a numbered sequence. Search engines and AI assistants read an ordered list as steps in order. -->
+    <section class="section section--paper" id="made" aria-labelledby="made-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="made-heading">How a Holmvent unit is made and tested</h2>
+        <p>Every unit is designed in Sheffield, built on our line and run in a test chamber before it leaves, where we check it against its data sheet.</p>
+      </div>
+
+      <div class="grid">
+        <figure class="ab-test stage stage--marked">
+          <picture>
+            <source type="image/avif" srcset="assets/img/works-test-768.avif 768w, assets/img/works-test-1536.avif 1536w" sizes="(min-width: 1100px) 58vw, 100vw">
+            <source type="image/webp" srcset="assets/img/works-test-768.webp 768w, assets/img/works-test-1536.webp 1536w" sizes="(min-width: 1100px) 58vw, 100vw">
+            <img src="assets/img/works-test-1536.webp" width="1536" height="1024" alt="An engineer, seen from behind, at the glass door of a test chamber with a wall-mounted unit wired with sensors inside" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="fig-label ab-photo-label"><span class="ref">Fig. 2</span><span>Test chamber 1, Holmvent Works</span></figcaption>
+        </figure>
+
+        <div class="ab-test__text">
+          <h3 class="h3">The test chambers</h3>
+          <p>Each chamber has two rooms: one set to the temperature of a room indoors, and one that can be anywhere from −25 to 50&nbsp;°C, like the weather outside. Every unit runs in both modes while its output, power use and sound are checked.</p>
+          <dl class="title-block">
+            <div><dt>Each chamber</dt><dd>An indoor and an outdoor room</dd></div>
+            <div><dt>Outdoor room</dt><dd>−25 to 50 °C</dd></div>
+            <div><dt>Tested</dt><dd>Every unit, cooling then heating</dd></div>
+            <div><dt>Checked</dt><dd>Output, power use, sound</dd></div>
+            <div><dt>Results</dt><dd>Logged with each serial number</dd></div>
+          </dl>
+        </div>
+
+        <ol class="ab-process" role="list">
+          <li>
+            <p class="ab-process__num">01</p>
+            <h3 class="h3">Designed and proved</h3>
+            <p>Each range is designed by our engineers in Sheffield, then built as prototypes and run in the chambers until it meets its data sheet.</p>
+          </li>
+          <li>
+            <p class="ab-process__num">02</p>
+            <h3 class="h3">Parts checked in</h3>
+            <p>Coils, fans, casings and circuit boards are checked on arrival. Compressors come from specialist makers and are checked the same way.</p>
+          </li>
+          <li>
+            <p class="ab-process__num">03</p>
+            <h3 class="h3">Assembled on the line</h3>
+            <p>Each unit is built at its own station, by a team who build that range every day.</p>
+          </li>
+          <li>
+            <p class="ab-process__num">04</p>
+            <h3 class="h3">Pressure and leak tested</h3>
+            <p>Every refrigerant circuit is pressure tested and leak checked before it is charged with refrigerant.</p>
+          </li>
+          <li>
+            <p class="ab-process__num">05</p>
+            <h3 class="h3">Run in a test chamber</h3>
+            <p>Every unit runs in cooling and in heating in a test chamber, and its output, power use and sound are checked against its data sheet.</p>
+          </li>
+          <li>
+            <p class="ab-process__num">06</p>
+            <h3 class="h3">Logged and packed</h3>
+            <p>The results are logged with the serial number, so a warranty claim can be traced back to the line. Then the unit is packed for dispatch.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Why installers ===== -->
+    <!-- B2B: the reason the firm does not sell online, said plainly. It answers the first question a homeowner asks: why can I not just buy one? -->
+    <section class="section" id="installers" aria-labelledby="installers-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="installers-heading">Why we sell only through approved installers</h2>
+        <p>A split air conditioner is half product and half installation. These are the three reasons we leave the second half to people we have trained to do it.</p>
+      </div>
+
+      <div class="grid">
+        <ul class="ab-reasons" role="list">
+          <li class="ab-reason">
+            <div class="ab-reason__stage" aria-hidden="true">
+              <svg class="drawing" viewBox="0 0 240 170" focusable="false">
+                <path class="ln ln--fine" d="M51 34H119M51 26V42M119 26V42"/>
+                <circle class="ln" cx="85" cy="92" r="34"/>
+                <circle class="ln" cx="85" cy="92" r="15"/>
+                <circle class="ln ln--fine" cx="85" cy="92" r="11"/>
+                <path class="hatch" d="M64 70l-8 8M72 63l-14 14M108 70l8 8M100 63l14 14M64 114l-8-8M72 121l-14-14M108 114l8-8M100 121l14-14"/>
+                <circle class="ln" cx="167" cy="98" r="28"/>
+                <circle class="ln" cx="167" cy="98" r="10"/>
+                <circle class="ln ln--fine" cx="167" cy="98" r="7"/>
+                <path class="ln ln--fine" d="M139 140H195M139 132V148M195 132V148"/>
+              </svg>
+            </div>
+            <h3 class="h3">The fitting decides how it runs</h3>
+            <p>The installer sizes the room, runs and insulates the two copper pipes, pulls a vacuum and charges the system. That work decides how quiet and efficient the unit is, and how long it lasts.</p>
+          </li>
+          <li class="ab-reason">
+            <div class="ab-reason__stage" aria-hidden="true">
+              <svg class="drawing" viewBox="0 0 240 170" focusable="false">
+                <circle class="ln" cx="120" cy="70" r="48"/>
+                <circle class="ln ln--fine" cx="120" cy="70" r="40"/>
+                <path class="ln ln--fine" d="M86 98l6-5M80 70h8M86 42l6 5M120 30v8M154 42l-6 5M160 70h-8M154 98l-6-5"/>
+                <path class="ln" d="M120 70L146 50"/>
+                <circle class="ln" cx="120" cy="70" r="5"/>
+                <path class="ln" d="M96 118H144V134H96Z"/>
+                <path class="ln ln--fine" d="M104 134V160M136 134V160M120 134V152"/>
+              </svg>
+            </div>
+            <h3 class="h3">The law on refrigerant</h3>
+            <p>In the UK, only an F-gas certified engineer may install, service or open a system that holds refrigerant. Every Holmvent approved installer holds that certificate.</p>
+          </li>
+          <li class="ab-reason">
+            <div class="ab-reason__stage" aria-hidden="true">
+              <svg class="drawing" viewBox="0 0 240 170" focusable="false">
+                <path class="ln" d="M72 14H168V156H72Z"/>
+                <path class="ln ln--fine" d="M88 36H152M88 50H140M88 64H148"/>
+                <path class="ln" d="M88 84H152V106H88Z"/>
+                <path class="ln ln--fine" d="M96 95H144"/>
+                <circle class="ln" cx="140" cy="134" r="13"/>
+                <circle class="ln ln--fine" cx="140" cy="134" r="8"/>
+                <path class="ln ln--fine" d="M88 130H118M88 140H112"/>
+              </svg>
+            </div>
+            <h3 class="h3">One warranty, one name</h3>
+            <p>When the job is done, the installer registers the unit, which starts the 7-year warranty. If anything goes wrong, you call the person who fitted it.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Warranty ===== -->
+    <!-- SEO: the warranty in plain words, as labels and answers. "What does the warranty cover" is one of the first questions people ask, and AI answers quote specific terms. -->
+    <section class="band-blue ab-warranty" id="warranty" aria-labelledby="warranty-heading">
+      <div class="grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="ab-warranty__head">
+          <h2 class="h2" id="warranty-heading">The 7-year warranty, in plain words</h2>
+          <p class="ab-warranty__figure"><span class="figure-xl">7</span><span class="unit">years</span></p>
+          <p class="ab-warranty__what">parts and labour, indoor and outdoor unit</p>
+          <a class="button button--white" href="warranty.html">Read the full warranty terms</a>
+        </div>
+        <dl class="ab-warranty__terms">
+          <div><dt>What it covers</dt><dd>Parts and labour on the indoor and the outdoor unit, for 7 years from the day they are fitted.</dd></div>
+          <div><dt>Who gets it</dt><dd>Anyone with a Holmvent unit fitted and registered by an approved installer, at home or at work. Your installer registers it for you.</dd></div>
+          <div><dt>What keeps it</dt><dd>A service once a year by an approved installer, who notes it against your registration.</dd></div>
+          <div><dt>What it does not cover</dt><dd>Damage from accidents or misuse, work by anyone who is not an approved installer, and the filters, which you clean yourself.</dd></div>
+          <div><dt>How to claim</dt><dd>Call your installer, or us on <a href="tel:+441144960723">0114 496 0723</a>. Have the serial number from the side of the indoor unit to hand.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== The works ===== -->
+    <!-- SEO: the address as text, the same as in the footer and the Organization data, with how to visit. The drawing is a site plan with a numbered key in the HTML. -->
+    <section class="section" id="works" aria-labelledby="works-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="works-heading">The works in Sheffield</h2>
+        <p>Design, assembly, testing, dispatch and installer training are all on one site in the east of the city, a few minutes from the M1.</p>
+      </div>
+
+      <div class="grid">
+        <div class="ab-works__text">
+          <div class="ab-works__contact">
+            <address class="ab-works__address">
+              <strong>Holmvent Works</strong><br>
+              Calder Way<br>
+              Sheffield S9 4HV
+            </address>
+            <p class="ab-works__phone"><a href="tel:+441144960723">0114 496 0723</a></p>
+            <p class="small">Monday to Friday, 8am to 5.30pm. Installers, choose option 2: the technical support line is answered here at the works. <a class="link" href="mailto:sales@holmvent.example">sales@holmvent.example</a></p>
+          </div>
+          <div class="ab-works__visit">
+            <h3 class="h3">Visits by appointment</h3>
+            <p>Installers, specifiers and customers are welcome by appointment, Monday to Friday. A visit takes about two hours and covers the line, the test chambers and the training centre. Please wear flat, closed shoes.</p>
+            <p>Park in the visitor bays inside the gate on Calder Way. Reception is the glass door beside the training centre.</p>
+          </div>
+        </div>
+
+        <figure class="ab-plan stage stage--grid stage--marked">
+          <div class="ab-plan__scroll" tabindex="0" role="region" aria-label="Site plan of the Holmvent works, scrolls sideways on small screens">
+            <svg class="drawing ab-plan__svg" viewBox="0 0 1200 760" role="img" aria-labelledby="plan-title" focusable="false">
+              <title id="plan-title">Site plan of the Holmvent works on Calder Way, with the reception, office and training centre, assembly hall, test chambers, goods in, parking and delivery yard numbered 1 to 7</title>
+              <!-- Calder Way -->
+              <path class="ln" d="M0 610H1200M0 690H1200"/>
+              <path class="ln ln--fine ab-dash" d="M0 650H1200"/>
+              <text class="ab-t ab-t--road" x="1150" y="679" text-anchor="end">Calder Way</text>
+              <!-- Site boundary, with the pedestrian gate and the vehicle gate -->
+              <path class="ln ln--fine ab-fence" d="M460 590H40V60H1080V590H700M620 590H500"/>
+              <!-- 3 Assembly hall -->
+              <path class="ln" d="M80 100H640V370H80Z"/>
+              <path class="ln ln--fine ab-dash" d="M160 100V370M240 100V370M320 100V370M400 100V370M480 100V370M560 100V370"/>
+              <!-- 4 Test chambers -->
+              <path class="ln" d="M640 100H820V260H640Z"/>
+              <path class="ln ln--fine" d="M656 118H724V210H656ZM736 118H804V210H736Z"/>
+              <!-- 5 Goods in and dispatch, with three loading doors on the yard -->
+              <path class="ln" d="M840 100H1040V370H840Z"/>
+              <path class="ln" d="M870 370H910V384H870ZM930 370H970V384H930ZM990 370H1030V384H990Z"/>
+              <!-- 2 Design office and training centre -->
+              <path class="ln" d="M80 420H380V560H80Z"/>
+              <path class="ln ln--fine" d="M80 490H380M230 420V490"/>
+              <!-- 1 Reception -->
+              <path class="ab-blue" d="M380 450H470V560H380Z"/>
+              <!-- 6 Visitor parking -->
+              <path class="ln ln--fine" d="M500 420H620M500 450H620M500 480H620M500 510H620M500 540H620M500 570H620M500 420V570"/>
+              <!-- 7 Delivery yard: the lorry route from the gate to the doors -->
+              <path class="ln ln--fine ab-dash" d="M660 610V470H950V392"/>
+              <!-- Visitor route from the pedestrian gate to reception -->
+              <path class="ab-route" d="M480 610V576H425V562"/>
+              <!-- Numbers -->
+              <g class="ab-num"><circle cx="425" cy="505" r="22"/><text x="425" y="513" text-anchor="middle">1</text></g>
+              <g class="ab-num"><circle cx="230" cy="525" r="22"/><text x="230" y="533" text-anchor="middle">2</text></g>
+              <g class="ab-num"><circle cx="360" cy="235" r="22"/><text x="360" y="243" text-anchor="middle">3</text></g>
+              <g class="ab-num"><circle cx="730" cy="236" r="22"/><text x="730" y="244" text-anchor="middle">4</text></g>
+              <g class="ab-num"><circle cx="940" cy="235" r="22"/><text x="940" y="243" text-anchor="middle">5</text></g>
+              <g class="ab-num"><circle cx="560" cy="495" r="22"/><text x="560" y="503" text-anchor="middle">6</text></g>
+              <g class="ab-num"><circle cx="820" cy="525" r="22"/><text x="820" y="533" text-anchor="middle">7</text></g>
+              <!-- North point -->
+              <circle class="ln ln--fine" cx="1140" cy="132" r="26"/>
+              <path class="ab-north" d="M1140 100L1152 140L1140 132L1128 140Z"/>
+              <text class="ab-t" x="1140" y="88" text-anchor="middle">N</text>
+              <!-- Scale bar, 50 m -->
+              <path class="ab-scale" d="M40 716H100V728H40ZM160 716H220V728H160Z"/>
+              <path class="ln ln--fine" d="M40 716H340V728H40ZM100 716V728M160 716V728M220 716V728M280 716V728"/>
+              <text class="ab-t" x="40" y="752">0</text>
+              <text class="ab-t" x="190" y="752" text-anchor="middle">25</text>
+              <text class="ab-t" x="340" y="752" text-anchor="middle">50 m</text>
+            </svg>
+          </div>
+          <figcaption class="fig-label"><span class="ref">Fig. 3</span><span>Site plan, Holmvent Works, Calder Way</span></figcaption>
+          <p class="ab-plan__hint">Scroll the plan sideways to see the whole site.</p>
+          <ol class="ab-plan__key" role="list">
+            <li><span class="ab-plan__n">1</span>Reception and visitor entrance</li>
+            <li><span class="ab-plan__n">2</span>Design office and training centre</li>
+            <li><span class="ab-plan__n">3</span>Assembly hall</li>
+            <li><span class="ab-plan__n">4</span>Test chambers</li>
+            <li><span class="ab-plan__n">5</span>Goods in and dispatch</li>
+            <li><span class="ab-plan__n">6</span>Visitor parking</li>
+            <li><span class="ab-plan__n">7</span>Delivery yard and lorry gate</li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Two routes ===== -->
+    <!--
+      B2B: the two kinds of visitor, each sent to the right place. Homeowners and businesses search
+      for an installer with a real GET form; installers open a trade account. Both work without the script.
+    -->
+    <section class="ab-routes grid" id="routes" aria-label="Find an installer or open a trade account" data-buybar-hide>
+      <div class="ab-routes__half ab-routes__half--blue band-blue">
+        <h2 class="h2">For homeowners and businesses</h2>
+        <p>We do not sell direct. An approved installer near you surveys the room, gives you a written quote, fits the system and registers your 7-year warranty.</p>
+        <form class="ab-routes__form" action="find-an-installer.html" method="get">
+          <div class="inline-form">
+            <div class="field">
+              <label for="postcode">Your postcode</label>
+              <input id="postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" required>
+            </div>
+            <button class="button button--white" type="submit">Find an installer</button>
+          </div>
+        </form>
+        <p class="ab-routes__more">Prefer us to pass your details on? <a href="request-a-quote.html">Request a quote</a> and an approved installer near you will call.</p>
+      </div>
+      <div class="ab-routes__half ab-routes__half--paper">
+        <h2 class="h2">For installers</h2>
+        <p>Open a trade account for trade prices, stock, technical support on option 2 and training days at the works. To fit with our 7-year warranty, become an approved installer.</p>
+        <div class="actions">
+          <a class="button" href="trade.html">Open a trade account</a>
+          <a class="button button--line" href="approved-installers.html">Become an approved installer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEO: the company's name, address and phone as plain text, the same on every page and in the Organization data. -->
+  <footer class="footer grid">
+    <div class="footer__firm">
+      <a class="logo" href="index.html" aria-label="Holmvent home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" fill="#1E46FF"/>
+          <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+          <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+        </svg>
+        <span>Holmvent</span>
+      </a>
+      <p class="footer__about">Air conditioning and air-to-air heat pumps, designed in the UK and assembled in Sheffield since 1996.</p>
+      <address>Holmvent<br>Holmvent Works, Calder Way<br>Sheffield S9 4HV</address>
+      <a class="footer__phone" href="tel:+441144960723">0114 496 0723</a>
+      <p class="footer__hours">Monday to Friday, 8am to 5.30pm. Technical support for installers on the same number, option 2. <a href="mailto:sales@holmvent.example">sales@holmvent.example</a></p>
+    </div>
+
+    <nav id="footer-nav" aria-labelledby="footer-products">
+      <h2 id="footer-products">Products</h2>
+      <ul role="list">
+        <li><a href="wall-mounted.html">Wall-mounted</a></li>
+        <li><a href="floor-standing-consoles.html">Floor-standing consoles</a></li>
+        <li><a href="ceiling-cassettes.html">Ceiling cassettes</a></li>
+        <li><a href="ducted-units.html">Ducted units</a></li>
+        <li><a href="multi-split-systems.html">Multi-split systems</a></li>
+        <li><a href="outdoor-units.html">Outdoor units</a></li>
+        <li><a href="controls-and-accessories.html">Controls and accessories</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-support">
+      <h2 id="footer-support">Support</h2>
+      <ul role="list">
+        <li><a href="find-an-installer.html">Find an installer</a></li>
+        <li><a href="request-a-quote.html">Request a quote</a></li>
+        <li><a href="guides/what-size-air-conditioner.html">Sizing guide</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="warranty.html">Warranty</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-trade">
+      <h2 id="footer-trade">Trade</h2>
+      <ul role="list">
+        <li><a href="trade.html">Open a trade account</a></li>
+        <li><a href="technical-support.html">Technical support</a></li>
+        <li><a href="downloads.html">CAD and BIM library</a></li>
+        <li><a href="approved-installers.html">Become an approved installer</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-company">
+      <h2 id="footer-company">Company</h2>
+      <ul role="list">
+        <li><a href="about.html">About Holmvent</a></li>
+        <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__legal">
+      <p>© 2026 Holmvent. Designed in the UK, assembled in Sheffield.</p>
+      <ul role="list">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- B2B: on a phone, the two next steps stay in reach. The script hides the bar while the same buttons are on screen. -->
+  <div class="buybar sticky-buy" data-buybar>
+    <a class="button" href="request-a-quote.html">Request a quote</a>
+    <a class="button button--ink" href="find-an-installer.html">Find an installer</a>
+  </div>
+
+  <!-- Speed: one small shared script, loaded after the page has been read. The page works without it. -->
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

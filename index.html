@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the brand, then what it makes and where, in the words people search with. About 60 characters. -->
+  <title>Holmvent | Air Conditioners and Heat Pumps, Made in Sheffield</title>
+
+  <!-- SEO: the description says what Holmvent makes, where, since when and how to buy it. About 150 characters. -->
+  <meta name="description" content="Air conditioners and heat pumps designed in the UK and assembled in Sheffield since 1996. Fitted by 640 approved installers, with a 7-year warranty.">
+
+  <link rel="canonical" href="https://holmvent.example/">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Holmvent">
+  <meta property="og:title" content="Holmvent: air conditioners and heat pumps, made in Sheffield">
+  <meta property="og:description" content="Air conditioners that cool and heat, designed in the UK, assembled in Sheffield since 1996 and fitted by 640 approved installers.">
+  <meta property="og:url" content="https://holmvent.example/">
+  <meta property="og:image" content="https://holmvent.example/assets/img/aero-hero-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="The Aero indoor unit in white, seen from the front left, on a pale grey background">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E46FF'/%3E%3Cpath d='M9.5 8v16M22.5 8v16' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='M9.5 12.6h13M9.5 16h13M9.5 19.4h13' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+
+  <!-- Every phone number on the page is already a link, so phones are told not to guess at others, such as model codes. -->
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Speed: the drawing of the Aero is the largest picture on the first screen, so the browser is told to fetch it first. -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/aero-front-768.avif 768w, assets/img/aero-front-1536.avif 1536w"
+        imagesizes="(min-width: 900px) 34vw, 75vw">
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main one is fetched early. font-display: swap shows the text at once in a fallback font. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <!--
+    SEO: the organisation, described in full, once, here on the home page. Every other page names it
+    by its @id (https://holmvent.example/#organisation) instead of describing it again, so search
+    engines and AI assistants find one consistent set of facts: name, address, phone, founding year,
+    size and what it makes. Every fact matches the visible page and the footer.
+
+    hasOfferCatalog lists the seven product ranges, each with its own page. There are no offers or
+    prices in it on purpose: Holmvent does not sell online, and an installer quotes the price.
+
+    The WebSite node gives the site a name. There is no search box markup: Google no longer shows
+    a search box in results, so it would add nothing.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://holmvent.example/#organisation",
+        "name": "Holmvent",
+        "url": "https://holmvent.example/",
+        "logo": "https://holmvent.example/assets/img/holmvent-logo.png",
+        "image": "https://holmvent.example/assets/img/works-assembly-1536.webp",
+        "description": "Holmvent is a UK designer and manufacturer of air conditioning and air-to-air heat pumps, founded in 1996. Its products are designed in the UK, assembled at the Holmvent works in Sheffield and sold through 640 approved installers across the UK and Ireland.",
+        "foundingDate": "1996",
+        "numberOfEmployees": { "@type": "QuantitativeValue", "value": 220 },
+        "telephone": "+44 114 496 0723",
+        "email": "sales@holmvent.example",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Holmvent Works, Calder Way",
+          "addressLocality": "Sheffield",
+          "postalCode": "S9 4HV",
+          "addressCountry": "GB"
+        },
+        "areaServed": ["GB", "IE"],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "telephone": "+44 114 496 0723",
+            "email": "sales@holmvent.example",
+            "areaServed": ["GB", "IE"],
+            "availableLanguage": "en-GB",
+            "hoursAvailable": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30" }
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "technical support",
+            "description": "Technical support for installers: call the main number and choose option 2.",
+            "telephone": "+44 114 496 0723",
+            "areaServed": ["GB", "IE"],
+            "availableLanguage": "en-GB",
+            "hoursAvailable": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30" }
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Holmvent air conditioners and heat pumps",
+          "url": "https://holmvent.example/products",
+          "itemListElement": [
+            { "@type": "OfferCatalog", "name": "Wall-mounted air conditioners", "url": "https://holmvent.example/products/wall-mounted", "description": "The Aero, Linea and Aero Pro, from 2.5 to 7.0 kW." },
+            { "@type": "OfferCatalog", "name": "Floor-standing consoles", "url": "https://holmvent.example/products/floor-standing-consoles", "description": "The Terra, in 2.5 and 3.5 kW." },
+            { "@type": "OfferCatalog", "name": "Ceiling cassettes", "url": "https://holmvent.example/products/ceiling-cassettes", "description": "The Quad, from 3.5 to 10.0 kW." },
+            { "@type": "OfferCatalog", "name": "Ducted units", "url": "https://holmvent.example/products/ducted-units", "description": "The Duct, from 5.0 to 12.5 kW." },
+            { "@type": "OfferCatalog", "name": "Multi-split systems", "url": "https://holmvent.example/products/multi-split-systems", "description": "The Multi 2 and Multi 3 outdoor units, for two or three indoor units." },
+            { "@type": "OfferCatalog", "name": "Outdoor units", "url": "https://holmvent.example/products/outdoor-units", "description": "The matching outdoor unit for every indoor unit." },
+            { "@type": "OfferCatalog", "name": "Controls and accessories", "url": "https://holmvent.example/products/controls-and-accessories", "description": "A wired wall controller, the Holmvent app and a building management gateway." }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://holmvent.example/#website",
+        "url": "https://holmvent.example/",
+        "name": "Holmvent",
+        "inLanguage": "en-GB",
+        "publisher": { "@id": "https://holmvent.example/#organisation" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://holmvent.example/#webpage",
+        "url": "https://holmvent.example/",
+        "name": "Holmvent: air conditioners and heat pumps, made in Sheffield",
+        "inLanguage": "en-GB",
+        "isPartOf": { "@id": "https://holmvent.example/#website" },
+        "about": { "@id": "https://holmvent.example/#organisation" },
+        "primaryImageOfPage": "https://holmvent.example/assets/img/aero-front-1536.webp"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SEO: the same four questions and answers that are visible lower down the page, word for word. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Where are Holmvent air conditioners made?", "acceptedAnswer": { "@type": "Answer", "text": "Holmvent air conditioners are designed in the UK and assembled at the Holmvent works on Calder Way in Sheffield, where we have made them since 1996. We employ 220 people." } },
+      { "@type": "Question", "name": "Can I buy direct from Holmvent?", "acceptedAnswer": { "@type": "Answer", "text": "No, we sell only through approved installers, because every system has to be fitted by an F-gas certified installer. Find an approved installer near you, or request a quote and one will call you." } },
+      { "@type": "Question", "name": "Do Holmvent air conditioners heat as well as cool?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, every Holmvent indoor unit is an air-to-air heat pump that heats as well as cools. In winter it takes heat from the outdoor air and moves it into the room, so it warms the air in the room it is fitted in, not radiators or hot water." } },
+      { "@type": "Question", "name": "What does the Holmvent warranty cover?", "acceptedAnswer": { "@type": "Answer", "text": "Every Holmvent system is covered for 7 years, parts and labour, when it is fitted and registered by an approved installer. The warranty covers both the indoor and the outdoor unit, and your installer registers it for you when the job is finished." } }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header grid">
+    <a class="logo" href="index.html" aria-label="Holmvent home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" fill="#1E46FF"/>
+        <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+        <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+      </svg>
+      <span>Holmvent</span>
+    </a>
+
+    <div class="site-header__bar">
+      <!-- SEO: plain text links to the main parts of the catalogue, in the HTML, on every page. -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="products.html">Products</a></li>
+          <li><a href="sectors.html">Sectors</a></li>
+          <li><a href="find-an-installer.html">Find an installer</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="trade.html">Trade</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <a class="site-header__link" href="search.html">Search</a>
+        <a class="site-header__phone" href="tel:+441144960723">0114 496 0723</a>
+        <a class="button button--small" href="request-a-quote.html">Request a quote</a>
+        <a class="menu-link" href="#footer-nav" data-menu aria-controls="site-nav">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== First screen ===== -->
+    <div class="h-hero grid">
+      <div class="h-hero__text">
+        <!-- SEO: one H1. It says what Holmvent makes and where, not only the brand name. -->
+        <h1 class="h1">Air conditioners and heat pumps, made in Sheffield</h1>
+
+        <!-- SEO: the opening says what the company makes, where, and how you buy it. AI answers about a company often quote a line like this. -->
+        <p class="h-hero__lead lead">We design air conditioners that cool and heat, from a single wall unit to a ducted system for a whole floor, and assemble them at our works in Sheffield. You buy one through an approved installer, who surveys the room, fits it and registers a <span class="nowrap">7-year</span> warranty.</p>
+
+        <!-- B2B: how to buy, on the first screen. A real GET form that opens the installer finder with the postcode filled in. -->
+        <form class="h-hero__form" action="find-an-installer.html" method="get" data-buybar-hide>
+          <div class="inline-form">
+            <div class="field">
+              <label for="hero-postcode">Find an approved installer near you</label>
+              <input id="hero-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="Your postcode" required>
+            </div>
+            <button class="button" type="submit">Find an installer</button>
+          </div>
+        </form>
+
+        <p class="h-hero__more">
+          <a class="link" href="products.html">See all products</a>
+          <a class="link" href="trade.html">Installers: open a trade account</a>
+        </p>
+      </div>
+
+      <!--
+        The first screen's drawing: the Aero on a grey plate, measured, on a full blue field, with a
+        title block that says where it is made. Every measurement is text.
+        Speed: the photo is preloaded and never lazy-loaded.
+      -->
+      <figure class="h-hero__field stage stage--blue stage--grid stage--marked">
+        <figcaption class="fig-label h-hero__label"><span class="ref">Fig. 1</span><span>Aero 35 indoor unit, front and side view</span></figcaption>
+
+        <div class="h-sheet">
+          <div class="h-sheet__front stage stage--grid">
+            <picture>
+              <source type="image/avif" srcset="assets/img/aero-front-768.avif 768w, assets/img/aero-front-1536.avif 1536w" sizes="(min-width: 900px) 34vw, 75vw">
+              <source type="image/webp" srcset="assets/img/aero-front-768.webp 768w, assets/img/aero-front-1536.webp 1536w" sizes="(min-width: 900px) 34vw, 75vw">
+              <img src="assets/img/aero-front-1536.webp" width="1536" height="1024" alt="Front view of the Aero indoor unit, a white wall-mounted air conditioner, with its width and height marked" fetchpriority="high" decoding="async">
+            </picture>
+            <!-- The dimension lines sit on the edges of the unit in the photo. The viewBox is the photo's own size, so they stay on the edges at any width. -->
+            <svg class="dims" viewBox="0 200 1536 624" aria-hidden="true" focusable="false">
+              <path class="dim__ext" d="M232 345V243M1304 345V243"/>
+              <path class="dim__line" pathLength="1" d="M232 271H1304"/>
+              <path class="dim__tick" d="M220 283l24-24M1292 283l24-24"/>
+              <path class="dim__ext" d="M216 361H114M216 674H114"/>
+              <path class="dim__line" pathLength="1" d="M142 361V674"/>
+              <path class="dim__tick" d="M130 373l24-24M130 686l24-24"/>
+            </svg>
+            <span class="dim-label" style="left: 50%; top: 11.38%">W 805 mm</span>
+            <span class="dim-label dim-label--v" style="left: 9.25%; top: 50.88%">H 285 mm</span>
+          </div>
+
+          <div class="h-sheet__side">
+            <svg class="drawing" viewBox="0 200 512 624" role="img" aria-labelledby="side-title" focusable="false">
+              <title id="side-title">Side view of the Aero on its wall, showing its depth of 194 mm</title>
+              <path class="hatch" d="M150 236l-26 26M150 262l-26 26M150 288l-26 26M150 314l-26 26M150 340l-26 26M150 366l-26 26M150 392l-26 26M150 418l-26 26M150 444l-26 26M150 470l-26 26M150 496l-26 26M150 522l-26 26M150 548l-26 26M150 574l-26 26M150 600l-26 26M150 626l-26 26M150 652l-26 26M150 678l-26 26M150 704l-26 26M150 730l-26 26M150 756l-26 26M150 782l-26 26"/>
+              <path class="ln" d="M150 226V818"/>
+              <path class="ln" d="M150 361H330C351 361 363 373 363 394V606C363 636 350 656 322 674H150Z"/>
+              <path class="ln ln--fine" d="M340 361V646M296 674L366 652"/>
+              <path class="ln ln--fine" stroke-dasharray="10 8" d="M164 376V660"/>
+            </svg>
+            <svg class="dims" viewBox="0 200 512 624" aria-hidden="true" focusable="false">
+              <path class="dim__ext" d="M150 690V792M363 690V792"/>
+              <path class="dim__line" pathLength="1" d="M150 764H363"/>
+              <path class="dim__tick" d="M138 776l24-24M351 776l24-24"/>
+            </svg>
+            <span class="dim-label" style="left: 50%; top: 90.38%">D 194 mm</span>
+          </div>
+        </div>
+
+        <dl class="title-block h-hero__block">
+          <div><dt>Drawing</dt><dd>Aero indoor unit</dd></div>
+          <div><dt>Model</dt><dd>Aero 35, HV-AER-35</dd></div>
+          <div><dt>Assembled</dt><dd>Holmvent works, Sheffield</dd></div>
+          <div><dt>Since</dt><dd>1996</dd></div>
+        </dl>
+      </figure>
+    </div>
+
+    <!-- B2B: how buying works, in three steps, right under the first screen. -->
+    <section class="h-steps grid" aria-labelledby="steps-heading">
+      <h2 class="h-steps__title" id="steps-heading">How to buy a Holmvent air conditioner</h2>
+      <ol class="h-steps__list" role="list">
+        <li><span class="h-steps__num">01</span><p><strong>Find an approved installer.</strong> Search by postcode, or request a quote and one near you will call.</p></li>
+        <li><span class="h-steps__num">02</span><p><strong>Get a written quote.</strong> The installer surveys the room and prices the unit and the fitting.</p></li>
+        <li><span class="h-steps__num">03</span><p><strong>Have it fitted.</strong> The installer fits both units and registers your <span class="nowrap">7-year</span> warranty.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===== Product ranges ===== -->
+    <!--
+      SEO: an index of every range, each a plain link with the range name as its words, a photo and
+      a line of capacities. The home page is usually the page other sites link to most, so these
+      links pass that weight on to the range pages and tell search engines what each one is about.
+    -->
+    <section class="section h-ranges" aria-labelledby="ranges-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="ranges-heading">Holmvent product ranges</h2>
+        <p>Seven ranges, from a single wall unit to a ducted system for a whole floor. Every indoor unit cools and heats, and every one is fitted by an approved installer.</p>
+      </div>
+
+      <div class="grid">
+        <ol class="h-index" role="list">
+          <li class="h-range h-range--wide">
+            <div class="h-range__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/aero-hero-768.avif 768w, assets/img/aero-hero-1536.avif 1536w" sizes="(min-width: 900px) 48vw, 100vw">
+                <img src="assets/img/aero-hero-768.webp" srcset="assets/img/aero-hero-768.webp 768w, assets/img/aero-hero-1536.webp 1536w" sizes="(min-width: 900px) 48vw, 100vw" width="1536" height="1024" alt="The Aero wall-mounted indoor unit in white" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="h-range__body">
+              <p class="h-range__num">01</p>
+              <h3 class="h3"><a class="h-range__link" href="wall-mounted.html">Wall-mounted air conditioners</a></h3>
+              <p class="h-range__data">2.5 to 7.0 kW <span>Nine models in three designs</span></p>
+              <p class="h-range__what">A split unit high on the wall, for bedrooms, living rooms, offices and meeting rooms.</p>
+              <ul class="h-range__models" role="list">
+                <li><a href="aero-wall-mounted-air-conditioner.html">Aero</a><span>2.5 to 7.0 kW</span></li>
+                <li><a href="linea-wall-mounted-air-conditioner.html">Linea</a><span>2.5 and 3.5 kW</span></li>
+                <li><a href="aero-pro-wall-mounted-air-conditioner.html">Aero Pro</a><span>2.5 to 5.0 kW</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="h-range">
+            <div class="h-range__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/terra-hero-768.avif 768w, assets/img/terra-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/terra-hero-768.webp" srcset="assets/img/terra-hero-768.webp 768w, assets/img/terra-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Terra floor-standing console" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <p class="h-range__num">02</p>
+            <h3 class="h3"><a class="h-range__link" href="floor-standing-consoles.html">Floor-standing consoles</a></h3>
+            <p class="h-range__data">2.5 and 3.5 kW <span>Terra</span></p>
+            <p class="h-range__what">Low on the wall or under a window, where there is no space up high.</p>
+          </li>
+          <li class="h-range">
+            <div class="h-range__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/quad-hero-768.avif 768w, assets/img/quad-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/quad-hero-768.webp" srcset="assets/img/quad-hero-768.webp 768w, assets/img/quad-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Quad ceiling cassette seen from below" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <p class="h-range__num">03</p>
+            <h3 class="h3"><a class="h-range__link" href="ceiling-cassettes.html">Ceiling cassettes</a></h3>
+            <p class="h-range__data">3.5 to 10.0 kW <span>Quad</span></p>
+            <p class="h-range__what">Flush in a suspended ceiling, blowing four ways, for open-plan offices and shops.</p>
+          </li>
+          <li class="h-range">
+            <div class="h-range__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/duct-hero-768.avif 768w, assets/img/duct-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/duct-hero-768.webp" srcset="assets/img/duct-hero-768.webp 768w, assets/img/duct-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Duct ducted unit, a long flat metal box" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <p class="h-range__num">04</p>
+            <h3 class="h3"><a class="h-range__link" href="ducted-units.html">Ducted units</a></h3>
+            <p class="h-range__data">5.0 to 12.5 kW <span>Duct</span></p>
+            <p class="h-range__what">Hidden above the ceiling with only the grilles on show.</p>
+          </li>
+          <li class="h-range">
+            <div class="h-range__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/multi-hero-768.avif 768w, assets/img/multi-hero-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/multi-hero-768.webp" srcset="assets/img/multi-hero-768.webp 768w, assets/img/multi-hero-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="A Multi outdoor unit, wide and white, with two fans" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <p class="h-range__num">05</p>
+            <h3 class="h3"><a class="h-range__link" href="multi-split-systems.html">Multi-split systems</a></h3>
+            <p class="h-range__data">2 or 3 indoor units <span>Multi 2 and Multi 3</span></p>
+            <p class="h-range__what">One outdoor unit for two or three indoor units in different rooms.</p>
+          </li>
+          <li class="h-range">
+            <div class="h-range__stage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/aero-outdoor-768.avif 768w, assets/img/aero-outdoor-1536.avif 1536w" sizes="(min-width: 900px) 24vw, 50vw">
+                <img src="assets/img/aero-outdoor-768.webp" srcset="assets/img/aero-outdoor-768.webp 768w, assets/img/aero-outdoor-1536.webp 1536w" sizes="(min-width: 900px) 24vw, 50vw" width="1536" height="1024" alt="The Aero outdoor unit, a white casing with a round fan grille" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <p class="h-range__num">06</p>
+            <h3 class="h3"><a class="h-range__link" href="outdoor-units.html">Outdoor units</a></h3>
+            <p class="h-range__data">Matched to each indoor unit <span>From 765 mm wide</span></p>
+            <p class="h-range__what">The outdoor half of every system, on wall brackets or a ground stand.</p>
+          </li>
+          <li class="h-range">
+            <div class="h-range__stage h-range__stage--drawing" aria-hidden="true">
+              <svg class="drawing" viewBox="0 0 240 170" focusable="false">
+                <path class="ln" d="M78 18H162V152H78Z"/>
+                <path class="ln ln--fine" d="M90 32H150V82H90Z"/>
+                <path class="ln ln--fine" d="M100 48H124M100 58H140M100 68H118"/>
+                <circle class="ln ln--fine" cx="98" cy="110" r="7"/><circle class="ln ln--fine" cx="120" cy="110" r="7"/><circle class="ln ln--fine" cx="142" cy="110" r="7"/>
+                <path class="ln ln--fine" d="M94 134H146"/>
+              </svg>
+            </div>
+            <p class="h-range__num">07</p>
+            <h3 class="h3"><a class="h-range__link" href="controls-and-accessories.html">Controls and accessories</a></h3>
+            <p class="h-range__data">Wall controller, app, gateway <span>For one room or a building</span></p>
+            <p class="h-range__what">A wired wall controller, the Holmvent app and a gateway to a building management system.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== By sector ===== -->
+    <!-- SEO: links to a page for each kind of building, with words that say what each page covers. -->
+    <section class="section section--paper h-sectors" aria-labelledby="sectors-heading">
+      <div class="section-head grid">
+        <h2 class="h2" id="sectors-heading">Choose by sector</h2>
+        <p>What suits each kind of building, which products go where and what to ask your installer.</p>
+      </div>
+
+      <div class="grid">
+        <ul class="h-sectors__list" role="list">
+          <li class="h-sector">
+            <div class="h-sector__photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/install-living-768.avif 768w, assets/img/install-living-1536.avif 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 33vw, 50vw">
+                <img src="assets/img/install-living-768.webp" srcset="assets/img/install-living-768.webp 768w, assets/img/install-living-1536.webp 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 33vw, 50vw" width="1536" height="1024" alt="An Aero indoor unit high on the wall of a bright living room" loading="lazy" decoding="async" style="object-position: 70% 50%">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="h-sector__link" href="sectors/homes.html">Air conditioning for homes</a></h3>
+            <p>Bedrooms, living rooms and loft rooms, with a wall unit, a console or a multi-split.</p>
+          </li>
+          <li class="h-sector">
+            <div class="h-sector__photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/sector-open-office-768.avif 768w, assets/img/sector-open-office-1536.avif 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 33vw, 50vw">
+                <img src="assets/img/sector-open-office-768.webp" srcset="assets/img/sector-open-office-768.webp 768w, assets/img/sector-open-office-1536.webp 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 33vw, 50vw" width="1536" height="1024" alt="An open-plan office with ceiling cassettes set into the ceiling" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="h-sector__link" href="sectors/offices.html">Air conditioning for offices</a></h3>
+            <p>Open-plan floors and meeting rooms, with cassettes, ducted units and wall units.</p>
+          </li>
+          <li class="h-sector">
+            <div class="h-sector__photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/sector-server-room-768.avif 768w, assets/img/sector-server-room-1536.avif 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 33vw, 50vw">
+                <img src="assets/img/sector-server-room-768.webp" srcset="assets/img/sector-server-room-768.webp 768w, assets/img/sector-server-room-1536.webp 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 33vw, 50vw" width="1536" height="1024" alt="A small comms room with server racks and a wall unit" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="h-sector__link" href="sectors/server-rooms.html">Server room cooling</a></h3>
+            <p>Comms and server rooms that need cooling all year, day and night.</p>
+          </li>
+          <li class="h-sector">
+            <div class="h-sector__photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/sector-retail-768.avif 768w, assets/img/sector-retail-1536.avif 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 50vw, 50vw">
+                <img src="assets/img/sector-retail-768.webp" srcset="assets/img/sector-retail-768.webp 768w, assets/img/sector-retail-1536.webp 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 50vw, 50vw" width="1536" height="1024" alt="A shop interior with ceiling cassettes above the shelves" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="h-sector__link" href="sectors/retail.html">Air conditioning for shops</a></h3>
+            <p>Shops and showrooms, with cassettes in the ceiling and the outdoor units out of sight.</p>
+          </li>
+          <li class="h-sector">
+            <div class="h-sector__photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/sector-hotel-768.avif 768w, assets/img/sector-hotel-1536.avif 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 50vw, 100vw">
+                <img src="assets/img/sector-hotel-768.webp" srcset="assets/img/sector-hotel-768.webp 768w, assets/img/sector-hotel-1536.webp 1536w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 50vw, 100vw" width="1536" height="1024" alt="A hotel bedroom with a wall unit above the bed" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h3"><a class="h-sector__link" href="sectors/hotels.html">Air conditioning for hotels</a></h3>
+            <p>Bedrooms that each need their own quiet control, and the corridors and lobby.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== In figures ===== -->
+    <!-- SEO: true figures about the business, in text. AI assistants describing a company look for facts like these, and they match the organisation data in the head. -->
+    <section class="band-blue h-figures" aria-labelledby="figures-heading">
+      <div class="h-figures__grid grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <h2 class="h-figures__title" id="figures-heading">Holmvent in figures</h2>
+        <dl class="h-figures__list">
+          <div><dt>the year we started making air conditioning in Sheffield</dt><dd>1996</dd></div>
+          <div><dt>people work for Holmvent in Sheffield</dt><dd>220</dd></div>
+          <div><dt>approved installers across the UK and Ireland</dt><dd>640</dd></div>
+          <div><dt>parts and labour warranty, fitted and registered by an approved installer</dt><dd>7<span class="unit">years</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== The Sheffield works ===== -->
+    <!-- SEO: who makes the products and where, in full sentences, with photos of the real works. Google's guidance asks sites to make clear who stands behind them. -->
+    <section class="section h-works" aria-labelledby="works-heading">
+      <div class="grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <figure class="h-works__main">
+          <picture>
+            <source type="image/avif" srcset="assets/img/works-assembly-768.avif 768w, assets/img/works-assembly-1536.avif 1536w" sizes="(min-width: 900px) 58vw, 100vw">
+            <source type="image/webp" srcset="assets/img/works-assembly-768.webp 768w, assets/img/works-assembly-1536.webp 1536w" sizes="(min-width: 900px) 58vw, 100vw">
+            <img src="assets/img/works-assembly-1536.webp" width="1536" height="1024" alt="Hands assembling an indoor unit on the production line at the Holmvent works in Sheffield" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="caption"><span class="ref">Fig. 2</span><span>The production line at the Holmvent works, Sheffield</span></figcaption>
+        </figure>
+
+        <div class="h-works__text">
+          <h2 class="h2" id="works-heading">Designed and assembled in Sheffield</h2>
+          <p>Every Holmvent indoor and outdoor unit is designed in the UK and assembled at the Holmvent works on Calder Way in Sheffield, where we have made air conditioning since 1996.</p>
+          <p>Units are built on our own production line and run in our test chamber before they leave the works, and the technical support line for installers is answered from the same site.</p>
+          <a class="button button--line" href="about.html">About Holmvent and the works</a>
+        </div>
+
+        <figure class="h-works__second">
+          <picture>
+            <source type="image/avif" srcset="assets/img/works-test-768.avif 768w, assets/img/works-test-1536.avif 1536w" sizes="(min-width: 900px) 33vw, 100vw">
+            <source type="image/webp" srcset="assets/img/works-test-768.webp 768w, assets/img/works-test-1536.webp 1536w" sizes="(min-width: 900px) 33vw, 100vw">
+            <img src="assets/img/works-test-1536.webp" width="1536" height="1024" alt="An engineer, seen from behind, at the test chamber in the Holmvent works" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="caption"><span class="ref">Fig. 3</span><span>The test chamber</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Featured case study ===== -->
+    <!-- SEO: a real project with its facts in text: the building, the products and how it was done, with a link to the full story. -->
+    <section class="h-case section--paper" aria-labelledby="case-heading">
+      <figure class="h-case__photo">
+        <picture>
+          <source type="image/avif" srcset="assets/img/case-roof-768.avif 768w, assets/img/case-roof-1536.avif 1536w" sizes="100vw">
+          <source type="image/webp" srcset="assets/img/case-roof-768.webp 768w, assets/img/case-roof-1536.webp 1536w" sizes="100vw">
+          <img src="assets/img/case-roof-1536.webp" width="1536" height="1024" alt="A row of outdoor units on the flat roof of the Leeds office, with two installers from behind" loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="fig-label h-case__label"><span class="ref">Fig. 4</span><span>Outdoor units on the roof, Leeds city centre</span></figcaption>
+      </figure>
+
+      <div class="h-case__body grid">
+        <h2 class="h2" id="case-heading">Case study: a three-floor office in Leeds, refitted over two weekends</h2>
+        <div class="h-case__text">
+          <p>An approved installer replaced eleven old units in a design consultancy's office with Quad cassettes on the studio floors and quiet Aero units in the meeting rooms. The office stayed open throughout.</p>
+          <a class="button" href="case-studies/leeds-office.html">Read the Leeds office case study</a>
+        </div>
+        <dl class="title-block h-case__facts">
+          <div><dt>Building</dt><dd>3 floors, 960 m²</dd></div>
+          <div><dt>Indoor units</dt><dd>6 Quad 70, 4 Aero 35, 1 Aero 25</dd></div>
+          <div><dt>Install</dt><dd>2 weekends, office open</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== For installers ===== -->
+    <!-- B2B: the installers who buy and fit the products have their own routes in, from the home page. -->
+    <section class="section h-trade" aria-labelledby="trade-heading">
+      <div class="grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="h-trade__side">
+          <h2 class="h2" id="trade-heading">For installers</h2>
+          <p>Trade prices and stock, engineers on the phone, and a drawing for every model.</p>
+          <figure class="h-trade__photo">
+            <picture>
+              <source type="image/avif" srcset="assets/img/case-plantroom-768.avif 768w, assets/img/case-plantroom-1536.avif 1536w" sizes="(min-width: 1100px) 33vw, 100vw">
+              <img src="assets/img/case-plantroom-768.webp" srcset="assets/img/case-plantroom-768.webp 768w, assets/img/case-plantroom-1536.webp 1536w" sizes="(min-width: 1100px) 33vw, 100vw" width="1536" height="1024" alt="Insulated pipe runs and outdoor units in a plant area" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+
+        <ul class="h-trade__list" role="list">
+          <li class="h-trade__item">
+            <h3 class="h3"><a href="trade.html">Open a trade account</a></h3>
+            <p>Trade prices, stock and delivery to site, for F-gas certified installers who fit Holmvent systems.</p>
+            <p class="h-trade__fact">For F-gas certified installers</p>
+          </li>
+          <li class="h-trade__item">
+            <h3 class="h3"><a href="technical-support.html">Technical support</a></h3>
+            <p>Help with sizing, pipe runs, wiring and fault codes from our technical team, Monday to Friday, 8am to 5.30pm.</p>
+            <p class="h-trade__fact"><a href="tel:+441144960723">0114 496 0723</a>, option 2</p>
+          </li>
+          <li class="h-trade__item">
+            <h3 class="h3"><a href="downloads.html">CAD and BIM downloads</a></h3>
+            <p>Drawings, BIM objects, data sheets, manuals and energy labels for every model. No account needed.</p>
+            <p class="h-trade__fact">DWG, RFA and PDF</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Sizing guide ===== -->
+    <!-- SEO: a short answer to one of the most asked questions, with a link to the full guide and its calculator. -->
+    <section class="h-size stage stage--grid" aria-labelledby="size-heading">
+      <div class="h-size__grid grid">
+        <div class="h-size__text">
+          <h2 class="h2" id="size-heading">Which size air conditioner do you need?</h2>
+          <p>Start with the floor area of the room. A room of 5 by 6 metres is 30&nbsp;m², which suits a 3.5&nbsp;kW unit. High ceilings, big south-facing windows and poor insulation can push it up a size.</p>
+          <table class="h-size__table">
+            <caption>Suggested cooling capacity by floor area</caption>
+            <thead><tr><th scope="col">Floor area</th><th scope="col">Capacity</th></tr></thead>
+            <tbody>
+              <tr><td>up to 25 m²</td><td>2.5 kW</td></tr>
+              <tr class="is-on"><td>25 to 35 m²</td><td>3.5 kW</td></tr>
+              <tr><td>35 to 50 m²</td><td>5.0 kW</td></tr>
+              <tr><td>50 to 70 m²</td><td>7.0 kW</td></tr>
+            </tbody>
+          </table>
+          <a class="button" href="guides/what-size-air-conditioner.html">Work out the size for your room</a>
+        </div>
+
+        <!-- A plan of the example room, drawn with dimension lines. The figures are also in the text beside it. -->
+        <figure class="h-size__plan" data-draw>
+          <div class="h-plan">
+            <svg class="drawing h-plan__room" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
+              <!-- Walls, with a window on the lower wall and a door on the left. -->
+              <path class="ln" d="M100 80H520V420H100Z"/>
+              <path class="ln ln--fine" d="M90 70H530V430H90Z"/>
+              <path class="ln" d="M250 420H390M250 430H390"/>
+              <path class="ln ln--fine" d="M250 425H390"/>
+              <path class="ln ln--fine" d="M100 300V360M100 300A60 60 0 0 1 160 360"/>
+              <!-- The wall unit on the top wall, and its air throw. -->
+              <path class="h-plan__unit" d="M282 80H338V94H282Z"/>
+              <path class="ln ln--fine" stroke-dasharray="6 7" d="M276 112Q310 150 344 112M262 132Q310 192 358 132M248 152Q310 234 372 152"/>
+            </svg>
+            <svg class="dims" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
+              <path class="dim__ext" d="M90 60V22M530 60V22"/>
+              <path class="dim__line" pathLength="1" d="M90 36H530"/>
+              <path class="dim__tick" d="M80 46l20-20M520 46l20-20"/>
+              <path class="dim__ext" d="M80 70H32M80 430H32"/>
+              <path class="dim__line" pathLength="1" d="M46 70V430"/>
+              <path class="dim__tick" d="M36 80l20-20M36 440l20-20"/>
+            </svg>
+            <span class="dim-label" style="left: 51.67%; top: 7.5%">6.0 m</span>
+            <span class="dim-label dim-label--v" style="left: 7.67%; top: 52.08%">5.0 m</span>
+            <span class="h-plan__area" style="left: 51.67%; top: 63%">30 m²</span>
+            <span class="h-plan__tag" style="left: 63%; top: 18.5%">3.5 kW wall unit</span>
+          </div>
+          <figcaption class="caption"><span class="ref">Fig. 5</span><span>Plan of a room of 5 by 6 m: 30 m², which suits a 3.5 kW unit</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Questions ===== -->
+    <!-- SEO: the questions people ask about the company, each answered in its first sentence. Matches the FAQ data in the head word for word. -->
+    <section class="section h-faq" aria-labelledby="faq-heading">
+      <div class="grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="h-faq__side">
+          <h2 class="h2" id="faq-heading">Questions about Holmvent</h2>
+          <p>Anything else, call us on <a class="link" href="tel:+441144960723">0114 496 0723</a>, Monday to Friday, 8am to 5.30pm, or email <a class="link" href="mailto:sales@holmvent.example">sales@holmvent.example</a>.</p>
+        </div>
+        <div class="qa-list h-faq__list">
+          <details class="qa">
+            <summary><h3 class="h3">Where are Holmvent air conditioners made?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Holmvent air conditioners are designed in the UK and assembled at the Holmvent works on Calder Way in Sheffield, where we have made them since 1996. We employ 220 people.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">Can I buy direct from Holmvent?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>No, we sell only through approved installers, because every system has to be fitted by an F-gas certified installer. <a href="find-an-installer.html">Find an approved installer</a> near you, or <a href="request-a-quote.html">request a quote</a> and one will call you.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">Do Holmvent air conditioners heat as well as cool?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Yes, every Holmvent indoor unit is an air-to-air heat pump that heats as well as cools. In winter it takes heat from the outdoor air and moves it into the room, so it warms the air in the room it is fitted in, not radiators or hot water.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="h3">What does the Holmvent warranty cover?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Every Holmvent system is covered for 7 years, parts and labour, when it is fitted and registered by an approved installer. The warranty covers both the indoor and the outdoor unit, and your installer registers it for you when the job is finished.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Find an installer ===== -->
+    <!-- B2B: the page ends where every visit should: a real GET form that opens the installer finder with the postcode filled in. -->
+    <section class="band-blue h-find" aria-labelledby="find-heading" data-buybar-hide>
+      <div class="h-find__grid grid">
+        <div class="grid-rule" aria-hidden="true"></div>
+        <div class="h-find__stat">
+          <p class="h-find__figure">640</p>
+          <p class="h-find__what">approved installers across the UK and Ireland</p>
+        </div>
+        <div class="h-find__body">
+          <h2 class="h2" id="find-heading">Find an approved installer</h2>
+          <p class="lead">Put in your postcode to see the approved installers who cover it. Each one surveys, quotes, fits and registers your <span class="nowrap">7-year</span> warranty.</p>
+          <form class="h-find__form" action="find-an-installer.html" method="get">
+            <div class="inline-form">
+              <div class="field">
+                <label for="find-postcode">Your postcode</label>
+                <input id="find-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" required>
+              </div>
+              <button class="button button--white" type="submit">Find an installer</button>
+            </div>
+          </form>
+          <p class="h-find__more">Prefer us to pass your details on? <a href="request-a-quote.html">Request a quote</a> and an approved installer near you will call. Installers: <a href="approved-installers.html">become an approved installer</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEO: the company's name, address and phone as plain text, the same on every page and in the Organization data. -->
+  <footer class="footer grid">
+    <div class="footer__firm">
+      <a class="logo" href="index.html" aria-label="Holmvent home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" fill="#1E46FF"/>
+          <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+          <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+        </svg>
+        <span>Holmvent</span>
+      </a>
+      <p class="footer__about">Air conditioning and air-to-air heat pumps, designed in the UK and assembled in Sheffield since 1996.</p>
+      <address>Holmvent<br>Holmvent Works, Calder Way<br>Sheffield S9 4HV</address>
+      <a class="footer__phone" href="tel:+441144960723">0114 496 0723</a>
+      <p class="footer__hours">Monday to Friday, 8am to 5.30pm. Technical support for installers on the same number, option 2. <a href="mailto:sales@holmvent.example">sales@holmvent.example</a></p>
+    </div>
+
+    <nav id="footer-nav" aria-labelledby="footer-products">
+      <h2 id="footer-products">Products</h2>
+      <ul role="list">
+        <li><a href="wall-mounted.html">Wall-mounted</a></li>
+        <li><a href="floor-standing-consoles.html">Floor-standing consoles</a></li>
+        <li><a href="ceiling-cassettes.html">Ceiling cassettes</a></li>
+        <li><a href="ducted-units.html">Ducted units</a></li>
+        <li><a href="multi-split-systems.html">Multi-split systems</a></li>
+        <li><a href="outdoor-units.html">Outdoor units</a></li>
+        <li><a href="controls-and-accessories.html">Controls and accessories</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-support">
+      <h2 id="footer-support">Support</h2>
+      <ul role="list">
+        <li><a href="find-an-installer.html">Find an installer</a></li>
+        <li><a href="request-a-quote.html">Request a quote</a></li>
+        <li><a href="guides/what-size-air-conditioner.html">Sizing guide</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="warranty.html">Warranty</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-trade">
+      <h2 id="footer-trade">Trade</h2>
+      <ul role="list">
+        <li><a href="trade.html">Open a trade account</a></li>
+        <li><a href="technical-support.html">Technical support</a></li>
+        <li><a href="downloads.html">CAD and BIM library</a></li>
+        <li><a href="approved-installers.html">Become an approved installer</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-company">
+      <h2 id="footer-company">Company</h2>
+      <ul role="list">
+        <li><a href="about.html">About Holmvent</a></li>
+        <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__legal">
+      <p>© 2026 Holmvent. Designed in the UK, assembled in Sheffield.</p>
+      <ul role="list">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- B2B: on a phone, the two next steps stay in reach. The script hides the bar while an installer search is on screen. -->
+  <div class="buybar sticky-buy" data-buybar>
+    <a class="button" href="request-a-quote.html">Request a quote</a>
+    <a class="button button--ink" href="find-an-installer.html">Find an installer</a>
+  </div>
+
+  <!-- Speed: one small script, loaded after the page has been read. The page works without it. -->
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

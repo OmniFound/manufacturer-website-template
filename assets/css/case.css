@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Holmvent: the case study (Leeds office). Only what this page needs;
+   everything shared is in site.css.
+
+   1. First screen: the heading row, the roof photo, the blue title block
+   2. The brief
+   3. The solution: the section drawing and the floor-by-floor table
+   4. The install: dated steps beside the plant-area photo
+   5. The results: the blue band of large figures
+   6. The installer's words
+   7. Products used
+   8. Related sector and quote: the blue band
+   9. Small screens
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/*
+  A drawing sheet: the H1 across the top, then the photo as the drawing, with the project facts in a
+  blue title block down its right-hand side, to the screen edge. The two fill the first screen.
+*/
+.cs-hero {
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: min(calc(100svh - var(--header-h)), 62rem);
+}
+.cs-hero__head { grid-column: 1 / span 7; padding-block: 1.5rem 1.75rem; }
+.cs-hero__head .h1 { margin-top: clamp(1.5rem, 0.8rem + 1.8vw, 2.25rem); max-width: 13em; }
+.cs-hero__intro { grid-column: 8 / -1; align-self: end; padding: 0 0 1.85rem clamp(0rem, 1.5vw, 1.5rem); }
+.cs-hero__intro .lead { max-width: 42ch; }
+.cs-hero__byline { margin-top: 0.9rem; font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+
+.cs-hero__stage { grid-column: 1 / span 8; min-height: 24rem; margin-left: calc(var(--gutter) * -1); }
+.cs-hero__stage picture { position: absolute; inset: 0; }
+.cs-hero__stage img { object-position: 50% 55%; }
+.cs-hero__stage .fig-label, .cs-photo-label { top: auto; bottom: 1.5rem; padding: 0.25rem 0.5rem; background: var(--white); color: var(--ink); }
+.cs-hero__stage .fig-label { left: calc(var(--gutter) + 0.75rem); }
+
+/* The title block: ruled rows of label and value, white on blue, like the corner of a drawing. */
+.cs-block {
+  grid-column: 9 / -1;
+  display: flex; flex-direction: column;
+  margin-right: calc(var(--gutter) * -1);
+  padding: 1.35rem var(--gutter) 1.5rem 1.5rem;
+}
+.cs-block__title { padding-bottom: 0.8rem; font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; }
+.cs-block__list { flex: 1; display: flex; flex-direction: column; border-top: 2px solid var(--white); }
+.cs-block__list > div {
+  flex: 1;
+  display: grid; grid-template-columns: minmax(5.5rem, 34%) minmax(0, 1fr); gap: 0.2rem 1rem; align-items: center;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hair-on-blue);
+}
+.cs-block__list > div:last-child { border-bottom: 2px solid var(--white); }
+.cs-block dt { font-size: var(--fs-small); color: var(--on-blue-2); }
+.cs-block dd { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; line-height: 1.35; }
+
+/* 2. The brief ------------------------------------------------------------ */
+
+.cs-brief__text { grid-column: 1 / span 6; }
+.cs-brief__text p { color: var(--ink-2); }
+.cs-brief__text p:first-child { color: var(--ink); font-size: 1.1rem; }
+.cs-brief__before { grid-column: 8 / -1; align-self: start; }
+.cs-brief__before dd { line-height: 1.4; }
+
+/* The four requirements: a ruled row, each with its number set large in blue. */
+.cs-needs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); border-top: 2px solid var(--ink); }
+.cs-needs li { display: grid; gap: 1rem; align-content: start; padding: 1.25rem 1.5rem 0 1rem; border-left: 1px solid var(--hair); }
+.cs-needs li:first-child { padding-left: 0; border-left: 0; }
+.cs-needs__num { font-family: var(--mono); font-size: var(--fs-figure); font-weight: 500; line-height: 0.9; letter-spacing: -0.055em; color: var(--blue); }
+.cs-needs p { max-width: 30ch; font-weight: 500; letter-spacing: -0.01em; }
+
+/* 3. The solution --------------------------------------------------------- */
+
+/* The section drawing: a grey sheet with the measurement grid, the full width of the screen. */
+.cs-plan {
+  grid-column: 1 / -1;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4.25rem var(--gutter) 1.5rem;
+}
+.cs-plan > *:not(.fig-label) { position: relative; z-index: 2; }
+.cs-plan .fig-label { top: 1.5rem; left: calc(var(--gutter) + 0.25rem); }
+.cs-plan__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.cs-plan__svg { min-width: 54rem; color: var(--ink); --ln-w: 2; --ln-fine: 1.1; }
+.cs-plan .dims { --dim-w: 2; --ext-w: 1.2; }
+.cs-plan .cs-ceiling { stroke-dasharray: 8 6; }
+.cs-plan .cs-level { fill: var(--ink); }
+.cs-in { fill: var(--blue); }
+.cs-out { fill: var(--white); stroke: var(--blue); stroke-width: 2; }
+.cs-out--fine { fill: none; stroke-width: 1.2; }
+.cs-pipe { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+.cs-t { fill: currentColor; font-family: var(--mono); font-size: 15px; }
+.cs-t--level { font-family: var(--font); font-size: 15px; fill: var(--ink-2); }
+.cs-t--ref { fill: var(--blue); font-weight: 600; }
+.cs-t--room { fill: var(--ink-2); font-size: 14px; }
+.cs-t--dim { font-size: 14px; font-weight: 500; paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
+.cs-plan__hint { display: none; margin-top: 0.75rem; font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+.cs-plan__key { display: flex; flex-wrap: wrap; gap: 0.5rem 2.25rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); font-size: var(--fs-small); }
+.cs-plan__key li { display: inline-flex; align-items: center; gap: 0.6rem; }
+.cs-key { flex: none; display: inline-block; }
+.cs-key--in { width: 1.4rem; height: 0.55rem; background: var(--blue); }
+.cs-key--out { width: 1.2rem; height: 0.9rem; border: 2px solid var(--blue); background: var(--white); }
+.cs-key--pipe { width: 1.6rem; height: 3px; background: var(--blue); }
+
+/* The floor-by-floor table. Words in the cells, not only figures, so they wrap. */
+.cs-floors { grid-column: 1 / -1; margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+.cs-floors .spec { background: var(--white); }
+.cs-floors .spec caption { background: var(--paper); }
+.cs-floors .spec th:first-child { padding-left: 1rem; }
+.cs-floors .spec thead th { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; }
+.cs-floors .spec tbody th { width: 22%; }
+.cs-floors .spec .group > * { padding-top: 1.6rem; }
+.cs-floors .spec td.cs-text { font-family: var(--font); letter-spacing: -0.005em; white-space: normal; }
+.cs-floors .spec td.is-col { font-size: 1.15rem; font-weight: 500; text-align: center; }
+.cs-floors .spec td a { color: var(--blue); font-weight: 600; }
+.cs-floors .spec tfoot > tr > * { padding-block: 1.1rem; border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 600; }
+.cs-floors .spec tfoot .is-col { border-top-color: var(--blue); }
+.cs-floors__note { grid-column: 1 / span 8; margin-top: 1.25rem; font-size: var(--fs-small); color: var(--ink-2); max-width: 72ch; }
+
+/* 4. The install ---------------------------------------------------------- */
+
+.cs-steps { grid-column: 1 / span 6; border-top: 2px solid var(--ink); }
+.cs-step { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); column-gap: var(--gap); row-gap: 0.5rem; padding: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--hair); }
+.cs-step__when { grid-row: span 2; padding-top: 0.2rem; font-family: var(--mono); font-size: var(--fs-small); font-weight: 500; line-height: 1.4; color: var(--blue); }
+.cs-step p:not(.cs-step__when) { color: var(--ink-2); max-width: 54ch; }
+.cs-install__photo { grid-column: 8 / -1; min-height: 28rem; margin-right: calc(var(--gutter) * -1); }
+.cs-install__photo picture { position: absolute; inset: 0; }
+.cs-install__photo img { object-position: 38% 60%; }
+
+/* 5. The results ---------------------------------------------------------- */
+
+.cs-results { padding-block: var(--section); }
+.cs-results__title { grid-column: 1 / span 6; }
+.cs-results__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); border-top: 1px solid var(--white); }
+.cs-result { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1rem 0 1.25rem; border-left: 1px solid var(--hair-on-blue); container-type: inline-size; }
+.cs-result:first-child { padding-left: 0; border-left: 0; }
+.cs-result dd { order: -1; font-size: clamp(3.2rem, 30cqi, 7.5rem); white-space: nowrap; }
+.cs-result .unit { margin-left: 0.12em; font-size: 0.32em; letter-spacing: 0; }
+.cs-result dt { max-width: 26ch; font-size: var(--fs-small); color: var(--on-blue-2); }
+.cs-results__note { grid-column: 1 / span 7; margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); padding-top: 1rem; border-top: 1px solid var(--hair-on-blue); font-size: var(--fs-small); color: var(--on-blue-2); max-width: 74ch; }
+.cs-results__note strong { color: var(--on-blue); font-weight: 600; }
+
+/* 6. The installer's words ------------------------------------------------ */
+
+.cs-quote .grid { align-items: center; }
+.cs-quote__photo { grid-column: 1 / span 6; aspect-ratio: 3 / 2; margin-left: calc(var(--gutter) * -1); }
+.cs-quote__photo picture { position: absolute; inset: 0; }
+.cs-quote__photo .fig-label { left: calc(var(--gutter) + 0.75rem); }
+.cs-quote__body { grid-column: 8 / -1; display: grid; gap: 1.5rem; padding-top: 1.25rem; border-top: 3px solid var(--blue); }
+.cs-quote__title { color: var(--ink); }
+.cs-quote blockquote { margin: 0; }
+.cs-quote blockquote p { font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.9rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.022em; text-wrap: pretty; }
+.cs-quote__who { padding-top: 1rem; border-top: 1px solid var(--hair); font-size: var(--fs-small); color: var(--ink-2); }
+.cs-quote__who strong { color: var(--ink); font-weight: 600; }
+
+/* 7. Products used -------------------------------------------------------- */
+
+.cs-products { --cards: 3; row-gap: 2.75rem; }
+.cs-products .card__stage { aspect-ratio: 3 / 2; overflow: hidden; }
+.cs-products .card__stage svg { width: 34%; }
+.cs-products__photo picture { width: 100%; height: 100%; }
+.cs-products__photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.017); }
+.cs-products .card:hover .cs-products__photo { outline: 3px solid var(--blue); outline-offset: -3px; }
+.cs-products .card__range { color: var(--blue); font-weight: 500; }
+
+/* 8. Related sector and quote --------------------------------------------- */
+
+.cs-band { padding-block: var(--section); }
+.cs-band__sector { grid-column: 1 / span 6; display: grid; gap: 1.4rem; justify-items: start; align-content: start; }
+.cs-band__sector p { max-width: 46ch; color: var(--on-blue-2); }
+.cs-band__sector p a { color: var(--on-blue); font-weight: 600; }
+.cs-band__find { grid-column: 8 / -1; display: grid; gap: 0.6rem; align-content: start; padding-left: var(--gap); border-left: 1px solid var(--white); }
+.cs-band__what { max-width: 34ch; margin-bottom: 1.25rem; font-size: var(--fs-small); color: var(--on-blue-2); }
+.cs-band__find .inline-form { max-width: 34rem; }
+
+/* 9. Small screens -------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .cs-hero__head { grid-column: 1 / span 7; }
+  .cs-hero__stage { grid-column: 1 / span 7; }
+  .cs-block { grid-column: 8 / -1; }
+  .cs-steps { grid-column: 1 / span 7; }
+  .cs-install__photo { grid-column: 8 / -1; }
+}
+
+@media (max-width: 1099px) {
+  .cs-hero { grid-template-rows: none; min-height: 0; }
+  .cs-hero__head, .cs-hero__intro { grid-column: 1 / -1; }
+  .cs-hero__head { padding-bottom: 1rem; }
+  .cs-hero__intro { padding: 0 0 2rem; }
+  .cs-hero__intro .lead { max-width: 52ch; }
+  .cs-hero__stage { grid-column: 1 / -1; min-height: 0; aspect-ratio: 16 / 10; margin-inline: calc(var(--gutter) * -1); }
+  .cs-block { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .cs-block__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+  .cs-block__list > div:last-child { border-bottom: 1px solid var(--hair-on-blue); }
+
+  .cs-brief__text { grid-column: 1 / span 8; }
+  .cs-brief__before { grid-column: 1 / span 8; margin-top: 2rem; }
+  .cs-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-needs li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .cs-needs li:nth-child(n + 3) { margin-top: 1.5rem; border-top: 1px solid var(--hair); }
+
+  .cs-steps { grid-column: 1 / -1; }
+  .cs-install__photo { grid-column: 1 / -1; min-height: 0; aspect-ratio: 16 / 9; margin-top: 2.5rem; margin-left: calc(var(--gutter) * -1); }
+
+  .cs-results__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-result:nth-child(3) { padding-left: 0; border-left: 0; }
+  .cs-result:nth-child(n + 3) { margin-top: 1.75rem; border-top: 1px solid var(--hair-on-blue); }
+  .cs-results__note { grid-column: 1 / -1; }
+
+  .cs-quote__photo { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); aspect-ratio: 16 / 9; }
+  .cs-quote__body { grid-column: 1 / -1; margin-top: 2.5rem; }
+}
+
+@media (max-width: 899px) {
+  .cs-brief__text, .cs-brief__before { grid-column: 1 / -1; }
+  .cs-plan__hint { display: block; }
+  .cs-floors .spec { min-width: 50rem; }
+  .cs-floors .spec tbody th, .cs-floors .spec th:first-child { padding-left: var(--gutter); }
+  .cs-floors__note { grid-column: 1 / -1; }
+  .cs-products { --cards: 2; }
+  .cs-band__sector, .cs-band__find { grid-column: 1 / -1; }
+  .cs-band__find { margin-top: 2.75rem; padding: 2.25rem 0 0; border-left: 0; border-top: 1px solid var(--white); }
+}
+
+@media (max-width: 699px) {
+  /* Room after the last word of a heading on a phone, so nothing sits on top of it. */
+  .section-head > .h2, .cs-hero__head .h1, .cs-block__title, .cs-results__title, .cs-quote__title, .cs-band__sector .h2 { padding-right: 2.5rem; }
+  .cs-hero__head { padding-top: 1rem; }
+  .cs-hero__head .h1 { margin-top: 1.25rem; }
+  .cs-hero__stage { aspect-ratio: 4 / 3; }
+  .cs-hero__stage .fig-label, .cs-photo-label, .cs-quote__photo .fig-label { bottom: 0.75rem; left: 0.75rem; font-size: 0.68rem; }
+  .cs-block__list { grid-template-columns: minmax(0, 1fr); }
+  .cs-block__list > div { grid-template-columns: minmax(6.5rem, 36%) minmax(0, 1fr); }
+
+  .cs-needs { grid-template-columns: minmax(0, 1fr); }
+  .cs-needs li, .cs-needs li:nth-child(3) { grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; padding: 1rem 0; border-left: 0; }
+  .cs-needs li:nth-child(n + 2) { margin-top: 0; border-top: 1px solid var(--hair); }
+  .cs-needs__num { font-size: 2.4rem; }
+
+  .cs-plan { padding-top: 3.75rem; }
+  .cs-plan .fig-label { top: 1rem; }
+
+  .cs-step { grid-template-columns: minmax(0, 1fr); }
+  .cs-step__when { grid-row: auto; }
+
+  .cs-result { padding-right: 0.25rem; }
+  .cs-result dd { font-size: clamp(2.6rem, 26cqi, 4rem); }
+
+  .cs-products { row-gap: 2rem; }
+}

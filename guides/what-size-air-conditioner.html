@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title is the question people type, word for word, then the tool that answers it and the brand. Under 60 characters. -->
+  <title>What Size Air Conditioner Do I Need? Calculator | Holmvent</title>
+
+  <!-- SEO: the description gives the answer, with the rule and an example, then says what the calculator adds. About 150 characters. -->
+  <meta name="description" content="Allow about 100 W of cooling per m² in a typical UK room, so a 25 m² bedroom needs 2.5 kW. Our calculator adds sun, insulation, people and equipment.">
+
+  <!--
+    SEO: one address for the guide. The calculator writes the room into the address (?length=5&width=4...)
+    so a result can be shared, and every one of those addresses points back here.
+  -->
+  <link rel="canonical" href="https://holmvent.example/guides/what-size-air-conditioner">
+
+  <!-- SEO: lets Google and AI answers show a large image and a full text snippet. -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <!-- SEO: names the writer for tools that read the page head. -->
+  <meta name="author" content="Rachel Okoro">
+
+  <!-- Sharing cards for social and messaging apps. The dates and the author travel with the link. -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Holmvent">
+  <meta property="og:title" content="What size air conditioner do I need?">
+  <meta property="og:description" content="The rule of thumb, what changes it, a reference table and a calculator that draws your room to scale and picks the unit, from Holmvent's engineers.">
+  <meta property="og:url" content="https://holmvent.example/guides/what-size-air-conditioner">
+  <meta property="og:image" content="https://holmvent.example/assets/img/install-living-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="A Holmvent Aero indoor unit high on the wall of a bright living room, above a grey sofa">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-09-24">
+  <meta property="article:modified_time" content="2026-12-10">
+  <meta property="article:author" content="https://holmvent.example/about">
+  <meta property="article:section" content="Guides">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E46FF'/%3E%3Cpath d='M9.5 8v16M22.5 8v16' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='M9.5 12.6h13M9.5 16h13M9.5 19.4h13' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+
+  <!-- Every phone number on the page is already a link, so phones are told not to guess at others, such as model codes. -->
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Speed: there is no photo on the first screen, so nothing is preloaded. The largest paint is the heading or the calculator, which need only the fonts. -->
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main one is fetched early. font-display: swap shows the text at once in a fallback font. -->
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geist-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/guide.css">
+
+  <!--
+    Speed: says straight away that scripts run, so the calculator shows in place with its first result
+    already in the HTML, and the page never jumps. Without scripts the page shows a full reference table instead.
+  -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    SEO: structured data. It says where the guide sits (the breadcrumb), who wrote it and their job, who
+    checked it, who published it, and when it was first published and last updated. Every fact matches
+    what is visible on the page. The organisation is described in full on the home page; the short copy
+    here lets the publisher be read from this page on its own.
+
+    There is no HowTo data, on purpose: Google stopped showing how-to results in 2023. The five steps for
+    sizing a room are a plain numbered list in the HTML, which search engines and AI assistants read anyway.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://holmvent.example/#organisation",
+        "name": "Holmvent",
+        "url": "https://holmvent.example/",
+        "logo": "https://holmvent.example/assets/img/holmvent-logo.png",
+        "telephone": "+44 114 496 0723",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Holmvent Works, Calder Way",
+          "addressLocality": "Sheffield",
+          "postalCode": "S9 4HV",
+          "addressCountry": "GB"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://holmvent.example/guides/what-size-air-conditioner#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://holmvent.example/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://holmvent.example/guides" },
+          { "@type": "ListItem", "position": 3, "name": "What size air conditioner do I need", "item": "https://holmvent.example/guides/what-size-air-conditioner" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://holmvent.example/guides/what-size-air-conditioner",
+        "url": "https://holmvent.example/guides/what-size-air-conditioner",
+        "name": "What Size Air Conditioner Do I Need? Calculator | Holmvent",
+        "inLanguage": "en-GB",
+        "breadcrumb": { "@id": "https://holmvent.example/guides/what-size-air-conditioner#breadcrumb" },
+        "lastReviewed": "2026-12-10",
+        "reviewedBy": {
+          "@type": "Person",
+          "@id": "https://holmvent.example/about#david-brennan",
+          "name": "David Brennan",
+          "jobTitle": "Technical support manager",
+          "url": "https://holmvent.example/about",
+          "worksFor": { "@id": "https://holmvent.example/#organisation" }
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://holmvent.example/guides/what-size-air-conditioner#article",
+        "headline": "What size air conditioner do I need?",
+        "description": "Allow about 100 W of cooling per m² in a typical UK room, so a 25 m² bedroom needs 2.5 kW. Our calculator adds sun, insulation, people and equipment.",
+        "image": "https://holmvent.example/assets/img/install-living-1536.webp",
+        "datePublished": "2026-09-24",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en-GB",
+        "articleSection": "Guides",
+        "author": {
+          "@type": "Person",
+          "@id": "https://holmvent.example/about#rachel-okoro",
+          "name": "Rachel Okoro",
+          "jobTitle": "Senior applications engineer",
+          "url": "https://holmvent.example/about",
+          "worksFor": { "@id": "https://holmvent.example/#organisation" }
+        },
+        "publisher": { "@id": "https://holmvent.example/#organisation" },
+        "mainEntityOfPage": { "@id": "https://holmvent.example/guides/what-size-air-conditioner" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- SEO: the same five questions and answers that are visible near the end of the guide, word for word. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How many kW of air conditioning do I need per square metre?", "acceptedAnswer": { "@type": "Answer", "text": "For a typical UK room, allow about 100 W of cooling per square metre, which is 0.1 kW. A 25 m² room needs about 2.5 kW and a 35 m² room about 3.5 kW. Sunny rooms, top floors, kitchens and busy offices need more." } },
+      { "@type": "Question", "name": "What size air conditioner do I need for a bedroom?", "acceptedAnswer": { "@type": "Answer", "text": "Most bedrooms need a 2.5 kW unit, such as the Aero 25, which suits rooms up to 25 m². A large or very sunny bedroom may need 3.5 kW. Choose a quiet one too: the Aero 25 runs at 19 dB(A) in quiet mode." } },
+      { "@type": "Question", "name": "Is a bigger air conditioner better?", "acceptedAnswer": { "@type": "Answer", "text": "No. A unit that is too big for the room switches on and off often, wastes energy and leaves the air cool but damp. Choose the smallest unit that covers the room's cooling load, and let your installer confirm it on the survey." } },
+      { "@type": "Question", "name": "Will an air conditioner sized for cooling heat the room too?", "acceptedAnswer": { "@type": "Answer", "text": "Usually, yes. A heat pump such as the Aero gives out more heat than cooling: the Aero 25 gives 3.2 kW of heat and 2.5 kW of cooling. In a room that loses heat fast, such as an older room with single glazing, your installer may size it for heating instead." } },
+      { "@type": "Question", "name": "Can one air conditioner cool two rooms?", "acceptedAnswer": { "@type": "Answer", "text": "Not well. A wall-mounted unit cools the room it is in, and cool air does not travel far through a doorway. For two or three rooms, a multi-split system runs one indoor unit in each room from a single outdoor unit." } }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+
+  <header class="site-header grid">
+    <a class="logo" href="../index.html" aria-label="Holmvent home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" fill="#1E46FF"/>
+        <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+        <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+      </svg>
+      <span>Holmvent</span>
+    </a>
+
+    <div class="site-header__bar">
+      <!-- SEO: plain text links to the main parts of the catalogue, in the HTML, on every page. -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="../products.html">Products</a></li>
+          <li><a href="../sectors.html">Sectors</a></li>
+          <li><a href="../find-an-installer.html">Find an installer</a></li>
+          <li><a href="../downloads.html">Downloads</a></li>
+          <li><a href="../trade.html">Trade</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <a class="site-header__link" href="../search.html">Search</a>
+        <a class="site-header__phone" href="tel:+441144960723">0114 496 0723</a>
+        <a class="button button--small" href="../request-a-quote.html">Request a quote</a>
+        <a class="menu-link" href="#footer-nav" data-menu aria-controls="site-nav">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <!-- ===== First screen ===== -->
+      <header class="g-head grid">
+        <div class="g-head__text">
+          <!-- SEO: the breadcrumb links the guide up to the guides and the home page. It matches the BreadcrumbList data above. -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol role="list">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../guides.html">Guides</a></li>
+              <li><span aria-current="page">What size air conditioner do I need</span></li>
+            </ol>
+          </nav>
+
+          <!-- SEO: one H1, and it is the question people search, word for word. -->
+          <h1 class="h1">What size air conditioner do I need?</h1>
+
+          <!-- SEO: the whole answer in three sentences, with the rule and an example, before anything else. AI answers and the box at the top of Google lift a paragraph like this. -->
+          <p class="g-head__answer lead">Allow about 100&nbsp;W of cooling for every square metre of floor in a typical UK room, so a 25&nbsp;m² bedroom usually needs a 2.5&nbsp;kW unit. Sunny rooms, top floors, kitchens and offices full of people and screens need more. Work out your own room with the calculator below.</p>
+
+          <!--
+            SEO: who wrote it, who checked it and when, in real text on the first screen.
+            The dates sit in <time> elements and match the article data above.
+          -->
+          <div class="byline">
+            <span class="byline__mark" aria-hidden="true">RO</span>
+            <div class="byline__people">
+              <p>Written by <a href="../about.html" rel="author">Rachel Okoro</a>, senior applications engineer</p>
+              <p>Checked by David Brennan, technical support manager</p>
+            </div>
+            <p class="byline__dates">Published <time datetime="2026-09-24">24 September 2026</time><br>Updated <time datetime="2026-12-10">10 December 2026</time></p>
+          </div>
+        </div>
+
+        <!-- SEO: the main points as a short list, for readers in a hurry and for AI answers that quote lists. -->
+        <section class="g-short" aria-labelledby="short-heading">
+          <h2 class="g-short__title" id="short-heading">The short version</h2>
+          <ul class="g-short__list" role="list">
+            <li>Allow about 100&nbsp;W of cooling per square metre: 2.5&nbsp;kW for a 25&nbsp;m² room.</li>
+            <li>Add more for sun, a top floor, poor insulation, a high ceiling, people and equipment.</li>
+            <li>Choose the smallest unit that covers the load. Bigger is not better.</li>
+            <li>A heat pump sized for cooling usually heats the same room well. Check its heating figure.</li>
+            <li>This is a guide. An approved installer surveys the room before fitting.</li>
+          </ul>
+        </section>
+      </header>
+
+      <!-- ===== The calculator ===== -->
+      <!--
+        The calculator: real labelled form controls in a <form>. Every change works out the cooling load,
+        shows the working line by line, recommends the smallest unit that covers it and draws the room to
+        scale. The result for the default room is already in the HTML. Without scripts the form cannot work,
+        so the page shows a full reference table in its place, and the answer is always on the page.
+      -->
+      <section class="calc" id="calculator" aria-labelledby="calc-heading">
+        <div class="calc__head section-head grid">
+          <h2 class="h2" id="calc-heading">Air conditioner size calculator</h2>
+          <p>Fill in your room and the answer changes as you go. It is a guide, not a survey: an approved installer measures the room before fitting.</p>
+        </div>
+
+        <div class="calc__body grid">
+          <form class="calc__form" id="sizing" action="what-size-air-conditioner.html#calculator" method="get" data-sizing data-buybar-hide>
+            <fieldset class="selector calc__choice calc__choice--measure">
+              <legend>Measure the room by</legend>
+              <div class="selector__bar" style="--options: 2">
+                <label class="selector__option"><input type="radio" name="measure" value="sides" checked><span class="selector__face"><span class="selector__name">Length and width</span></span></label>
+                <label class="selector__option"><input type="radio" name="measure" value="area"><span class="selector__face"><span class="selector__name">Floor area</span></span></label>
+              </div>
+            </fieldset>
+
+            <div class="calc__pair" data-measure="sides">
+              <div class="field">
+                <label for="length">Length<span class="visually-hidden"> in metres</span></label>
+                <div class="calc__input"><input id="length" name="length" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" value="5.0" required><span class="calc__unit" aria-hidden="true">m</span></div>
+              </div>
+              <div class="field">
+                <label for="width">Width<span class="visually-hidden"> in metres</span></label>
+                <div class="calc__input"><input id="width" name="width" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" value="5.0" required><span class="calc__unit" aria-hidden="true">m</span></div>
+              </div>
+            </div>
+            <div class="field" data-measure="area" hidden>
+              <label for="area">Floor area<span class="visually-hidden"> in square metres</span></label>
+              <div class="calc__input"><input id="area" name="area" type="number" inputmode="decimal" min="1" max="2500" step="0.5" value="25" disabled required><span class="calc__unit" aria-hidden="true">m²</span></div>
+            </div>
+
+            <div class="calc__pair">
+              <div class="field">
+                <label for="height">Ceiling height<span class="visually-hidden"> in metres</span></label>
+                <div class="calc__input"><input id="height" name="height" type="number" inputmode="decimal" min="1.8" max="8" step="0.1" value="2.4"><span class="calc__unit" aria-hidden="true">m</span></div>
+              </div>
+              <div class="field">
+                <label for="people">People usually in it</label>
+                <div class="calc__input"><input id="people" name="people" type="number" inputmode="numeric" min="0" max="200" step="1" value="2"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="room">Room type</label>
+              <select id="room" name="room">
+                <option value="bedroom" selected>Bedroom</option>
+                <option value="living-room">Living room</option>
+                <option value="kitchen">Kitchen</option>
+                <option value="home-office">Home office</option>
+                <option value="office">Office</option>
+                <option value="meeting-room">Meeting room</option>
+                <option value="comms-room">Comms room</option>
+              </select>
+            </div>
+            <div class="field" data-it hidden>
+              <label for="it">Heat from the equipment<span class="visually-hidden"> in kilowatts</span></label>
+              <div class="calc__input"><input id="it" name="it" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2.0" disabled aria-describedby="it-hint"><span class="calc__unit" aria-hidden="true">kW</span></div>
+              <p class="field__hint" id="it-hint">The power the racks draw. Almost all of it ends up as heat.</p>
+            </div>
+
+            <fieldset class="selector calc__choice">
+              <legend>Sun</legend>
+              <div class="selector__bar" style="--options: 3">
+                <label class="selector__option"><input type="radio" name="sun" value="shaded"><span class="selector__face"><span class="selector__name">Shaded</span><span class="selector__note">−10%</span></span></label>
+                <label class="selector__option"><input type="radio" name="sun" value="some" checked><span class="selector__face"><span class="selector__name">Some sun</span><span class="selector__note">no change</span></span></label>
+                <label class="selector__option"><input type="radio" name="sun" value="big"><span class="selector__face"><span class="selector__name">South or west, big windows</span><span class="selector__note">+20%</span></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="selector calc__choice">
+              <legend>Insulation</legend>
+              <div class="selector__bar" style="--options: 3">
+                <label class="selector__option"><input type="radio" name="insulation" value="older"><span class="selector__face"><span class="selector__name">Older home</span><span class="selector__note">+15%</span></span></label>
+                <label class="selector__option"><input type="radio" name="insulation" value="average" checked><span class="selector__face"><span class="selector__name">Average</span><span class="selector__note">no change</span></span></label>
+                <label class="selector__option"><input type="radio" name="insulation" value="new"><span class="selector__face"><span class="selector__name">New build</span><span class="selector__note">−10%</span></span></label>
+              </div>
+            </fieldset>
+
+            <label class="calc__check"><input type="checkbox" name="top" value="yes"><span>Top floor or under a roof <span class="calc__check-note">+10%</span></span></label>
+          </form>
+
+          <!-- The room drawn to scale, with dimension lines like the product drawings. Redrawn on every change. -->
+          <figure class="calc__plan stage stage--grid stage--marked" data-calc-live data-draw>
+            <div class="calc__plan-box" data-calc-plan>
+              <svg class="dims plan" viewBox="0 0 640 560" role="img" aria-labelledby="plan-title" focusable="false">
+                <title id="plan-title">Plan of a 5.0 m by 5.0 m bedroom, drawn to scale, with an Aero 25 on the wall opposite the window</title>
+                <rect class="plan__floor" x="170.0" y="96.0" width="344.0" height="344.0"></rect>
+                <rect class="plan__wall" x="170.0" y="96.0" width="344.0" height="344.0"></rect>
+                <rect class="plan__gap" x="273.2" y="433.0" width="137.6" height="14"></rect>
+                <path class="plan__glass" d="M273.2 435.5H410.8M273.2 440.0H410.8M273.2 444.5H410.8M273.2 433.0V447.0M410.8 433.0V447.0"></path>
+                <rect class="plan__gap" x="163.0" y="116.6" width="14" height="56.4"></rect>
+                <path class="plan__door" d="M170.0 116.6H226.4M226.4 116.6A56.4 56.4 0 0 1 170.0 173.1"></path>
+                <path class="plan__air" d="M342.0 113.8L225.0 258.3M342.0 113.8V258.3M342.0 113.8L459.0 258.3"></path>
+                <rect class="plan__unit" x="314.3" y="100.5" width="55.4" height="13.3"></rect>
+                <path class="dim__ext" d="M170.0 86.0V42.0M514.0 86.0V42.0M160.0 96.0H116.0M160.0 440.0H116.0"></path>
+                <path class="dim__line" pathLength="1" d="M170.0 60.0H514.0"></path>
+                <path class="dim__line" pathLength="1" d="M134.0 96.0V440.0"></path>
+                <path class="dim__tick" d="M161.0 69.0l18 -18M505.0 69.0l18 -18M125.0 105.0l18 -18M125.0 449.0l18 -18"></path>
+                <rect class="plan__bar plan__bar--solid" x="64.0" y="526.0" width="68.8" height="6"></rect><rect class="plan__bar" x="132.8" y="526.0" width="68.8" height="6"></rect>
+              </svg>
+              <span class="plan__note" style="left: 53.44%; top: 82.50%">Window, some sun</span>
+              <span class="plan__tag" style="left: 59.01%; top: 19.14%">Aero 25</span>
+              <span class="dim-label" style="left: 53.44%; top: 10.71%">5.0 m</span>
+              <span class="dim-label dim-label--v" style="left: 20.94%; top: 47.86%">5.0 m</span>
+              <span class="plan__area" style="left: 53.44%; top: 60.14%"><span class="plan__m2">25.0 m²</span><span class="plan__room">Bedroom, ceiling 2.4 m</span></span>
+              <span class="plan__scale" style="left: 33.06%; top: 94.46%">2 m</span>
+            </div>
+            <figcaption class="fig-label"><span class="ref">Fig. 1</span><span data-plan-caption>Bedroom, drawn to scale from your measurements</span></figcaption>
+          </figure>
+
+          <!-- The answer, on blue: the load, the unit and where to see it. -->
+          <div class="calc__result stage stage--blue stage--grid" data-calc-live data-calc-result>
+            <p class="calc__label">Cooling load</p>
+            <p class="calc__load"><data value="2.5">2.5</data><span class="unit">kW</span></p>
+            <p class="calc__watts">2,500 W, rounded up to the next 0.1 kW</p>
+            <div class="calc__rec">
+              <p class="calc__label">Recommended</p>
+              <p class="calc__model">Aero 25<span class="calc__code">HV-AER-25</span></p>
+              <p class="calc__spec">2.5 kW cooling, 3.2 kW heating</p>
+              <p class="calc__why">The smallest Aero that covers 2.5 kW. It suits rooms of up to 25 m².</p>
+              <a class="button button--white" href="../aero-wall-mounted-air-conditioner.html?capacity=25">See the Aero 25</a>
+            </div>
+            <p class="calc__note">A guide, not a quote. An approved installer surveys the room before fitting. <a href="../find-an-installer.html">Find an installer</a></p>
+          </div>
+          <p class="visually-hidden" aria-live="polite" data-calc-status></p>
+
+          <!-- Without scripts: the full answer as a table, in the calculator's place. -->
+          <div class="calc__fallback" data-calc-fallback>
+            <p>The calculator needs JavaScript, which is off in this browser. This table gives the answer for most rooms: find the floor area, then the column that matches the room.</p>
+            <div class="spec-wrap" tabindex="0" role="region" aria-labelledby="fallback-caption">
+              <table class="spec calc__ref">
+                <caption id="fallback-caption">Cooling load and the smallest Holmvent unit that covers it, for a room with a 2.4&nbsp;m ceiling, up to two people and no extra equipment. Sunny means south or west facing with big windows (+20%). The last column also adds a top floor (+10%) and an older home (+15%).</caption>
+                <thead>
+                  <tr><th scope="col">Floor area</th><th scope="col">Shaded room</th><th scope="col">Typical room</th><th scope="col">Sunny room</th><th scope="col">Sunny, top floor, older home</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">10 m²</th><td>0.9 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>1.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>1.2 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>1.5 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td></tr>
+                  <tr><th scope="row">15 m²</th><td>1.4 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>1.5 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>1.8 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>2.2 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td></tr>
+                  <tr><th scope="row">20 m²</th><td>1.8 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>2.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>2.4 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>2.9 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></span></td></tr>
+                  <tr><th scope="row">25 m²</th><td>2.3 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>2.5 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a></span></td><td>3.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></span></td><td>3.7 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td></tr>
+                  <tr><th scope="row">30 m²</th><td>2.7 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></span></td><td>3.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></span></td><td>3.6 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>4.4 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td></tr>
+                  <tr><th scope="row">35 m²</th><td>3.2 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></span></td><td>3.5 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a></span></td><td>4.2 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>5.1 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td></tr>
+                  <tr><th scope="row">40 m²</th><td>3.6 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>4.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>4.8 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>5.8 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td></tr>
+                  <tr><th scope="row">50 m²</th><td>4.5 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>5.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a></span></td><td>6.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td><td>7.3 kW<span><a href="../ceiling-cassettes.html">Quad 100</a></span></td></tr>
+                  <tr><th scope="row">60 m²</th><td>5.4 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td><td>6.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td><td>7.2 kW<span><a href="../ceiling-cassettes.html">Quad 100</a></span></td><td>8.7 kW<span><a href="../ceiling-cassettes.html">Quad 100</a></span></td></tr>
+                  <tr><th scope="row">70 m²</th><td>6.3 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td><td>7.0 kW<span><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a></span></td><td>8.4 kW<span><a href="../ceiling-cassettes.html">Quad 100</a></span></td><td>10.2 kW<span><a href="../ducted-units.html">Duct 125</a></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO: the working as a real table, so the answer can be checked line by line and every allowance is in plain text. -->
+        <div class="calc__working grid" data-calc-live>
+          <div class="calc__working-note">
+            <p>Every line is a rule of thumb. <a class="link" href="#what-changes-the-size">What changes the size</a> explains each allowance.</p>
+          </div>
+          <div class="spec-wrap calc__sheet-wrap" tabindex="0" role="region" aria-label="The working">
+            <table class="spec calc__sheet" data-calc-sheet>
+              <caption>How the 2.5 kW was worked out</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Your room</th><th scope="col">Allowance</th><th scope="col">Load</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Base load</th><td>5.0 × 5.0 m = 25.0 m²</td><td>100 W per m²</td><td>2,500 W</td></tr>
+                <tr><th scope="row">Ceiling height</th><td>2.4 m</td><td>standard is 2.4 m</td><td>+0 W</td></tr>
+                <tr><th scope="row">Sun</th><td>Some sun</td><td>no change</td><td>+0 W</td></tr>
+                <tr><th scope="row">Insulation</th><td>Average</td><td>no change</td><td>+0 W</td></tr>
+                <tr><th scope="row">Top floor or under a roof</th><td>No</td><td>no change</td><td>+0 W</td></tr>
+                <tr><th scope="row">People</th><td>2</td><td>100 W each after the first 2</td><td>+0 W</td></tr>
+                <tr><th scope="row">Room use</th><td>Bedroom</td><td>no extra</td><td>+0 W</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Cooling load</th><td></td><td>rounded up to the next 0.1 kW</td><td>2,500 W, 2.5 kW</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== The guide ===== -->
+      <div class="g-body grid">
+        <!--
+          SEO: jump links to every section heading. Google sometimes shows links like these under a result.
+          On a wide screen the list stays in view beside the guide. They are plain links and work without scripts.
+        -->
+        <nav class="g-toc" aria-labelledby="toc-heading">
+          <h2 class="g-toc__title" id="toc-heading">In this guide</h2>
+          <ol class="g-toc__list" role="list">
+            <li><a href="#why-size-matters"><span class="ref">01</span>Why the size matters</a></li>
+            <li><a href="#rule-of-thumb"><span class="ref">02</span>The rule of thumb</a></li>
+            <li><a href="#room-sizes"><span class="ref">03</span>Room sizes and capacity</a></li>
+            <li><a href="#what-changes-the-size"><span class="ref">04</span>What changes the size</a></li>
+            <li><a href="#heating"><span class="ref">05</span>Heating as well as cooling</a></li>
+            <li><a href="#worked-example"><span class="ref">06</span>A worked example</a></li>
+            <li><a href="#more-than-one-unit"><span class="ref">07</span>More than one unit</a></li>
+            <li><a href="#survey"><span class="ref">08</span>How an installer sizes a room</a></li>
+            <li><a href="#questions"><span class="ref">09</span>Questions</a></li>
+          </ol>
+          <a class="g-toc__back" href="#calculator">Back to the calculator</a>
+        </nav>
+
+        <div class="g-main">
+          <!-- SEO: each section heading says what the section answers, and its first sentence answers it. -->
+          <section class="g-sec" aria-labelledby="why-size-matters">
+            <h2 class="h2" id="why-size-matters">Why the size matters</h2>
+            <div class="prose">
+              <p>An air conditioner that is too small runs flat out on a hot afternoon and still never reaches the temperature you set. It is louder, because the fan stays on its highest speed, and it works hard for its whole life.</p>
+              <p>One that is too big is no better. It cools the room quickly, stops, then starts again a few minutes later, which engineers call short-cycling. It never runs long enough to take moisture out of the air, so the room feels cool but clammy, and all that stopping and starting wastes energy and wears the compressor. It costs more to buy, too.</p>
+              <p>The right size runs steadily at part speed for most of the day. That is where an air conditioner is quietest and most efficient.</p>
+            </div>
+          </section>
+
+          <section class="g-sec" aria-labelledby="rule-of-thumb">
+            <h2 class="h2" id="rule-of-thumb">The rule of thumb, and where it stops working</h2>
+            <div class="prose">
+              <p>For a typical UK room, allow about 100&nbsp;W of cooling for each square metre of floor. Typical means a ceiling of about 2.4&nbsp;m, average insulation, some sun and one or two people. To size a room yourself:</p>
+              <!-- SEO: the method as a real numbered list, because it is a sequence. -->
+              <ol class="g-steps">
+                <li>Measure the floor: the length times the width, in metres.</li>
+                <li>Multiply by 100 to get the base load in watts.</li>
+                <li>Add or take off for sun, insulation, a top floor and a high ceiling.</li>
+                <li>Add 100&nbsp;W for each person after the first two, and an allowance for equipment.</li>
+                <li>Choose the smallest unit whose cooling capacity covers the total.</li>
+              </ol>
+              <p>The rule stops working in rooms that are mostly glass, such as conservatories, where the sun sets the load rather than the floor area. It stops working in comms rooms, which are sized by the heat from the equipment, and in open-plan spaces with a staircase, where warm air rises from the floor below. Those rooms need a survey.</p>
+            </div>
+          </section>
+
+          <section class="g-sec" aria-labelledby="room-sizes">
+            <h2 class="h2" id="room-sizes">Room sizes and capacity</h2>
+            <div class="prose">
+              <p>Starting sizes for a typical room, before any adjustments. The <a class="link" href="#calculator">calculator</a> makes the adjustments for you, and the <a class="link" href="../wall-mounted.html">wall-mounted range</a> lists every size we make.</p>
+            </div>
+            <!-- SEO: room sizes against capacity as a real table with a caption. AI answers quote tables like this one. -->
+            <div class="spec-wrap g-table" tabindex="0" role="region" aria-labelledby="sizes-caption">
+              <table class="spec g-sizes">
+                <caption id="sizes-caption">Air conditioner size by floor area, for a typical UK room with a 2.4&nbsp;m ceiling, average insulation and some sun</caption>
+                <thead>
+                  <tr><th scope="col">Floor area</th><th scope="col">Typical rooms</th><th scope="col">Cooling load</th><th scope="col">Holmvent unit</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Up to 15 m²</th><td>Single bedroom, small home office</td><td>Up to 1.5 kW</td><td><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a>, 2.5 kW</td></tr>
+                  <tr><th scope="row">15 to 25 m²</th><td>Double bedroom, home office</td><td>1.5 to 2.5 kW</td><td><a href="../aero-wall-mounted-air-conditioner.html?capacity=25">Aero 25</a>, 2.5 kW</td></tr>
+                  <tr><th scope="row">25 to 35 m²</th><td>Living room, meeting room for six</td><td>2.5 to 3.5 kW</td><td><a href="../aero-wall-mounted-air-conditioner.html?capacity=35">Aero 35</a>, 3.5 kW</td></tr>
+                  <tr><th scope="row">35 to 50 m²</th><td>Open-plan living and dining room</td><td>3.5 to 5.0 kW</td><td><a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a>, 5.0 kW</td></tr>
+                  <tr><th scope="row">50 to 70 m²</th><td>Large open-plan room, small office</td><td>5.0 to 7.0 kW</td><td><a href="../aero-wall-mounted-air-conditioner.html?capacity=70">Aero 70</a>, 7.0 kW</td></tr>
+                  <tr><th scope="row">Over 70 m²</th><td>Office floor, shop, restaurant</td><td>Over 7.0 kW</td><td><a href="../ceiling-cassettes.html">Quad cassette</a>, <a href="../ducted-units.html">Duct unit</a> or more than one unit</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="g-sec" aria-labelledby="what-changes-the-size">
+            <h2 class="h2" id="what-changes-the-size">What changes the size</h2>
+            <div class="prose">
+              <p>Six things move a room away from the rule of thumb. These are the allowances the calculator uses.</p>
+            </div>
+            <ul class="g-factors" role="list">
+              <li class="g-factor">
+                <p class="g-factor__value">−10 to +20%</p>
+                <div class="g-factor__text">
+                  <h3 class="h3">Sun</h3>
+                  <p>Sunlight through glass is the biggest single load in most UK rooms. A shaded room needs about 10% less than the rule; a room facing south or west with big windows or glazed doors needs about 20% more. West is the hardest: the low evening sun shines straight in.</p>
+                </div>
+              </li>
+              <li class="g-factor">
+                <p class="g-factor__value">−10 to +15%</p>
+                <div class="g-factor__text">
+                  <h3 class="h3">Insulation</h3>
+                  <p>Heat comes in through the walls and roof as well as the windows. An older home with solid walls or single glazing needs about 15% more; a new build about 10% less.</p>
+                </div>
+              </li>
+              <li class="g-factor">
+                <p class="g-factor__value">+10%</p>
+                <div class="g-factor__text">
+                  <h3 class="h3">Top floor</h3>
+                  <p>A room under a roof, or on the top floor of a block, takes heat from above on a sunny day. Add about 10%.</p>
+                </div>
+              </li>
+              <li class="g-factor">
+                <p class="g-factor__value">+100 W</p>
+                <div class="g-factor__text">
+                  <h3 class="h3">People</h3>
+                  <p>Each person gives off about 100&nbsp;W sitting still. The rule allows for two, so add 100&nbsp;W for each person after that. A meeting room for eight adds 600&nbsp;W.</p>
+                </div>
+              </li>
+              <li class="g-factor">
+                <p class="g-factor__value">+150 to 1,000 W</p>
+                <div class="g-factor__text">
+                  <h3 class="h3">Equipment</h3>
+                  <p>Screens, computers, cooking and lights all turn into heat. The calculator adds 150&nbsp;W for a living room's TV and lamps, 300&nbsp;W for a home office, 150&nbsp;W a desk in an office and 1,000&nbsp;W for a kitchen. In a comms room the equipment is almost the whole load.</p>
+                </div>
+              </li>
+              <li class="g-factor">
+                <p class="g-factor__value">+25% at 3.0 m</p>
+                <div class="g-factor__text">
+                  <h3 class="h3">Ceiling height</h3>
+                  <p>The rule assumes a 2.4&nbsp;m ceiling. A higher ceiling means more air to cool, so the load rises in proportion: a 3.0&nbsp;m ceiling adds 25%.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="g-sec" aria-labelledby="heating">
+            <h2 class="h2" id="heating">Heating as well as cooling</h2>
+            <div class="prose">
+              <p>Every Aero is an air-to-air heat pump, so the unit that cools the room in summer heats it in winter. Its heating capacity is higher than its cooling capacity: the Aero 25 gives 2.5&nbsp;kW of cooling and 3.2&nbsp;kW of heat, and the Aero 50 gives 5.0&nbsp;kW and 5.8&nbsp;kW. In most UK rooms, a unit sized for cooling heats the same room well.</p>
+              <p>Check the heating figure if the room loses heat fast. An older room with single glazing, a lot of outside wall or a north-facing aspect can need more heat in January than cooling in July. Your installer works out both loads on the survey and, if heating is the main job, sizes the unit for heating. The <a class="link" href="../aero-wall-mounted-air-conditioner.html">Aero</a> keeps heating down to −25&nbsp;°C outside, though, like any heat pump, it gives out less heat as the outdoor air gets colder.</p>
+            </div>
+          </section>
+
+          <!-- The worked example: a real room from the product page, worked through with the same allowances as the calculator. -->
+          <section class="g-example stage stage--blue stage--grid stage--marked" aria-labelledby="worked-example">
+            <figure class="g-example__photo">
+              <picture>
+                <source type="image/avif" srcset="../assets/img/install-living-768.avif 768w, ../assets/img/install-living-1536.avif 1536w" sizes="(min-width: 1100px) 64vw, 100vw">
+                <source type="image/webp" srcset="../assets/img/install-living-768.webp 768w, ../assets/img/install-living-1536.webp 1536w" sizes="(min-width: 1100px) 64vw, 100vw">
+                <img src="../assets/img/install-living-1536.webp" width="1536" height="1024" alt="An Aero 50 indoor unit high on the wall of a bright open-plan living room in Harrogate, above a grey sofa, with tall windows on the left" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="fig-label"><span class="ref">Fig. 2</span><span>Living room in Harrogate, Aero 50</span></figcaption>
+            </figure>
+            <div class="g-example__body">
+              <h2 class="h2" id="worked-example">A worked example: a living room in Harrogate</h2>
+              <p>This open-plan living room is 6.8&nbsp;m long and 5.0&nbsp;m wide, with a 2.4&nbsp;m ceiling, average insulation and big glazed doors facing west. A family of four uses it in the evening, with the television on.</p>
+              <p>By floor area alone it sits in the Aero 35's range of 25 to 35&nbsp;m². The west-facing glass and the four people take it past 3.5&nbsp;kW, so the installer fitted an <a href="../aero-wall-mounted-air-conditioner.html?capacity=50">Aero 50</a>: 5.0&nbsp;kW of cooling, and 5.8&nbsp;kW of heat for the winter. On most summer days it runs at part speed, which keeps it quiet.</p>
+              <div class="actions">
+                <a class="button button--white" href="what-size-air-conditioner.html?measure=sides&amp;length=6.8&amp;width=5.0&amp;height=2.4&amp;people=4&amp;room=living-room&amp;sun=big&amp;insulation=average#calculator">Try this room in the calculator</a>
+              </div>
+            </div>
+            <div class="g-example__sheet">
+              <table class="g-example__table">
+                <caption>The Harrogate living room, worked out</caption>
+                <tbody>
+                  <tr><th scope="row">Base load</th><td>34.0 m² × 100 W</td><td>3,400 W</td></tr>
+                  <tr><th scope="row">Sun, big west-facing doors</th><td>+20%</td><td>+680 W</td></tr>
+                  <tr><th scope="row">Insulation, average</th><td>no change</td><td>+0 W</td></tr>
+                  <tr><th scope="row">Ceiling, 2.4 m</th><td>no change</td><td>+0 W</td></tr>
+                  <tr><th scope="row">People, 4</th><td>2 × 100 W</td><td>+200 W</td></tr>
+                  <tr><th scope="row">Living room</th><td>TV and lamps</td><td>+150 W</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">Cooling load</th><td>rounded up</td><td>4,430 W</td></tr>
+                </tfoot>
+              </table>
+              <p class="g-example__answer"><span class="g-example__figure">4.5<span class="unit">kW</span></span><span class="g-example__unit">Aero 50 fitted<span>5.0 kW cooling, 5.8 kW heating</span></span></p>
+            </div>
+          </section>
+
+          <section class="g-sec" aria-labelledby="more-than-one-unit">
+            <h2 class="h2" id="more-than-one-unit">When to use more than one unit</h2>
+            <div class="g-split">
+              <div class="prose">
+                <p>One wall-mounted unit cools one room. Use more than one when:</p>
+                <ul>
+                  <li>The room needs more than 7&nbsp;kW. Above that, a <a class="link" href="../ceiling-cassettes.html">ceiling cassette</a> or a <a class="link" href="../ducted-units.html">ducted unit</a> takes over, and very large rooms need two or more, spaced so every corner gets air.</li>
+                  <li>The room is long or L-shaped. Air from one wall will not reach round a corner or to the far end of a long room, and two smaller units do it better than one big one.</li>
+                  <li>You want to cool several rooms. A <a class="link" href="../multi-split-systems.html">multi-split system</a> runs two or three indoor units, one in each room, from one outdoor unit. Size each room on its own.</li>
+                  <li>The room must never get hot. A <a class="link" href="../sectors/server-rooms.html">comms or server room</a> runs all year, so fit two units, each able to carry the whole load, and one keeps running if the other stops or is being serviced.</li>
+                </ul>
+              </div>
+              <figure class="g-figure">
+                <picture>
+                  <source type="image/avif" srcset="../assets/img/sector-server-room-768.avif 768w, ../assets/img/sector-server-room-1536.avif 1536w" sizes="(min-width: 1100px) 26vw, 100vw">
+                  <source type="image/webp" srcset="../assets/img/sector-server-room-768.webp 768w, ../assets/img/sector-server-room-1536.webp 1536w" sizes="(min-width: 1100px) 26vw, 100vw">
+                  <img src="../assets/img/sector-server-room-1536.webp" width="1536" height="1024" alt="A small comms room with two black equipment racks and a white wall-mounted unit high on the wall beside them" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="caption"><span class="ref">Fig. 3</span><span>A comms room is sized by the heat from its racks, not its floor area.</span></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="g-sec" aria-labelledby="survey">
+            <h2 class="h2" id="survey">How an installer sizes your room</h2>
+            <div class="g-split">
+              <div class="prose">
+                <p>A calculator gets you to the right size range. An approved installer confirms it on a survey before quoting. On the visit they:</p>
+                <ul>
+                  <li>measure the room and the windows, and note which way they face</li>
+                  <li>check the walls, the glazing and what is above the room</li>
+                  <li>ask how the room is used: how many people, what equipment, what hours</li>
+                  <li>work out the cooling and heating loads and choose the unit</li>
+                  <li>plan where the indoor and outdoor units go, the route for the pipes, the drain and the power supply</li>
+                </ul>
+                <p>The pipes between the two units can run up to 15&nbsp;m on an Aero 25 or 35, 25&nbsp;m on an Aero 50 and 30&nbsp;m on an Aero 70, so the outdoor unit does not have to sit right behind the indoor one. Then you get a written quote. Take your calculator result to the survey: it makes for a quicker conversation. <a class="link" href="../find-an-installer.html">Find an approved installer</a> near you.</p>
+              </div>
+              <figure class="g-figure">
+                <picture>
+                  <source type="image/avif" srcset="../assets/img/installer-fitting-768.avif 768w, ../assets/img/installer-fitting-1536.avif 1536w" sizes="(min-width: 1100px) 26vw, 100vw">
+                  <source type="image/webp" srcset="../assets/img/installer-fitting-768.webp 768w, ../assets/img/installer-fitting-1536.webp 1536w" sizes="(min-width: 1100px) 26vw, 100vw">
+                  <img src="../assets/img/installer-fitting-1536.webp" width="1536" height="1024" alt="An installer in grey gloves drilling an Aero mounting plate level on a wall, with a spirit level on top and a coil of insulated copper pipe below" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="caption"><span class="ref">Fig. 4</span><span>After the survey: the mounting plate goes up first, level, on the wall the installer chose.</span></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- SEO: the questions people ask about sizing, each answered in its first sentence. Matches the FAQ data in the head word for word. -->
+          <section class="g-sec g-faq" id="questions" aria-labelledby="faq-heading">
+            <h2 class="h2" id="faq-heading">Questions about sizing</h2>
+            <div class="qa-list">
+              <details class="qa">
+                <summary><h3 class="h3">How many kW of air conditioning do I need per square metre?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+                <div class="qa__body"><p>For a typical UK room, allow about 100 W of cooling per square metre, which is 0.1 kW. A 25 m² room needs about 2.5 kW and a 35 m² room about 3.5 kW. Sunny rooms, top floors, kitchens and busy offices need more.</p></div>
+              </details>
+              <details class="qa">
+                <summary><h3 class="h3">What size air conditioner do I need for a bedroom?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+                <div class="qa__body"><p>Most bedrooms need a 2.5 kW unit, such as the Aero 25, which suits rooms up to 25 m². A large or very sunny bedroom may need 3.5 kW. Choose a quiet one too: the Aero 25 runs at 19 dB(A) in quiet mode.</p></div>
+              </details>
+              <details class="qa">
+                <summary><h3 class="h3">Is a bigger air conditioner better?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+                <div class="qa__body"><p>No. A unit that is too big for the room switches on and off often, wastes energy and leaves the air cool but damp. Choose the smallest unit that covers the room's cooling load, and let your installer confirm it on the survey.</p></div>
+              </details>
+              <details class="qa">
+                <summary><h3 class="h3">Will an air conditioner sized for cooling heat the room too?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+                <div class="qa__body"><p>Usually, yes. A heat pump such as the Aero gives out more heat than cooling: the Aero 25 gives 3.2 kW of heat and 2.5 kW of cooling. In a room that loses heat fast, such as an older room with single glazing, your installer may size it for heating instead.</p></div>
+              </details>
+              <details class="qa">
+                <summary><h3 class="h3">Can one air conditioner cool two rooms?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+                <div class="qa__body"><p>Not well. A wall-mounted unit cools the room it is in, and cool air does not travel far through a doorway. For two or three rooms, a multi-split system runs one indoor unit in each room from a single outdoor unit.</p></div>
+              </details>
+            </div>
+          </section>
+
+          <!-- SEO: the author box. A named engineer with her job and what she does, a second engineer who checked it, and what changed in the last update. -->
+          <footer class="g-author" aria-label="About the author">
+            <div class="g-author__who">
+              <span class="g-author__mark" aria-hidden="true">RO</span>
+              <div>
+                <p class="g-author__name">Rachel Okoro</p>
+                <p class="g-author__role">Senior applications engineer, Holmvent</p>
+              </div>
+            </div>
+            <p class="g-author__bio">Rachel sizes systems for installers and specifiers on our technical support line, at the Holmvent works in Sheffield. She has worked at Holmvent since 2014 and is an F-gas certified engineer.</p>
+            <dl class="g-author__facts">
+              <div><dt>Checked by</dt><dd>David Brennan, technical support manager</dd></div>
+              <div><dt>Published</dt><dd><time datetime="2026-09-24">24 September 2026</time></dd></div>
+              <div><dt>Updated</dt><dd><time datetime="2026-12-10">10 December 2026</time>: the calculator now covers comms rooms</dd></div>
+            </dl>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== Find an installer ===== -->
+    <!-- B2B: the next step after the guide. A real GET form that opens the installer finder with the postcode filled in. -->
+    <section class="band-blue g-band" aria-labelledby="band-heading" data-buybar-hide>
+      <div class="g-band__grid grid">
+        <div class="g-band__text">
+          <h2 class="h2" id="band-heading">Find an approved installer to survey your room</h2>
+          <p class="lead">Every Holmvent approved installer is trained on our units, F-gas certified, and registers your 7-year warranty when the job is done.</p>
+        </div>
+        <div class="g-band__stat stat">
+          <p class="stat__figure">640</p>
+          <p class="stat__what">approved installers across the UK and Ireland</p>
+        </div>
+        <form class="g-band__form" action="../find-an-installer.html" method="get">
+          <div class="inline-form">
+            <div class="field">
+              <label for="band-postcode">Your postcode or town</label>
+              <input id="band-postcode" name="postcode" type="text" autocomplete="postal-code" spellcheck="false" required>
+            </div>
+            <button class="button button--white" type="submit">Find an installer</button>
+          </div>
+          <p class="g-band__more">Rather we chose for you? <a href="../request-a-quote.html">Request a quote</a> and we pass it to the nearest approved installer.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEO: the company's name, address and phone as plain text, the same on every page and in the Organization data. -->
+  <footer class="footer grid">
+    <div class="footer__firm">
+      <a class="logo" href="../index.html" aria-label="Holmvent home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" fill="#1E46FF"/>
+          <path d="M9.5 8v16M22.5 8v16" stroke="#fff" stroke-width="2.6" fill="none"/>
+          <path d="M9.5 12.6h13M9.5 16h13M9.5 19.4h13" stroke="#fff" stroke-width="1.4" fill="none"/>
+        </svg>
+        <span>Holmvent</span>
+      </a>
+      <p class="footer__about">Air conditioning and air-to-air heat pumps, designed in the UK and assembled in Sheffield since 1996.</p>
+      <address>Holmvent<br>Holmvent Works, Calder Way<br>Sheffield S9 4HV</address>
+      <a class="footer__phone" href="tel:+441144960723">0114 496 0723</a>
+      <p class="footer__hours">Monday to Friday, 8am to 5.30pm. Technical support for installers on the same number, option 2. <a href="mailto:sales@holmvent.example">sales@holmvent.example</a></p>
+    </div>
+
+    <nav id="footer-nav" aria-labelledby="footer-products">
+      <h2 id="footer-products">Products</h2>
+      <ul role="list">
+        <li><a href="../wall-mounted.html">Wall-mounted</a></li>
+        <li><a href="../floor-standing-consoles.html">Floor-standing consoles</a></li>
+        <li><a href="../ceiling-cassettes.html">Ceiling cassettes</a></li>
+        <li><a href="../ducted-units.html">Ducted units</a></li>
+        <li><a href="../multi-split-systems.html">Multi-split systems</a></li>
+        <li><a href="../outdoor-units.html">Outdoor units</a></li>
+        <li><a href="../controls-and-accessories.html">Controls and accessories</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-support">
+      <h2 id="footer-support">Support</h2>
+      <ul role="list">
+        <li><a href="../find-an-installer.html">Find an installer</a></li>
+        <li><a href="../request-a-quote.html">Request a quote</a></li>
+        <li><a href="what-size-air-conditioner.html">Sizing guide</a></li>
+        <li><a href="../downloads.html">Downloads</a></li>
+        <li><a href="../warranty.html">Warranty</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-trade">
+      <h2 id="footer-trade">Trade</h2>
+      <ul role="list">
+        <li><a href="../trade.html">Open a trade account</a></li>
+        <li><a href="../technical-support.html">Technical support</a></li>
+        <li><a href="../downloads.html">CAD and BIM library</a></li>
+        <li><a href="../approved-installers.html">Become an approved installer</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-company">
+      <h2 id="footer-company">Company</h2>
+      <ul role="list">
+        <li><a href="../about.html">About Holmvent</a></li>
+        <li><a href="../sectors.html">Sectors</a></li>
+        <li><a href="../case-studies.html">Case studies</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__legal">
+      <p>© 2026 Holmvent. Designed in the UK, assembled in Sheffield.</p>
+      <ul role="list">
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="../cookies.html">Cookies</a></li>
+        <li><a href="../accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- B2B: on a phone, the two next steps stay in reach. The script hides the bar while the calculator or the installer search is on screen. -->
+  <div class="buybar sticky-buy" data-buybar>
+    <a class="button" href="../request-a-quote.html">Request a quote</a>
+    <a class="button button--ink" href="../find-an-installer.html">Find an installer</a>
+  </div>
+
+  <!-- Speed: two small scripts, loaded after the page has been read. The page works without them. -->
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/sizing.js" defer></script>
+</body>
+</html>

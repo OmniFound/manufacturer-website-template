@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Holmvent: the home page. Only what this page needs; everything shared
+   is in site.css.
+
+   1. First screen: the words, the installer search, the drawing on blue
+   2. How to buy, in three steps
+   3. Product ranges: the index
+   4. By sector
+   5. In figures: the blue band
+   6. The Sheffield works
+   7. Featured case study
+   8. For installers
+   9. Sizing guide: the plan on a drawing sheet
+   10. Questions
+   11. Find an installer: the blue band
+   12. Small screens
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+.h-hero { align-items: stretch; }
+.h-hero__text {
+  grid-column: 1 / span 6;
+  display: flex; flex-direction: column;
+  padding-block: clamp(2rem, 1.2rem + 2.4vw, 3.5rem) clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  padding-right: clamp(0rem, 2.5vw, 3rem);
+}
+.h-hero__text .h1 { max-width: 12.5em; }
+.h-hero__lead { margin-top: 1.25rem; max-width: 44ch; }
+.h-hero__form { margin-top: auto; padding-top: 2.25rem; max-width: 36rem; }
+.h-hero__form .field label { font-size: 0.95rem; }
+.h-hero__more { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.1rem; font-size: var(--fs-small); }
+
+/*
+  The blue field runs from the header rule to the steps below, and off the right edge of the screen.
+  On it: the Aero on a grey plate with its dimension lines, its side view drawn in white, and a
+  title block that says where it is made.
+*/
+.h-hero__field {
+  grid-column: 7 / -1;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.75rem, 1rem + 2vw, 3rem);
+  margin-right: calc(var(--gutter) * -1);
+  padding: clamp(4rem, 3rem + 3vw, 6rem) clamp(1.25rem, 0.5rem + 1.6vw, 2.25rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+.h-sheet { position: relative; z-index: 2; margin-block: auto; display: grid; grid-template-columns: 3fr 1fr; gap: 0 clamp(0.75rem, 0.5rem + 1.5vw, 2rem); align-items: end; }
+/* The front view shows the middle band of the photo, y 200 to 824, so the drawing is not lost in empty grey. */
+.h-sheet__front { aspect-ratio: 1536 / 624; color: var(--ink); --dim: var(--ink); --label-bg: var(--paper); }
+.h-sheet__front picture { position: absolute; inset: 0; }
+.h-sheet__side { position: relative; aspect-ratio: 512 / 624; }
+.h-sheet__side .drawing { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; --ln-w: 2.6; --ln-fine: 1.4; }
+
+/* The title block, in white on the blue. */
+.h-hero__block { position: relative; z-index: 2; max-width: 34rem; border-top-color: var(--white); }
+.h-hero__block > div { border-bottom-color: var(--hair-on-blue); }
+.h-hero__block dt { color: var(--on-blue-2); }
+
+/* 2. How to buy ----------------------------------------------------------- */
+
+.h-steps { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.h-steps__title { grid-column: 1 / span 3; padding: 1.35rem 1rem 1.35rem 0; font-size: 1.05rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; max-width: 16ch; }
+.h-steps__list { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+.h-steps__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.2rem 1rem; padding: 1.35rem 0 1.45rem 1rem; border-left: 1px solid var(--hair); }
+.h-steps__num { font-family: var(--mono); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.05em; color: var(--blue); }
+.h-steps__list p { max-width: 34ch; font-size: var(--fs-small); color: var(--ink-2); }
+.h-steps__list strong { display: block; margin-bottom: 0.15rem; font-size: 1rem; font-weight: 600; color: var(--ink); }
+
+/* 3. Product ranges ------------------------------------------------------- */
+
+/* Four to a row on the twelve columns. The first range takes two places: its photo, then its models. */
+.h-index { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem var(--gap); }
+.h-range { position: relative; display: flex; flex-direction: column; gap: 0.35rem; border-top: 2px solid var(--ink); }
+.h-range__stage { position: relative; aspect-ratio: 4 / 3; margin: 0.75rem 0 0.65rem; overflow: hidden; background: var(--paper); }
+.h-range__stage picture { position: absolute; inset: 0; }
+/*
+  The studio photos are contained, not cropped, then each is moved and sized by its own amount,
+  so every product sits in the middle of its plate at a similar size.
+*/
+.h-range__stage img { width: 100%; height: 100%; object-fit: contain; filter: brightness(1.017); transform: scale(var(--zoom, 1)) translateX(var(--shift, 0%)); }
+.h-range__stage img[src*="aero-hero"] { --shift: -10.25%; --zoom: 1.12; }
+.h-range__stage img[src*="terra-hero"] { --shift: -10.7%; --zoom: 1.08; }
+.h-range__stage img[src*="quad-hero"] { --shift: -12.35%; --zoom: 1.06; }
+.h-range__stage img[src*="duct-hero"] { --shift: -9.75%; --zoom: 1.06; }
+.h-range__stage img[src*="multi-hero"] { --shift: -2.65%; --zoom: 0.98; }
+.h-range__stage img[src*="aero-outdoor"] { --shift: 2%; --zoom: 0.92; }
+.h-range__stage--drawing { display: grid; place-items: center; color: var(--ink); }
+.h-range__stage--drawing svg { width: 56%; height: auto; }
+
+.h-range__num { font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; color: var(--blue); }
+.h-range .h3 { font-size: clamp(1.08rem, 1rem + 0.35vw, 1.3rem); }
+.h-range__link { text-decoration: none; }
+.h-range__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.h-range__link:focus-visible { outline: none; }
+.h-range:focus-within:has(.h-range__link:focus-visible) { outline: 2px solid var(--blue); outline-offset: 4px; }
+.h-range__data { font-family: var(--mono); font-size: var(--fs-small); }
+.h-range__data span { display: block; color: var(--ink-2); }
+.h-range__what { max-width: 36ch; font-size: var(--fs-small); color: var(--ink-2); }
+.h-range:hover { border-top-color: var(--blue); }
+.h-range:hover .h-range__link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+/* The first range: photo and words side by side, with a link to each of its three models. */
+.h-range--wide { grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.h-range--wide .h-range__stage { margin-bottom: 0; }
+.h-range__body { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.75rem; }
+.h-range--wide .h-range__link::after { display: none; }
+.h-range--wide .h3 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem); }
+.h-range__models { margin-top: 0.75rem; border-top: 1px solid var(--ink); }
+.h-range__models li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--hair); }
+.h-range__models a { display: block; padding: 0.55rem 0; font-weight: 600; color: var(--blue); text-underline-offset: 0.2em; }
+.h-range__models span { font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); white-space: nowrap; }
+
+/* 4. By sector ------------------------------------------------------------ */
+
+.h-sectors__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.h-sector { position: relative; display: flex; flex-direction: column; gap: 0.45rem; padding-top: 0.75rem; border-top: 2px solid var(--ink); }
+.h-sector__photo { position: relative; aspect-ratio: 4 / 5; margin-bottom: 0.5rem; overflow: hidden; background: var(--hair); }
+.h-sector__photo picture { position: absolute; inset: 0; }
+.h-sector__photo img { width: 100%; height: 100%; object-fit: cover; }
+.h-sector .h3 { font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem); }
+.h-sector__link { text-decoration: none; }
+.h-sector__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.h-sector__link:focus-visible { outline: none; }
+.h-sector:focus-within { outline: 2px solid var(--blue); outline-offset: 4px; }
+.h-sector p { max-width: 30ch; font-size: var(--fs-small); color: var(--ink-2); }
+.h-sector:hover { border-top-color: var(--blue); }
+.h-sector:hover .h-sector__link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+/* 5. In figures ----------------------------------------------------------- */
+
+/* Four true figures, set large in mono, one to each quarter of the grid. */
+.h-figures__grid { padding-block: clamp(3rem, 2rem + 3vw, 5rem) clamp(3.25rem, 2.25rem + 3vw, 5.5rem); row-gap: 0; }
+.h-figures__title { grid-column: 1 / -1; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.012em; }
+.h-figures__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+.h-figures__list > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1.1rem; }
+.h-figures__list > div + div { padding-left: 1rem; border-left: 1px solid var(--hair-on-blue); }
+.h-figures__list dd { font-family: var(--mono); font-size: clamp(3rem, 1.5rem + 5.2vw, 7.25rem); font-weight: 500; line-height: 0.85; letter-spacing: -0.06em; white-space: nowrap; }
+.h-figures__list dd .unit { margin-left: 0.12em; font-size: 0.24em; letter-spacing: 0; }
+.h-figures__list dt { max-width: 26ch; font-size: var(--fs-small); color: var(--on-blue-2); }
+
+/* 6. The Sheffield works -------------------------------------------------- */
+
+.h-works .grid { row-gap: 2rem; align-items: start; }
+.h-works .grid-rule { margin-bottom: 0.5rem; }
+.h-works__main { grid-column: 1 / span 7; grid-row: 2 / span 2; margin-left: calc(var(--gutter) * -1); }
+.h-works__main picture { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+.h-works__main img, .h-works__second img { width: 100%; height: 100%; object-fit: cover; }
+.h-works__main .caption { padding-left: var(--gutter); }
+.h-works__text { grid-column: 9 / -1; grid-row: 2; display: grid; gap: 1.1rem; justify-items: start; }
+.h-works__text p { max-width: 46ch; color: var(--ink-2); }
+.h-works__text .button { margin-top: 0.5rem; }
+.h-works__second { grid-column: 9 / -1; grid-row: 3; align-self: end; }
+.h-works__second picture { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+
+/* 7. Featured case study -------------------------------------------------- */
+
+/* The photo runs the full width of the screen; the facts sit under it on the grid. */
+.h-case { background: var(--paper); }
+.h-case__photo { position: relative; aspect-ratio: 21 / 8; overflow: hidden; background: var(--hair); }
+.h-case__photo picture { position: absolute; inset: 0; }
+.h-case__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.h-case__label { top: auto; bottom: 1.25rem; left: var(--gutter); padding: 0.4rem 0.65rem; background: var(--white); color: var(--ink-2); }
+.h-case__body { align-items: start; row-gap: 1.75rem; padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) var(--section); }
+.h-case__body .h2 { grid-column: 1 / span 5; }
+.h-case__text { grid-column: 6 / span 4; display: grid; gap: 1.5rem; justify-items: start; }
+.h-case__text p { max-width: 46ch; color: var(--ink-2); }
+.h-case__facts { grid-column: 10 / -1; }
+
+/* 8. For installers ------------------------------------------------------- */
+
+.h-trade .grid { align-items: start; row-gap: 0; }
+.h-trade__side { grid-column: 1 / span 4; display: grid; gap: 1rem; padding-right: 1rem; }
+.h-trade__side p { max-width: 34ch; color: var(--ink-2); }
+.h-trade__photo { margin-top: 1rem; }
+.h-trade__photo picture { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+.h-trade__photo img { width: 100%; height: 100%; object-fit: cover; }
+.h-trade__list { grid-column: 6 / -1; border-top: 2px solid var(--ink); }
+/* Each route is a row on the grid: the name on the left, what it gives on the right. */
+.h-trade__item { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0.6rem; padding: 1.6rem 0 1.7rem; border-bottom: 1px solid var(--hair); }
+.h-trade__item .h3 { grid-column: 1 / span 3; grid-row: span 2; }
+.h-trade__item .h3 a { color: var(--ink); text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.h-trade__item .h3 a:hover { color: var(--blue); }
+.h-trade__item p { grid-column: 4 / -1; max-width: 46ch; color: var(--ink-2); }
+.h-trade__item .h-trade__fact { font-family: var(--mono); font-size: var(--fs-small); color: var(--ink); }
+
+/* 9. Sizing guide --------------------------------------------------------- */
+
+/* The whole band is a drawing sheet: grey, with the measurement grid falling on the twelve columns. */
+.h-size { padding-block: var(--section); }
+.h-size.stage--grid::after {
+  background-size: calc((100% - var(--gutter) * 2 + var(--gap)) / 12) 100%, 100% 120px, 24px 24px, 24px 24px;
+  background-position: calc(var(--gutter) - var(--gap) / 2) 0, 0 -1px, -1px -1px, -1px -1px;
+}
+.h-size__grid { position: relative; z-index: 2; row-gap: 2.5rem; align-items: center; }
+.h-size__text { grid-column: 1 / span 5; display: grid; gap: 1.35rem; justify-items: start; }
+.h-size__text > p { max-width: 46ch; color: var(--ink-2); }
+
+/* A real table of the four sizes. The row for the example room is blue. */
+.h-size__table { width: 100%; max-width: 26rem; border-collapse: collapse; font-size: var(--fs-small); }
+.h-size__table caption { padding-bottom: 0.6rem; caption-side: top; text-align: left; color: var(--ink-2); }
+.h-size__table th, .h-size__table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--hair); text-align: left; }
+.h-size__table thead th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; }
+.h-size__table th:first-child, .h-size__table td:first-child { padding-left: 0; }
+.h-size__table td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.h-size__table .is-on td { background: var(--blue); color: var(--on-blue); border-bottom-color: var(--blue); }
+.h-size__table .is-on td:first-child { padding-left: 0.6rem; }
+
+.h-size__plan { grid-column: 7 / -1; }
+.h-plan { position: relative; aspect-ratio: 600 / 480; background: var(--white); color: var(--ink); --label-bg: var(--white); }
+.h-plan__room { position: absolute; inset: 0; height: 100%; --ln-w: 2.4; --ln-fine: 1.2; }
+.h-plan__room .ln[stroke-dasharray] { stroke: var(--blue); }
+.h-plan__unit { fill: var(--blue); stroke: none; }
+.h-plan .dims { --dim-w: 2; --ext-w: 1.2; }
+.h-plan__area, .h-plan__tag { position: absolute; z-index: 3; transform: translate(-50%, -50%); font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.h-plan__area { font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); letter-spacing: -0.05em; }
+.h-plan__tag { transform: translate(0, -50%); padding: 0.1rem 0.35rem; background: var(--blue); color: var(--on-blue); font-size: var(--fs-micro); }
+
+/* 10. Questions ----------------------------------------------------------- */
+
+.h-faq__side { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 1rem; padding-right: 2rem; }
+.h-faq__side p { max-width: 34ch; color: var(--ink-2); }
+.h-faq__list { grid-column: 5 / -1; border-top: 0; }
+
+/* 11. Find an installer --------------------------------------------------- */
+
+.h-find__grid { padding-block: var(--section); row-gap: 2rem; align-items: end; }
+.h-find__grid .grid-rule { margin-bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
+/* One figure, set very large: the 640 installers are how Holmvent is bought. */
+.h-find__stat { grid-column: 1 / span 6; }
+.h-find__figure { font-family: var(--mono); font-size: clamp(5.5rem, 2.5rem + 10vw, 13rem); font-weight: 500; line-height: 0.78; letter-spacing: -0.07em; }
+.h-find__what { margin-top: 1.25rem; max-width: 24ch; font-size: var(--fs-lead); line-height: 1.35; }
+.h-find__body { grid-column: 7 / -1; display: grid; gap: 1.5rem; }
+.h-find__body .lead { max-width: 40ch; }
+.h-find__form .inline-form { max-width: 36rem; }
+.h-find__form input { border-color: var(--white); }
+.h-find__more { max-width: 52ch; font-size: var(--fs-small); color: var(--on-blue-2); }
+.h-find__more a { font-weight: 600; color: var(--on-blue); }
+
+/* 12. Small screens ------------------------------------------------------- */
+
+
+@media (max-width: 1099px) {
+  .h-hero__text { grid-column: 1 / span 7; }
+  .h-hero__field { grid-column: 8 / -1; }
+  .h-sheet { grid-template-columns: minmax(0, 1fr); }
+  .h-sheet__side { display: none; }
+
+  .h-steps__title { grid-column: 1 / -1; padding-bottom: 0; max-width: none; }
+  .h-steps__list { grid-column: 1 / -1; }
+  .h-steps__list li:first-child { padding-left: 0; border-left: 0; }
+
+  .h-sectors__list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .h-sector { grid-column: span 2; }
+  .h-sector:nth-child(n + 4) { grid-column: span 3; }
+  .h-sector:nth-child(n + 4) .h-sector__photo { aspect-ratio: 3 / 2; }
+
+  .h-works__main { grid-column: 1 / span 7; }
+  .h-works__text, .h-works__second { grid-column: 8 / -1; }
+
+  .h-case__body .h2 { grid-column: 1 / -1; max-width: 22em; }
+  .h-case__text { grid-column: 1 / span 7; }
+  .h-case__facts { grid-column: 8 / -1; }
+
+  .h-trade__side { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; align-items: start; column-gap: var(--gap); padding-right: 0; }
+  .h-trade__side > * { grid-column: 1 / span 7; }
+  .h-trade__photo { grid-column: 8 / -1; grid-row: 1 / span 2; margin-top: 0; }
+  .h-trade__list { grid-column: 1 / -1; margin-top: 2rem; }
+
+  .h-faq__side { grid-column: 1 / -1; padding-right: 0; margin-bottom: 1.5rem; }
+  .h-faq__list { grid-column: 1 / -1; }
+}
+
+@media (max-width: 899px) {
+  /* One column: the words, then the drawing across the full width. */
+  .h-hero__text { grid-column: 1 / -1; padding-right: 0; }
+  .h-hero__form { margin-top: 0; }
+  .h-hero__field { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); padding-top: 3.75rem; }
+  .h-sheet { grid-template-columns: 3fr 1fr; }
+  .h-sheet__side { display: block; }
+
+  .h-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-figures__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .h-figures__list > div:nth-child(3) { padding-left: 0; border-left: 0; }
+
+  .h-works__main { grid-column: 1 / -1; grid-row: auto; margin-inline: calc(var(--gutter) * -1); }
+  .h-works__main .caption { padding-inline: var(--gutter); }
+  .h-works__text { grid-column: 1 / span 10; grid-row: auto; }
+  .h-works__second { grid-column: 1 / span 8; grid-row: auto; }
+
+  .h-size__text, .h-size__plan { grid-column: 1 / -1; }
+
+  .h-find__stat, .h-find__body { grid-column: 1 / -1; }
+}
+
+/* Phones */
+@media (max-width: 699px) {
+  .h-hero__text { padding-top: 1.75rem; }
+  .h-hero__lead { margin-top: 1rem; }
+  .h-hero__form { padding-top: 1.75rem; }
+  .h-hero__field { gap: 1.5rem; padding: 3.5rem 1rem 1.5rem; }
+  .h-hero__label { top: 1.1rem; }
+
+  .h-steps__list { grid-template-columns: minmax(0, 1fr); }
+  .h-steps__list li, .h-steps__list li:first-child { padding: 1rem 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .h-steps__list li:first-child { border-top: 0; }
+
+  .h-index { column-gap: 0.75rem; row-gap: 2.25rem; }
+  .h-range--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  .h-range--wide .h-range__stage { aspect-ratio: 3 / 2; }
+  .h-range .h3 { font-size: 1rem; }
+  .h-range--wide .h3 { font-size: 1.15rem; }
+  .h-range__what { display: none; }
+  .h-range--wide .h-range__what { display: block; }
+
+  .h-sectors__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.75rem; row-gap: 2rem; }
+  .h-sector, .h-sector:nth-child(n + 4) { grid-column: span 1; }
+  .h-sector:first-child { grid-column: 1 / -1; }
+  .h-sector:first-child .h-sector__photo { aspect-ratio: 3 / 2; }
+  .h-sector:nth-child(n + 2) .h-sector__photo { aspect-ratio: 4 / 5; }
+  .h-sector .h3 { font-size: 1rem; }
+
+  .h-figures__list > div + div { padding-left: 0.9rem; }
+
+  .h-works__text, .h-works__second { grid-column: 1 / -1; }
+
+  .h-case__photo { aspect-ratio: 4 / 3; }
+  .h-case__label { bottom: 0.9rem; }
+  .h-case__text, .h-case__facts { grid-column: 1 / -1; }
+
+  .h-trade__side > *, .h-trade__photo { grid-column: 1 / -1; grid-row: auto; }
+  .h-trade__item { grid-template-columns: minmax(0, 1fr); }
+  .h-trade__item .h3, .h-trade__item p { grid-column: 1; grid-row: auto; }
+
+  .h-plan__tag { font-size: 0.62rem; }
+}

@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Holmvent: the about page. Only what this page needs; everything shared is
+   in site.css.
+
+   1. First screen: text, the blue stage with the works photo, the key facts
+   2. History: the dated grid with the installer bars
+   3. How a unit is made and tested
+   4. Why we sell through installers
+   5. The warranty: the blue band
+   6. The works: address and site plan
+   7. Two routes: the split band
+   8. Small screens
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/*
+  Text down the left; on the right a blue drawing stage, to the screen edge, holds the works photo
+  as a plate. The key facts run across the full width under both, and the two fill the first screen.
+*/
+.ab-hero { min-height: calc(min(100svh, 62rem) - var(--header-h) - 10.5rem); }
+.ab-hero__text {
+  grid-column: 1 / span 5;
+  display: flex; flex-direction: column;
+  padding-block: 1.5rem 2.25rem;
+}
+.ab-hero__text .h1 { margin-top: clamp(1.5rem, 0.8rem + 1.8vw, 2.25rem); max-width: 11em; }
+.ab-hero__lead { margin-top: 1.1rem; max-width: 40ch; }
+.ab-hero__more { margin-top: 1rem; max-width: 46ch; color: var(--ink-2); }
+.ab-hero__text .actions { margin-top: auto; padding-top: 1.75rem; }
+
+.ab-hero__stage {
+  grid-column: 6 / -1;
+  display: grid; align-items: center;
+  margin-right: calc(var(--gutter) * -1);
+  padding: 4.25rem clamp(1.5rem, 3.5vw, 4rem) 2.5rem;
+}
+.ab-hero__plate { position: relative; z-index: 2; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+.ab-hero__plate picture { position: absolute; inset: 0; }
+.ab-hero__plate img { width: 100%; height: 100%; object-fit: cover; }
+
+/* The key facts: a white strip of ruled cells, figures set large in ink, across the full width. */
+.ab-facts { border-bottom: 1px solid var(--ink); }
+.ab-facts__strip .datastrip__cell { grid-column: span 2; gap: 0.6rem; padding-block: 1.25rem 1.35rem; }
+.ab-facts__strip .datastrip__cell:nth-child(2), .ab-facts__strip .datastrip__cell:nth-child(4) { grid-column: span 3; }
+.ab-facts__strip .figure-xl { font-size: clamp(1.7rem, 22cqi, 3.4rem); }
+.ab-facts__strip .datastrip__cell:nth-child(2) .figure-xl, .ab-facts__strip .datastrip__cell:nth-child(4) .figure-xl { font-size: clamp(1.7rem, 15cqi, 3.4rem); }
+.ab-facts__note { font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+
+/* 2. History -------------------------------------------------------------- */
+
+/*
+  Six dates on six equal columns. Above each, a blue bar for the approved installers at the time,
+  all standing on one baseline, so the growth reads at a glance. --v is the share of today's 640.
+*/
+.ab-timeline { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 3rem; }
+.ab-year { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.ab-year__chart { position: relative; height: 11rem; margin: 0 calc(var(--gap) * -1) 0.6rem 0; border-bottom: 2px solid var(--ink); }
+.ab-year:last-child .ab-year__chart { margin-right: 0; }
+.ab-year__chart::after { content: ""; position: absolute; left: 0; bottom: -9px; width: 2px; height: 16px; background: var(--ink); }
+.ab-year__bar { position: absolute; left: 0.6rem; bottom: 0; width: 42%; height: max(3px, calc(var(--v) * 100%)); background: var(--blue); }
+.ab-year__bar span { position: absolute; left: 0; bottom: 100%; padding-bottom: 0.3rem; font-family: var(--mono); font-size: var(--fs-small); font-weight: 600; color: var(--blue); }
+.ab-year__date { font-family: var(--mono); font-size: clamp(2rem, 1.3rem + 1.9vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.055em; }
+.ab-year--now .ab-year__date { color: var(--blue); }
+.ab-year > p:not(.ab-year__date) { font-size: var(--fs-small); color: var(--ink-2); max-width: 32ch; }
+.ab-year__facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--ink); }
+.ab-year__facts > div { padding-top: 0.35rem; }
+.ab-year__facts dt { font-size: var(--fs-micro); color: var(--ink-2); }
+.ab-year__facts dd { font-family: var(--mono); font-size: 1.15rem; font-weight: 500; letter-spacing: -0.03em; }
+
+/* 3. How a unit is made and tested ---------------------------------------- */
+
+.ab-test { grid-column: 1 / span 7; aspect-ratio: 3 / 2; margin-left: calc(var(--gutter) * -1); }
+.ab-test picture { position: absolute; inset: 0; }
+.ab-test img { object-position: 40% 50%; }
+.ab-photo-label { top: auto; bottom: 1.5rem; left: calc(var(--gutter) + 0.75rem); padding: 0.25rem 0.5rem; background: var(--white); color: var(--ink); }
+.ab-test__text { grid-column: 9 / -1; display: grid; gap: 1.25rem; align-content: center; }
+.ab-test__text > p { color: var(--ink-2); max-width: 46ch; }
+.ab-test__text .title-block dd { line-height: 1.4; }
+
+/* The six steps in order, on one rule, a blue square at the start of each. */
+.ab-process { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(3rem, 2rem + 3vw, 5rem); border-top: 2px solid var(--ink); }
+.ab-process li { position: relative; display: grid; gap: 0.6rem; align-content: start; padding: 1.5rem 0.5rem 0 0; }
+.ab-process li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; background: var(--blue); }
+.ab-process__num { font-family: var(--mono); font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; color: var(--blue); }
+.ab-process .h3 { font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem); }
+.ab-process li > p:last-child { font-size: var(--fs-small); color: var(--ink-2); }
+
+/* 4. Why we sell through installers --------------------------------------- */
+
+.ab-reasons { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.ab-reason { display: grid; gap: 0.9rem; align-content: start; padding-top: 0.75rem; border-top: 2px solid var(--ink); }
+.ab-reason__stage { display: grid; place-items: center; aspect-ratio: 16 / 9; margin-bottom: 0.4rem; background: var(--paper); color: var(--ink); }
+.ab-reason__stage svg { width: 44%; }
+.ab-reason p { max-width: 46ch; color: var(--ink-2); }
+
+/* 5. The warranty --------------------------------------------------------- */
+
+.ab-warranty { padding-block: var(--section); }
+.ab-warranty__head { grid-column: 1 / span 5; display: grid; gap: 1rem; align-content: start; justify-items: start; }
+.ab-warranty__figure { margin-top: 0.75rem; line-height: 0.85; }
+.ab-warranty__figure .figure-xl { font-size: clamp(5.5rem, 3rem + 8vw, 11rem); }
+.ab-warranty__figure .unit { margin-left: 0.1em; font-family: var(--mono); font-size: clamp(1.2rem, 1rem + 0.8vw, 1.8rem); }
+.ab-warranty__what { margin-bottom: 1rem; color: var(--on-blue-2); }
+.ab-warranty__terms { grid-column: 7 / -1; border-top: 2px solid var(--white); }
+.ab-warranty__terms > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: 0.4rem var(--gap); padding: 1.15rem 0; border-bottom: 1px solid var(--hair-on-blue); }
+.ab-warranty__terms dt { font-weight: 600; }
+.ab-warranty__terms dd { max-width: 52ch; color: var(--on-blue-2); }
+.ab-warranty__terms dd a { color: var(--on-blue); font-family: var(--mono); }
+
+/* 6. The works ------------------------------------------------------------ */
+
+.ab-works__text { grid-column: 1 / span 4; display: grid; gap: 2rem; align-content: start; }
+.ab-works__contact, .ab-works__visit { display: grid; gap: 1rem; align-content: start; }
+.ab-works__address { padding-top: 1rem; border-top: 2px solid var(--ink); font-size: 1.2rem; line-height: 1.45; }
+.ab-works__phone a { font-family: var(--mono); font-size: 1.6rem; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; }
+.ab-works__phone a:hover { text-decoration: underline; }
+.ab-works__contact .small { color: var(--ink-2); }
+.ab-works__visit .h3 { padding-top: 1rem; border-top: 1px solid var(--hair); }
+.ab-works__visit p { color: var(--ink-2); max-width: 46ch; }
+
+/* The site plan: a grey drawing sheet to the screen edge, numbers in the drawing, the key in text. */
+.ab-plan { grid-column: 6 / -1; margin-right: calc(var(--gutter) * -1); padding: 4.25rem clamp(1.25rem, 3vw, 3rem) 1.5rem; }
+.ab-plan > *:not(.fig-label) { position: relative; z-index: 2; }
+.ab-plan__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.ab-plan__svg { min-width: 38rem; color: var(--ink); --ln-w: 2.2; --ln-fine: 1.2; }
+.ab-plan .ab-fence { stroke-dasharray: 14 8; }
+.ab-plan .ab-dash { stroke-dasharray: 10 8; }
+.ab-blue { fill: var(--blue); }
+.ab-route { fill: none; stroke: var(--blue); stroke-width: 4; stroke-dasharray: 2 9; stroke-linecap: round; }
+.ab-num circle { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+.ab-num text { fill: var(--ink); font-family: var(--mono); font-size: 24px; font-weight: 600; }
+.ab-north, .ab-scale { fill: var(--ink); }
+.ab-t { fill: currentColor; font-family: var(--mono); font-size: 18px; }
+.ab-t--road { font-family: var(--font); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+.ab-plan__hint { display: none; margin-top: 0.75rem; font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+.ab-plan__key { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.4rem var(--gap); margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--ink); font-size: var(--fs-small); }
+.ab-plan__key li { display: flex; align-items: center; gap: 0.6rem; }
+.ab-plan__n { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--white); font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600; }
+.ab-plan__key li:first-child .ab-plan__n { border-color: var(--blue); background: var(--blue); color: var(--on-blue); }
+
+/* 7. Two routes ----------------------------------------------------------- */
+
+/* Blue on the left for homeowners and businesses, paper grey on the right for installers, edge to edge. */
+.ab-routes { align-items: stretch; }
+.ab-routes__half { display: grid; gap: 1.4rem; align-content: start; justify-items: start; padding-block: var(--section); }
+.ab-routes__half .h2 { justify-self: stretch; padding-top: 1rem; border-top: 1px solid currentColor; }
+.ab-routes__half > p { max-width: 46ch; }
+.ab-routes__half--blue { grid-column: 1 / span 6; margin-left: calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: clamp(1.5rem, 3vw, 3.5rem); }
+.ab-routes__half--blue > p { color: var(--on-blue-2); }
+.ab-routes__half--paper { grid-column: 7 / -1; margin: 0 calc(var(--gutter) * -1) 0 calc(var(--gap) * -1); padding-left: calc(var(--gap) + clamp(1.5rem, 3vw, 3.5rem)); padding-right: var(--gutter); background: var(--paper); }
+.ab-routes__half--paper > p { color: var(--ink-2); }
+.ab-routes__form { justify-self: stretch; }
+.ab-routes__form .inline-form { max-width: 34rem; }
+.ab-routes__more { font-size: var(--fs-small); }
+.ab-routes__more a { font-weight: 600; }
+
+/* 8. Small screens -------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .ab-hero__text { grid-column: 1 / span 6; }
+  .ab-hero__stage { grid-column: 7 / -1; }
+  .ab-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ab-year:nth-child(3n) .ab-year__chart { margin-right: 0; }
+  .ab-process { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .ab-process li:nth-child(n + 4) { border-top: 2px solid var(--ink); }
+  .ab-process li:nth-child(n + 4)::before { top: -7px; }
+  .ab-works__text { grid-column: 1 / span 5; }
+  .ab-plan { grid-column: 6 / -1; }
+}
+
+@media (max-width: 1099px) {
+  .ab-hero { min-height: 0; }
+  .ab-hero__text { grid-column: 1 / -1; padding-bottom: 2rem; }
+  .ab-hero__text .h1 { max-width: 14em; }
+  .ab-hero__lead { max-width: 52ch; }
+  .ab-hero__text .actions { margin-top: 0; }
+  .ab-hero__stage { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); padding: 4rem var(--gutter) 2.25rem; }
+  .ab-facts__strip .datastrip__cell, .ab-facts__strip .datastrip__cell:nth-child(2), .ab-facts__strip .datastrip__cell:nth-child(4) { grid-column: span 4; }
+  .ab-facts__strip .datastrip__cell:nth-child(4) { padding-left: 0; border-left: 0; }
+  .ab-facts__strip .datastrip__cell:nth-child(n + 4) { border-top: 1px solid var(--hair); }
+
+  .ab-test { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); aspect-ratio: 16 / 9; }
+  .ab-test__text { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--gap); align-content: start; margin-top: 2.25rem; }
+  .ab-test__text .h3, .ab-test__text > p { grid-column: 1; }
+  .ab-test__text .title-block { grid-column: 2; grid-row: 1 / span 2; }
+
+  .ab-warranty__head { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; align-items: end; }
+  .ab-warranty__head .h2 { grid-column: 1 / -1; }
+  .ab-warranty__figure { grid-row: 2 / span 2; }
+  .ab-warranty__what { margin-bottom: 0; }
+  .ab-warranty__head .button { grid-column: 2; }
+  .ab-warranty__terms { grid-column: 1 / -1; margin-top: 2.5rem; }
+
+  .ab-works__text { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+  .ab-works__visit .h3 { padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .ab-plan { grid-column: 1 / -1; margin: 2.5rem calc(var(--gutter) * -1) 0; }
+}
+
+@media (max-width: 899px) {
+  .ab-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-year:nth-child(3n) .ab-year__chart { margin-right: calc(var(--gap) * -1); }
+  .ab-year:nth-child(2n) .ab-year__chart { margin-right: 0; }
+  .ab-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-process li:nth-child(n + 3) { border-top: 2px solid var(--ink); }
+  .ab-reasons { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+  .ab-reason { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; column-gap: var(--gap); }
+  .ab-reason__stage { grid-row: 1 / span 2; margin: 0; }
+  .ab-routes__half--blue, .ab-routes__half--paper { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+}
+
+@media (max-width: 699px) {
+  /* Room after the last word of a heading on a phone, so nothing sits on top of it. */
+  .section-head > .h2, .ab-hero__text .h1, .ab-warranty__head .h2, .ab-routes__half .h2 { padding-right: 2.5rem; }
+  .ab-hero__text { padding-top: 1rem; }
+  .ab-hero__text .h1 { margin-top: 1.25rem; }
+  .ab-hero__lead { margin-top: 1rem; }
+  .ab-hero__text .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .ab-hero__text .actions .button { padding-inline: 0.5rem; font-size: 0.95rem; }
+  .ab-hero__stage { padding: 1.25rem 1rem 3.75rem; }
+  .ab-hero__stage .fig-label { top: auto; bottom: 0.9rem; left: 1rem; max-width: calc(100% - 2rem); font-size: 0.68rem; }
+  .ab-facts__strip .datastrip__cell, .ab-facts__strip .datastrip__cell:nth-child(2), .ab-facts__strip .datastrip__cell:nth-child(4) { grid-column: span 6; padding-left: 1rem; border-left: 1px solid var(--hair); }
+  .ab-facts__strip .datastrip__cell:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .ab-facts__strip .datastrip__cell:nth-child(n + 3) { border-top: 1px solid var(--hair); }
+  .ab-facts__strip .datastrip__cell:nth-child(2) .figure-xl { font-size: clamp(1.5rem, 17cqi, 2.4rem); }
+
+  /* History: one date a row, the year on the left, a level bar for the installers. */
+  .ab-timeline { grid-template-columns: minmax(0, 1fr); row-gap: 0; border-top: 2px solid var(--ink); }
+  .ab-year { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.5rem; padding: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--hair); }
+  .ab-year > * { grid-column: 2; }
+  .ab-year__date { grid-column: 1; grid-row: 1 / span 4; font-size: 1.9rem; }
+  .ab-year__chart, .ab-year:nth-child(n) .ab-year__chart { order: 5; height: 0.9rem; margin: 0; border: 0; }
+  .ab-year__chart::after { display: none; }
+  .ab-year__bar { top: 0.4rem; bottom: auto; left: 0; width: calc(max(0.02, var(--v)) * 100%); height: 6px; }
+  .ab-year__bar span { display: none; }
+  .ab-year__facts { order: 4; }
+
+  .ab-process { grid-template-columns: minmax(0, 1fr); row-gap: 0; border-top: 0; }
+  .ab-process li, .ab-process li:nth-child(n + 3) { padding: 1.25rem 0 1.5rem 1.75rem; border-top: 0; border-left: 2px solid var(--ink); }
+  .ab-process li::before { top: 1.45rem; left: -7px; }
+
+  .ab-test__text { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ab-test__text .title-block { grid-column: 1; grid-row: auto; }
+  .ab-test .ab-photo-label { bottom: 0.75rem; left: 0.75rem; font-size: 0.68rem; }
+
+  .ab-reason { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ab-reason__stage { grid-row: auto; margin-bottom: 0.4rem; }
+
+  .ab-warranty__head { grid-template-columns: minmax(0, 1fr); }
+  .ab-warranty__figure { grid-row: auto; }
+  .ab-warranty__head .button { grid-column: 1; }
+  .ab-warranty__terms > div { grid-template-columns: minmax(0, 1fr); }
+
+  .ab-works__text { grid-template-columns: minmax(0, 1fr); }
+  .ab-works__visit .h3 { border-top-width: 1px; border-top-color: var(--hair); }
+  .ab-plan { padding: 3.5rem 1rem 1.25rem; }
+  .ab-plan__hint { display: block; }
+  .ab-plan .fig-label { top: 1rem; }
+}

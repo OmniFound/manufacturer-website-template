@@ -1,0 +1,4 @@
+# Files Vercel leaves off the website.
+/.github
+/*.md
+/LICENCE.txt

@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Holmvent: the sector page (offices). Only what this page needs; everything
+   shared is in site.css.
+
+   1. First screen: text and contents, photo, the blue sizing strip
+   2. Sizes by space: the table
+   3. Systems that suit offices: a ruled ledger, one range a row
+   4. Noise in meeting rooms: the blue band and the sound scale
+   5. Running costs: the heat drawing
+   6. Controls
+   7. Featured case study
+   8. Questions
+   9. Quote or installer: the blue band
+   10. Small screens
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/*
+  Text down the left, columns 1 to 5. On the right, the photo runs from the header rule to the
+  screen edge, with the key sizes in a blue strip under it. The whole first screen fills the window.
+*/
+.s-hero {
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: min(calc(100svh - var(--header-h)), 62rem);
+}
+.s-hero__text {
+  grid-column: 1 / span 5; grid-row: 1;
+  display: flex; flex-direction: column;
+  padding-block: 1.5rem 2rem;
+}
+.s-hero__text .h1 { margin-top: clamp(1.5rem, 0.8rem + 1.8vw, 2.25rem); max-width: 11em; }
+.s-hero__answer { margin-top: 1.1rem; max-width: 42ch; }
+.s-hero__text .actions { margin-top: 1.75rem; }
+
+.s-hero__stage {
+  grid-column: 6 / -1; grid-row: 1;
+  min-height: 22rem;
+  margin-right: calc(var(--gutter) * -1);
+}
+.s-hero__stage picture { position: absolute; inset: 0; }
+.s-hero__stage img { object-position: 50% 60%; }
+.s-hero__stage .fig-label { top: auto; bottom: 1.5rem; padding: 0.25rem 0.5rem; background: var(--white); color: var(--ink); }
+
+/* On this page: a ruled list of jump links under the text, level with the blue strip. */
+.s-toc { grid-column: 1 / span 5; grid-row: 2; align-self: end; padding-bottom: 1.35rem; }
+.s-toc__title { padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); font-size: var(--fs-small); font-weight: 600; }
+.s-toc ol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); counter-reset: toc; }
+.s-toc li { counter-increment: toc; border-bottom: 1px solid var(--hair); }
+.s-toc a {
+  display: flex; align-items: baseline; gap: 0.65rem; min-height: 2.6rem; padding: 0.55rem 0;
+  font-size: var(--fs-small); font-weight: 500; text-decoration: none;
+}
+.s-toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: var(--fs-micro); color: var(--blue); }
+.s-toc a:hover { color: var(--blue); text-decoration: underline; }
+
+/* The key sizes: a blue strip of four ruled cells under the photo, to the screen edge. */
+.s-glance {
+  grid-column: 6 / -1; grid-row: 2;
+  margin-right: calc(var(--gutter) * -1);
+  padding: 1.1rem var(--gutter) 1.35rem 1.5rem;
+}
+.s-glance__title { margin-bottom: 0.9rem; font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; }
+.s-glance__cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hair-on-blue); }
+.s-glance__cell { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: 0.9rem 0.75rem 0 1rem; border-left: 1px solid var(--hair-on-blue); container-type: inline-size; }
+.s-glance__cell:first-child { padding-left: 0; border-left: 0; }
+.s-glance dt { min-height: 2.6em; font-size: var(--fs-small); line-height: 1.3; color: var(--on-blue-2); }
+.s-glance dd { display: flex; align-items: baseline; flex-wrap: wrap; }
+.s-glance .figure-xl { font-size: clamp(1.7rem, 22cqi, 3rem); }
+.s-glance .unit { margin-left: 0.4em; font-family: var(--mono); font-size: 0.85rem; }
+.s-glance__note { font-family: var(--mono); font-size: var(--fs-micro); color: var(--on-blue-2); }
+
+/* 2. Sizes by space ------------------------------------------------------- */
+
+.s-sizes { grid-column: 1 / -1; }
+.s-sizes .spec { background: var(--white); }
+.s-sizes .spec caption { background: var(--paper); }
+.s-sizes .spec th, .s-sizes .spec td { padding-block: 1rem; vertical-align: middle; }
+.s-sizes .spec th:first-child { padding-left: 1rem; }
+.s-sizes .spec thead th { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; }
+.s-sizes .spec tbody th { width: 24%; font-weight: 600; letter-spacing: -0.01em; }
+.s-sizes .spec td.s-model { font-family: var(--font); letter-spacing: -0.005em; white-space: normal; min-width: 13rem; }
+.s-model a { color: var(--blue); font-weight: 600; }
+.s-sizes .spec td.is-col { font-size: 1.15rem; font-weight: 500; }
+.s-sizes__rule { grid-column: 1 / span 4; margin-top: 2.25rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.s-sizes__rule .stat__what { color: var(--ink-2); }
+.s-sizes__notes { grid-column: 6 / span 6; display: grid; gap: 0.8rem; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--hair); font-size: var(--fs-small); color: var(--ink-2); max-width: 70ch; }
+
+/* 3. Systems that suit offices -------------------------------------------- */
+
+/* A ledger: one range a row, the photo, when to choose it, then its facts in a title block. */
+.s-systems { grid-column: 1 / -1; border-top: 2px solid var(--ink); }
+.s-system {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start;
+  padding-block: var(--gap);
+  border-bottom: 1px solid var(--ink);
+}
+.s-system__stage { grid-column: 1 / span 4; aspect-ratio: 3 / 2; }
+.s-system__stage picture { position: absolute; inset: 0; }
+.s-system__stage .fig-label { top: auto; bottom: 1.1rem; left: 1.25rem; }
+.s-system__text { grid-column: 5 / span 4; display: grid; gap: 0.75rem; padding-top: 0.4rem; padding-right: 1rem; }
+.s-system__text .h3 { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem); letter-spacing: -0.028em; }
+.s-system__text .h3 a { text-decoration: none; }
+.s-system__text .h3 a:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; }
+.s-system__where { font-family: var(--mono); font-size: var(--fs-small); color: var(--blue); }
+.s-system__text p:last-child { max-width: 44ch; color: var(--ink-2); }
+.s-system__facts { grid-column: 9 / span 4; margin-top: 0.4rem; }
+.s-system:hover .s-system__stage { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* 4. Noise in meeting rooms ----------------------------------------------- */
+
+.s-noise { padding-block: var(--section); }
+.s-noise .grid { row-gap: 0; align-items: center; }
+.s-noise__text { grid-column: 1 / span 5; display: grid; gap: 1.4rem; align-content: start; align-self: start; }
+.s-noise__text .lead { max-width: 34ch; }
+.s-noise__figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; padding-top: 1rem; border-top: 1px solid var(--white); }
+.s-noise__figure .figure-xl { font-size: clamp(3rem, 2rem + 3.4vw, 5.5rem); }
+.s-noise__figure .unit { margin-left: 0.25em; font-size: 0.32em; }
+.s-noise__figure .small { color: var(--on-blue-2); }
+.s-noise__tips { display: grid; border-top: 1px solid var(--hair-on-blue); font-size: var(--fs-small); }
+.s-noise__tips li { padding: 0.75rem 0; border-bottom: 1px solid var(--hair-on-blue); color: var(--on-blue-2); max-width: 52ch; }
+
+/*
+  The sound scale: a ruler from 0 to 70 dB(A), drawn in CSS so it stays sharp and readable at any
+  width. Each mark sits at its value: --v is the value as a share of 70. Holmvent units hang above
+  the line on solid leaders; everyday sounds sit below on dashed ones. On a phone it turns upright.
+*/
+.s-scale { grid-column: 7 / -1; }
+.s-scale__track { position: relative; height: 24rem; margin: 0 0.5rem 0 0.25rem; font-family: var(--mono); }
+.s-scale__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--white); }
+.s-scale__track::after {
+  content: ""; position: absolute; left: -1px; right: -1px; top: calc(50% - 9px); height: 18px;
+  background:
+    linear-gradient(to right, var(--white) 2px, transparent 2px) 0 0 / calc((100% - 2px) / 7) 100% repeat-x,
+    linear-gradient(to right, var(--white) 1px, transparent 1px) 0 5px / calc((100% - 1px) / 14) 8px repeat-x;
+}
+.s-scale__num { position: absolute; left: calc(var(--v) * 100%); top: calc(50% + 0.85rem); transform: translateX(-50%); font-size: var(--fs-micro); color: var(--on-blue-2); }
+
+.s-mark { position: absolute; left: calc(var(--v) * 100%); width: 0; }
+.s-mark::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--white); }
+.s-mark--up { bottom: 50%; height: 4.75rem; }
+.s-mark--down { top: calc(50% + 2.4rem); height: 2.6rem; }
+.s-mark--up.s-mark--tall { height: 8.75rem; }
+.s-mark--down.s-mark--tall { height: 6.25rem; }
+.s-mark--down::before { width: 1px; left: 0; background: repeating-linear-gradient(to bottom, var(--white) 0 5px, transparent 5px 9px); }
+/* A dot where a Holmvent mark meets the scale. */
+.s-mark--up::after { content: ""; position: absolute; left: -7px; bottom: -7px; width: 14px; height: 14px; border: 3px solid var(--blue); border-radius: 50%; background: var(--white); }
+.s-mark__label {
+  position: absolute; left: -1px; z-index: 1;
+  display: grid; gap: 0.15rem;
+  padding: 0.4rem 0.65rem 0.45rem;
+  border: 1px solid var(--white); background: var(--blue); color: var(--on-blue);
+  font-family: var(--font); font-size: 0.85rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+}
+.s-mark__label b { font-family: var(--mono); font-weight: 600; }
+.s-mark--up .s-mark__label { bottom: 100%; }
+.s-mark--down .s-mark__label { top: 100%; border-style: dashed; color: var(--on-blue-2); }
+.s-mark--down .s-mark__label b { color: var(--on-blue); }
+.s-mark--end .s-mark__label { left: auto; right: 0; }
+.s-mark--key .s-mark__label { background: var(--white); color: var(--blue); font-weight: 600; }
+.s-scale__caption { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--hair-on-blue); font-family: var(--mono); font-size: var(--fs-micro); color: var(--on-blue-2); }
+.s-scale__caption .ref { color: var(--on-blue); }
+
+/* 5. Running costs -------------------------------------------------------- */
+
+/* The heat drawing: a white sheet with the measurement grid, two bars on one scale of kWh. */
+.s-energy.stage { grid-column: 1 / span 7; align-self: start; padding: clamp(2rem, 1.4rem + 2vw, 3.25rem) clamp(1.25rem, 0.8rem + 2vw, 3rem) 1.5rem; background: var(--white); }
+.s-energy > * { position: relative; z-index: 2; }
+.s-energy__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.6rem 1rem; padding-bottom: 2.25rem; }
+.s-energy__row--pump { padding-top: 1.25rem; }
+.s-energy__row--pump .s-energy__bar { margin-top: 2.1rem; }
+.s-energy__name { font-size: var(--fs-small); font-weight: 600; }
+.s-energy__out { grid-column: 2; grid-row: 1; font-size: var(--fs-small); color: var(--ink-2); text-align: right; }
+.s-energy__out .mono { display: inline-block; margin-right: 0.15em; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
+.s-energy__row--pump .s-energy__out .mono { color: var(--blue); }
+.s-energy__bar { grid-column: 1 / -1; position: relative; display: flex; width: calc(var(--total) / 5 * 100%); height: 3.5rem; }
+.s-energy__bar > span:not(.s-energy__dim) { display: flex; align-items: center; min-width: 0; padding: 0 0.6rem; overflow: hidden; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; white-space: nowrap; }
+/* Electricity in: an outlined, hatched box, as a section is drawn. */
+.s-energy__in {
+  flex: none; width: calc(1 / var(--total) * 100%);
+  border: 2px solid var(--ink);
+  background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(17, 18, 20, 0.22) 7px 8px), var(--white);
+}
+.s-energy__in span { padding: 0.1rem 0.3rem; background: var(--white); }
+/* Heat taken from the outdoor air: solid blue. */
+.s-energy__air { flex: 1; background: var(--blue); color: var(--on-blue); border: 2px solid var(--blue); }
+/* A dimension line over the heat pump bar, with ticks at both ends. */
+.s-energy__dim { position: absolute; left: 0; right: 0; top: -1.15rem; height: 2px; background: var(--ink); }
+.s-energy__dim::before, .s-energy__dim::after { content: ""; position: absolute; top: -7px; width: 2px; height: 16px; background: var(--ink); transform: rotate(45deg); }
+.s-energy__dim::before { left: 0; }
+.s-energy__dim::after { right: 0; }
+.s-energy__dim span { position: absolute; left: 50%; top: 50%; padding: 0 0.4rem; background: var(--white); font-family: var(--mono); font-size: 0.8rem; font-weight: 600; transform: translate(-50%, -50%); }
+.s-energy__ruler { position: relative; height: 1.9rem; margin-top: 0.25rem; border-top: 1px solid var(--ink); font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+.s-energy__ruler span { position: absolute; top: 0.6rem; left: calc(var(--v) * 100%); transform: translateX(-50%); white-space: nowrap; }
+.s-energy__ruler span::before { content: ""; position: absolute; left: 50%; top: -0.6rem; width: 1px; height: 0.45rem; background: var(--ink); }
+.s-energy__ruler span:first-child { transform: none; }
+.s-energy__ruler span:first-child::before { left: 0; }
+.s-energy__ruler span:last-child { transform: translateX(-100%); }
+.s-energy__ruler span:last-child::before { left: auto; right: 0; }
+.s-energy .caption { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--hair); }
+
+.s-costs__text { grid-column: 9 / -1; display: grid; gap: 1.5rem; align-content: start; }
+.s-costs__text > p { color: var(--ink-2); max-width: 46ch; }
+.s-costs__text .h3 { margin-top: 0.75rem; }
+.s-costs__tips { display: grid; border-top: 1px solid var(--ink); }
+.s-costs__tips li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); padding: 0.75rem 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-small); }
+.s-costs__tips .ref { padding-top: 0.15em; color: var(--blue); }
+
+/* 6. Controls ------------------------------------------------------------- */
+
+.s-controls { --cards: 3; }
+.s-controls .card__stage { aspect-ratio: 16 / 9; }
+.s-controls .card__stage svg { width: 46%; }
+.s-controls .card__body p:not(.card__range) { max-width: 48ch; }
+
+/* 7. Featured case study -------------------------------------------------- */
+
+.s-case { padding-bottom: var(--section); }
+.s-case .grid { align-items: stretch; }
+.s-case__photo { grid-column: 1 / span 7; margin-left: calc(var(--gutter) * -1); min-height: 26rem; }
+.s-case__photo picture { position: absolute; inset: 0; }
+.s-case__label { padding: 0.25rem 0.5rem; background: var(--white); color: var(--ink); left: calc(var(--gutter) + 0.5rem); }
+.s-case__body {
+  grid-column: 8 / -1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.35rem;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem) 0 0 clamp(0rem, 2vw, 2.5rem);
+  border-top: 2px solid var(--ink);
+}
+.s-case__body > p { color: var(--ink-2); max-width: 48ch; }
+.s-case__body .title-block { align-self: stretch; }
+.s-case__body .title-block dd { color: var(--ink); }
+
+/* 8. Questions ------------------------------------------------------------ */
+
+.s-faq__side { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 1rem; padding-right: 2rem; }
+.s-faq__side p { color: var(--ink-2); max-width: 34ch; }
+.s-faq .qa-list { grid-column: 5 / -1; border-top: 0; }
+
+/* 9. Quote or installer --------------------------------------------------- */
+
+.s-band { padding-block: var(--section); }
+.s-band__half { grid-column: span 6; display: grid; gap: 1.4rem; align-content: start; justify-items: start; }
+.s-band__half + .s-band__half { padding-left: var(--gap); border-left: 1px solid var(--white); }
+.s-band__half > p { max-width: 44ch; color: var(--on-blue-2); }
+.s-band__figure { display: block; margin-bottom: 0.5rem; font-family: var(--mono); font-size: var(--fs-figure); font-weight: 500; line-height: 0.95; letter-spacing: -0.055em; color: var(--on-blue); }
+.s-band__form { justify-self: stretch; }
+.s-band__form .inline-form { max-width: 34rem; }
+
+/* 10. Small screens ------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .s-system__stage { grid-column: 1 / span 5; grid-row: span 2; }
+  .s-system__text { grid-column: 6 / span 7; padding-right: 0; }
+  .s-system__facts { grid-column: 6 / span 7; margin-top: 1.25rem; }
+  .s-glance__cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-glance__cell:nth-child(3) { padding-left: 0; border-left: 0; }
+  .s-glance__cell:nth-child(n + 3) { margin-top: 0.9rem; border-top: 1px solid var(--hair-on-blue); }
+  .s-energy.stage { grid-column: 1 / span 7; }
+}
+
+@media (max-width: 1099px) {
+  /* One column: text, photo, then the blue strip. */
+  .s-hero { grid-template-rows: none; min-height: 0; }
+  .s-hero__text { grid-column: 1 / -1; grid-row: auto; padding-bottom: 2rem; }
+  .s-hero__text .h1 { max-width: 14em; }
+  .s-hero__answer { max-width: 52ch; }
+  .s-hero__stage { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; min-height: 0; margin-inline: calc(var(--gutter) * -1); }
+  .s-glance { grid-column: 1 / -1; grid-row: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .s-glance__cells { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .s-glance__cell:nth-child(3) { padding-left: 1rem; border-left: 1px solid var(--hair-on-blue); }
+  .s-glance__cell:nth-child(n + 3) { margin-top: 0; border-top: 0; }
+  .s-toc { grid-column: 1 / -1; grid-row: auto; padding: 2.5rem 0 0; }
+  .s-toc ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .s-sizes__rule { grid-column: 1 / span 5; }
+  .s-sizes__notes { grid-column: 7 / -1; }
+
+  .s-noise__text { grid-column: 1 / -1; }
+  .s-noise__text .lead { max-width: 44ch; }
+  .s-scale { grid-column: 1 / -1; margin-top: 3rem; }
+
+  .s-energy.stage { grid-column: 1 / -1; }
+  .s-costs__text { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); margin-top: 2.5rem; }
+  .s-costs__text > p, .s-costs__text .title-block { grid-column: 1; }
+  .s-costs__text .h3 { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .s-costs__tips { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
+
+  .s-case__photo { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); min-height: 0; aspect-ratio: 16 / 9; }
+  .s-case__body { grid-column: 1 / -1; margin-top: 2rem; padding-left: 0; }
+
+  .s-faq__side { grid-column: 1 / -1; padding-right: 0; margin-bottom: 1.5rem; }
+  .s-faq .qa-list { grid-column: 1 / -1; }
+}
+
+@media (max-width: 899px) {
+  .s-glance__cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-glance__cell:nth-child(3) { padding-left: 0; border-left: 0; }
+  .s-glance__cell:nth-child(n + 3) { margin-top: 0.9rem; border-top: 1px solid var(--hair-on-blue); }
+  .s-toc ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  .s-sizes .spec th:first-child { padding-left: var(--gutter); }
+  .s-sizes .spec tbody th { width: auto; }
+  .s-sizes .spec { min-width: 46rem; }
+  .s-sizes__rule, .s-sizes__notes { grid-column: 1 / -1; }
+  .s-sizes__notes { margin-top: 1.5rem; }
+
+  .s-system__stage { grid-column: 1 / -1; grid-row: auto; }
+  .s-system__text, .s-system__facts { grid-column: 1 / -1; }
+  .s-system__text { padding-top: 1.25rem; }
+  .s-system__facts { margin-top: 1.25rem; }
+  .s-system { padding-block: 1.25rem 2rem; }
+
+  .s-costs__text { grid-template-columns: minmax(0, 1fr); }
+  .s-costs__text > *, .s-costs__text .h3, .s-costs__tips { grid-column: 1; grid-row: auto; }
+  .s-costs__text .h3 { margin-top: 0.5rem; }
+
+  .s-controls { --cards: 1; }
+  .s-controls .card__stage { aspect-ratio: 2 / 1; }
+  .s-controls .card__stage svg { width: 38%; }
+
+  .s-band__half { grid-column: 1 / -1; }
+  .s-band__half + .s-band__half { margin-top: 3rem; padding-top: 2.5rem; padding-left: 0; border-left: 0; border-top: 1px solid var(--white); }
+}
+
+@media (max-width: 699px) {
+  /* Room after the last word of a heading on a phone, so nothing sits on top of it. */
+  .section-head > .h2, .s-hero__text .h1, .s-noise__text .h2, .s-case__body .h2, .s-faq__side .h2, .s-band__half .h2 { padding-right: 2.5rem; }
+  .s-hero__text { padding-top: 1rem; }
+  .s-hero__text .h1 { margin-top: 1.25rem; }
+  .s-hero__answer { margin-top: 1rem; }
+  .s-hero__text .actions { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; }
+  .s-hero__text .actions .button { padding-inline: 0.5rem; font-size: 0.95rem; }
+  .s-hero__stage { aspect-ratio: 4 / 3; }
+  .s-hero__stage .fig-label, .s-case__label { top: auto; bottom: 0.75rem; left: 0.75rem; max-width: calc(100% - 1.5rem); font-size: 0.68rem; }
+  .s-glance { padding-block: 1rem 1.2rem; }
+  .s-glance__cell { padding-right: 0.25rem; }
+
+  .s-energy__name { align-self: center; }
+  .s-energy__air span { white-space: normal; line-height: 1.2; }
+
+  /*
+    The sound scale stands upright on a phone: 70 at the top, 0 at the bottom. Everyday sounds hang
+    to the left of the scale, Holmvent units to the right, each at its own height.
+  */
+  .s-scale__track { --axis: 9.75rem; height: 30rem; margin: 0; }
+  .s-scale__track::before { left: var(--axis); right: auto; top: 0; bottom: 0; width: 2px; height: auto; margin: 0 0 0 -1px; }
+  .s-scale__track::after {
+    left: calc(var(--axis) - 9px); right: auto; top: -1px; bottom: -1px; width: 18px; height: auto;
+    background:
+      linear-gradient(to bottom, var(--white) 2px, transparent 2px) 0 0 / 100% calc((100% - 2px) / 7) repeat-y,
+      linear-gradient(to bottom, var(--white) 1px, transparent 1px) 5px 0 / 8px calc((100% - 1px) / 14) repeat-y;
+  }
+  .s-scale__num { left: auto; right: calc(100% - var(--axis) + 0.9rem); top: calc((1 - var(--v)) * 100%); transform: translateY(-50%); }
+  .s-mark { top: calc((1 - var(--v)) * 100%); bottom: auto; height: 0; }
+  .s-mark::before { top: -1px; bottom: auto; left: 0; width: 100%; height: 2px; }
+  .s-mark--up, .s-mark--up.s-mark--tall { left: var(--axis); width: 1.5rem; height: 0; }
+  .s-mark--down, .s-mark--down.s-mark--tall { left: auto; right: calc(100% - var(--axis) + 2.4rem); width: 0.9rem; height: 0; }
+  .s-mark--down::before, .s-mark--down.s-mark--tall::before { left: 0; width: 100%; height: 1px; background: repeating-linear-gradient(to right, var(--white) 0 4px, transparent 4px 7px); }
+  .s-mark--up::after { left: -7px; top: -7px; bottom: auto; }
+  .s-mark__label { top: 0; bottom: auto; font-size: 0.78rem; padding: 0.3rem 0.5rem 0.35rem; transform: translateY(-50%); }
+  .s-mark--up .s-mark__label { left: 100%; bottom: auto; }
+  .s-mark--down .s-mark__label, .s-mark--end .s-mark__label { left: auto; right: 100%; top: 0; }
+}

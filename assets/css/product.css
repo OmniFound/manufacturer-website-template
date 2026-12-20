@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Holmvent: the product page. Only what this page needs; everything shared
+   is in site.css.
+
+   1. First screen: text, stage, key figures
+   2. Indoor unit dimensions: the drawing sheet
+   3. Inside the Aero: the scroll story
+   4. Full specification
+   5. Outdoor unit: the blue stage
+   6. Where it is used
+   7. How to buy: the blue band
+   8. Questions
+   9. Small screens
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+.p-hero { align-items: stretch; }
+
+.p-hero__text {
+  grid-column: 1 / span 5;
+  display: flex; flex-direction: column;
+  padding-block: 1.5rem 2.25rem;
+}
+.p-hero__text .h1 { margin-top: clamp(1.5rem, 0.8rem + 1.8vw, 2.25rem); max-width: 12em; }
+.p-hero__answer { margin-top: 1.1rem; max-width: 40ch; }
+.p-hero__text .actions { margin-top: 1.75rem; }
+.p-hero__file { margin-top: 1rem; margin-bottom: 2rem; }
+.p-hero__file a { font-weight: 500; }
+.p-hero__text .selector { margin-top: auto; }
+
+/* The stage runs from the header rule to the key figures, and off the right edge of the screen. */
+.p-hero__stage {
+  grid-column: 6 / -1;
+  min-height: clamp(26rem, 18rem + 22vw, 40rem);
+  margin-right: calc(var(--gutter) * -1);
+}
+/*
+  The photo is contained, not cropped, so the whole unit shows at any shape of stage. Its studio
+  grey matches the stage, so the edges disappear; a small zoom from the right fills the space.
+*/
+.p-hero__stage picture { position: absolute; inset: 0; }
+.p-hero__stage picture img { object-fit: contain; object-position: 100% 56%; transform: scale(var(--zoom, 1.16)); transform-origin: 100% 56%; }
+.p-hero__stage .fig-label { top: auto; bottom: 1.5rem; }
+
+/* The key figures: a full-width blue band of six ruled cells, two columns each. */
+.p-strip .datastrip__cell { grid-column: span 2; }
+.p-strip__title { font-size: 1.05rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; }
+.p-strip__code { font-family: var(--mono); font-size: var(--fs-small); color: var(--on-blue-2); }
+
+/* 2. Indoor unit dimensions ----------------------------------------------- */
+
+/*
+  The whole band is the drawing sheet: grey, with the measurement grid over it. Here the strong
+  vertical lines of the grid fall on the twelve columns, so the sheet and the page share one grid.
+*/
+.p-dims { padding-block: var(--section); }
+.p-dims.stage--grid::after {
+  background-image:
+    linear-gradient(to right, var(--grid-ink-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-ink-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px);
+  background-size: calc((100% - var(--gutter) * 2 + var(--gap)) / 12) 100%, 100% 120px, 24px 24px, 24px 24px;
+  background-position: calc(var(--gutter) - var(--gap) / 2) 0, 0 -1px, -1px -1px, -1px -1px;
+}
+.sheet { row-gap: 2rem; align-items: end; }
+/* Front and side view at the same scale: the front is 3:2, the side 1:2, in a 3 to 1 row. */
+.sheet__views { grid-column: 1 / span 9; display: grid; grid-template-columns: 3fr 1fr; gap: 0 var(--gap); }
+.sheet__view { position: relative; }
+.sheet__view figcaption { padding-top: 0.6rem; border-top: 1px solid var(--ink); font-family: var(--mono); font-size: var(--fs-micro); color: var(--ink-2); }
+/* Both views show the middle band of the photo, y 200 to 824, so the drawing is not lost in empty grey. */
+.sheet__front { aspect-ratio: 1536 / 624; position: relative; overflow: hidden; }
+.sheet__front picture { position: absolute; inset: 0; }
+.sheet__front img { width: 100%; height: 100%; object-fit: cover; }
+.sheet__side { aspect-ratio: 512 / 624; position: relative; color: var(--ink); }
+.sheet__side .drawing { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; --ln-w: 2.6; --ln-fine: 1.4; }
+.sheet__aside { grid-column: 10 / -1; display: grid; gap: 1.25rem; padding-bottom: 1.85rem; }
+.sheet__aside p { font-size: var(--fs-small); color: var(--ink-2); max-width: 34ch; }
+
+/* 3. Inside the Aero ------------------------------------------------------ */
+
+/*
+  Without the script, and on phones and tablets, the story is a plain numbered list:
+  each step has its own cropped photo. On a wide screen the script adds .is-live,
+  the photos step aside and one sticky stage carries the call-outs.
+*/
+.story { row-gap: 0; }
+.story__stage { display: none; }
+.story__steps { grid-column: 1 / -1; display: grid; gap: 0; counter-reset: step; }
+.story__step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; padding-block: 2rem; border-top: 1px solid var(--hair); }
+.story__step:first-child { border-top: 1px solid var(--ink); }
+.story__photo { grid-column: 1 / span 5; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper); }
+.story__photo img { width: 100%; height: 100%; object-fit: cover; }
+.story__text { grid-column: 7 / span 5; display: flex; flex-direction: column; gap: 0.9rem; }
+.story__num { font-family: var(--mono); font-size: var(--fs-small); font-weight: 500; color: var(--blue); }
+.story__text p:not(.story__num):not(.story__figure) { max-width: 52ch; color: var(--ink-2); }
+.story__figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; padding-top: 0.9rem; border-top: 1px solid var(--hair); }
+.story__figure .figure-xl { font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); }
+.story__figure .unit { margin-left: 0.3em; }
+.story__figure .small { color: var(--ink-2); }
+
+.story.is-live .story__stage {
+  display: block;
+  grid-column: 5 / -1; grid-row: 1;
+  align-self: start;
+  position: sticky; top: max(1rem, calc(50vh - 22.5vw));
+  margin-right: calc(var(--gutter) * -1);
+}
+.story.is-live .story__figure-box { position: relative; aspect-ratio: 3 / 2; }
+.story.is-live .story__figure-box picture { position: absolute; inset: 0; }
+.story.is-live .story__steps { grid-column: 1 / span 4; grid-row: 1; }
+.story.is-live .story__step { grid-template-columns: minmax(0, 1fr); min-height: 66vh; align-content: center; padding-block: 2.5rem; border-top: 0; }
+.story.is-live .story__step:first-child { min-height: 56vh; align-content: start; padding-top: 1rem; }
+.story.is-live .story__step:last-child { min-height: 60vh; align-content: end; }
+.story.is-live .story__photo { display: none; }
+.story.is-live .story__text { grid-column: 1; padding-right: clamp(0rem, 2vw, 2rem); }
+.story.is-live .story__step { opacity: 0.42; transition: opacity 360ms ease; }
+.story.is-live .story__step.is-active { opacity: 1; }
+
+/* 4. Full specification --------------------------------------------------- */
+
+.p-spec .spec-wrap { grid-column: 1 / -1; }
+.p-spec .spec-notes { grid-column: 1 / span 8; }
+
+/* 5. Outdoor unit --------------------------------------------------------- */
+
+.p-outdoor__facts { grid-column: 1 / span 4; align-self: end; }
+.facts { border-top: 2px solid var(--ink); }
+.facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--hair); }
+.facts dt { font-size: var(--fs-small); color: var(--ink-2); }
+.facts dd { font-family: var(--mono); font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.facts .unit { font-size: 0.55em; }
+.p-outdoor__facts p { margin-top: 1.5rem; font-size: var(--fs-small); color: var(--ink-2); max-width: 40ch; }
+
+.p-outdoor__stage {
+  grid-column: 5 / -1;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 3vw, 3.5rem);
+  margin-right: calc(var(--gutter) * -1);
+  padding: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) clamp(1.5rem, 1rem + 2.5vw, 4rem) clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.p-outdoor__plate { position: relative; z-index: 2; aspect-ratio: 3 / 2; background: var(--paper); }
+.p-outdoor__plate img { width: 100%; height: 100%; object-fit: cover; }
+.p-outdoor__drawing { position: relative; z-index: 2; color: var(--white); --ln-w: 3.2; --ln-fine: 1.6; }
+.p-outdoor__drawing .dims { --dim-w: 2.6; --ext-w: 1.6; }
+
+/* 6. Where it is used ----------------------------------------------------- */
+
+.p-used__figure { display: flex; flex-direction: column; }
+.p-used__figure--wide { grid-column: 1 / span 7; margin-left: calc(var(--gutter) * -1); }
+.p-used__figure--wide picture { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+.p-used__figure--tall { grid-column: 8 / -1; margin-right: calc(var(--gutter) * -1); }
+.p-used__figure--tall picture { position: relative; flex: 1; min-height: 18rem; overflow: hidden; background: var(--paper); }
+.p-used__figure--tall picture img { position: absolute; inset: 0; }
+.p-used__figure img { width: 100%; height: 100%; object-fit: cover; }
+.p-used__figure--tall img { object-position: 62% 50%; }
+.p-used__figure figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; padding-top: 0.85rem; font-size: var(--fs-small); }
+.p-used__figure--wide figcaption { padding-left: var(--gutter); }
+.p-used__figure--tall figcaption { padding-right: var(--gutter); }
+.p-used__figure figcaption .ref { padding-top: 0.2em; }
+.p-used__figure figcaption p { color: var(--ink-2); max-width: 52ch; }
+.p-used__figure figcaption a { grid-column: 2; justify-self: start; color: var(--blue); font-weight: 600; }
+
+/* 7. How to buy ----------------------------------------------------------- */
+
+.p-buy { align-items: stretch; }
+.p-buy__photo { grid-column: 1 / span 5; margin-left: calc(var(--gutter) * -1); position: relative; min-height: 24rem; background: var(--paper); }
+.p-buy__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p-buy__body { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; align-content: start; padding-block: var(--section); }
+.p-buy__body > * { grid-column: 1 / -1; }
+.p-buy__body .h2 { padding-top: clamp(1rem, 0.7rem + 1vw, 1.75rem); border-top: 1px solid var(--white); }
+.p-buy__body .lead { max-width: 40ch; }
+.p-buy__stat { grid-column: 1 / span 3; padding-top: 1rem; border-top: 1px solid var(--hair-on-blue); }
+.p-buy__stat--b { grid-column: 4 / span 3; }
+.p-buy__form { padding-top: 1.5rem; border-top: 1px solid var(--white); }
+.p-buy__form .inline-form { max-width: 34rem; }
+.p-buy__form .field__hint { color: var(--on-blue-2); }
+.p-buy__price { font-size: var(--fs-small); color: var(--on-blue-2); max-width: 52ch; }
+.p-buy__price strong { color: var(--on-blue); font-weight: 600; }
+.p-buy__more { display: grid; gap: 0.6rem; padding-top: 1.25rem; border-top: 1px solid var(--hair-on-blue); font-size: var(--fs-small); }
+.p-buy__more a { font-weight: 600; }
+
+/* 8. Questions ------------------------------------------------------------ */
+
+.p-faq__side { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 1rem; padding-right: 2rem; }
+.p-faq__side p { color: var(--ink-2); max-width: 34ch; }
+.p-faq .qa-list { grid-column: 5 / -1; border-top: 0; }
+
+/* 9. Small screens -------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .p-hero__text { grid-column: 1 / span 6; }
+  .p-hero__stage { grid-column: 7 / -1; --zoom: 1.3; }
+  .story.is-live .callout__label { font-size: 0.8rem; padding: 0.35rem 0.55rem; }
+  .story.is-live .story__steps { grid-column: 1 / span 5; }
+  .story.is-live .story__stage { grid-column: 6 / -1; top: max(1rem, calc(50vh - 20vw)); }
+  .sheet__views { grid-column: 1 / -1; }
+  .sheet__aside { grid-column: 1 / span 8; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--gap); align-items: start; padding-bottom: 0; }
+}
+
+@media (max-width: 1099px) {
+  /* Six key figures: three a row. */
+  .p-strip .datastrip__cell { grid-column: span 4; }
+  .p-strip .datastrip__cell:nth-child(4) { padding-left: 0; border-left: 0; }
+  .p-strip .datastrip__cell:nth-child(n + 4) { border-top: 1px solid var(--hair-on-blue); }
+
+  .p-outdoor__facts { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+  .p-outdoor__facts p { margin-top: 0; padding-top: 1rem; }
+  .p-outdoor__stage { grid-column: 1 / -1; margin-top: 2.5rem; margin-left: calc(var(--gutter) * -1); }
+
+  .p-buy__photo { grid-column: 1 / span 5; }
+  .p-buy__body { grid-column: 6 / -1; }
+
+  .p-faq__side { grid-column: 1 / -1; padding-right: 0; margin-bottom: 1.5rem; }
+  .p-faq .qa-list { grid-column: 1 / -1; }
+}
+
+@media (max-width: 899px) {
+  /* One column: text, then the stage across the full width. */
+  .p-hero__text { grid-column: 1 / -1; padding-bottom: 1.75rem; }
+  .p-hero__text .selector { margin-top: 0; }
+  .p-hero__stage { grid-column: 1 / -1; min-height: 0; aspect-ratio: 4 / 3; margin-inline: calc(var(--gutter) * -1); --zoom: 1.16; }
+  .p-hero__stage img { object-position: 70% 50%; }
+
+  .sheet__aside { grid-column: 1 / -1; }
+
+  .story__photo { grid-column: 1 / span 5; }
+  .story__text { grid-column: 6 / -1; }
+
+  .p-outdoor__stage { grid-template-columns: minmax(0, 1fr); }
+
+  .p-used__figure--wide, .p-used__figure--tall { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); }
+  .p-used__figure--tall { margin-top: 2.5rem; }
+  .p-used__figure--tall picture { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+  .p-used__figure figcaption, .p-used__figure--wide figcaption, .p-used__figure--tall figcaption { padding-inline: var(--gutter); }
+
+  .p-buy__photo { grid-column: 1 / -1; margin-right: calc(var(--gutter) * -1); min-height: 0; aspect-ratio: 3 / 2; }
+  .p-buy__body { grid-column: 1 / -1; padding-block: 2.5rem var(--section); }
+}
+
+@media (max-width: 699px) {
+  .p-hero__text { padding-top: 1rem; }
+  .p-hero__text .h1 { margin-top: 1.25rem; }
+  .p-hero__answer { margin-top: 1rem; }
+  .p-hero__text .actions { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; }
+  .p-hero__text .actions .button { padding-inline: 0.5rem; font-size: 0.95rem; }
+  .p-hero__file { margin-top: 0.9rem; margin-bottom: 1.5rem; }
+  .p-hero__stage .fig-label { bottom: 1rem; }
+
+  /* Six key figures: two a row. */
+  .p-strip .datastrip__cell { grid-column: span 6; padding-block: 1.1rem 1.2rem; }
+  .p-strip .datastrip__cell:nth-child(4) { padding-left: 1rem; border-left: 1px solid var(--hair-on-blue); }
+  .p-strip .datastrip__cell:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .p-strip .datastrip__cell:nth-child(n + 3) { border-top: 1px solid var(--hair-on-blue); }
+
+  .sheet__views { grid-template-columns: 3fr 1fr; }
+  .sheet__aside { grid-template-columns: minmax(0, 1fr); }
+
+  .story__step { padding-block: 1.5rem 2rem; }
+  .story__photo { grid-column: 1 / -1; }
+  .story__text { grid-column: 1 / -1; padding-top: 1.25rem; }
+
+  .facts dd { font-size: 1.4rem; }
+  .p-outdoor__facts { grid-template-columns: minmax(0, 1fr); }
+  .p-outdoor__stage { padding: 4.5rem 1rem 1.75rem; }
+  .p-outdoor__drawing .dims { --dim-w: 4; --ext-w: 2.4; }
+  .p-outdoor__drawing { --ln-w: 4.4; --ln-fine: 2.2; }
+
+  .p-buy__stat, .p-buy__stat--b { grid-column: span 3; }
+}

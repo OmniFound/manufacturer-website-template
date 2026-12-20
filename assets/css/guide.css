@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Holmvent: the sizing guide with its calculator. Only what this page needs;
+   everything shared is in site.css.
+
+   1. First screen: the answer, the byline, the short version
+   2. The calculator: form, plan, result, working, the table without scripts
+   3. The guide: contents, sections, tables, allowances
+   4. The worked example: the blue sheet
+   5. Figures, questions and the author
+   6. Find an installer: the blue band
+   7. Small screens
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+.g-head { align-items: start; padding-block: 1.5rem clamp(1.25rem, 0.8rem + 1vw, 2rem); }
+.g-head__text { grid-column: 1 / span 7; }
+.g-head__text .h1 { margin-top: clamp(1.5rem, 0.8rem + 1.8vw, 2.25rem); max-width: 13em; }
+.g-head__answer { margin-top: 1.1rem; max-width: 54ch; }
+
+/* Who wrote it, who checked it and when: a ruled line of facts, the dates in mono. */
+.byline {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem;
+  max-width: 46rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--hair);
+  font-size: var(--fs-small);
+}
+.byline__mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--blue); color: var(--on-blue); font-family: var(--mono); font-size: 0.85rem; font-weight: 600; }
+.byline__people p:first-child { font-weight: 500; }
+.byline__people p + p { color: var(--ink-2); }
+.byline__people a { color: var(--blue); }
+.byline__dates { font-family: var(--mono); font-size: var(--fs-micro); line-height: 1.6; color: var(--ink-2); text-align: right; }
+
+/* The short version: a ruled list under a strong rule, like a title block. */
+.g-short { grid-column: 9 / -1; margin-top: clamp(2.5rem, 1.5rem + 2.4vw, 3.6rem); border-top: 2px solid var(--ink); }
+.g-short__title { padding: 0.8rem 0 0.7rem; border-bottom: 1px solid var(--ink); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.012em; }
+.g-short__list li { padding: 0.55rem 0; border-bottom: 1px solid var(--hair); font-size: 0.93rem; line-height: 1.4; }
+
+/* 2. The calculator ------------------------------------------------------- */
+
+/* Without scripts the calculator cannot work: the table shows in its place. With them, the other way round. */
+html:not(.js) .calc__form, html:not(.js) [data-calc-live] { display: none; }
+.js .calc__fallback { display: none; }
+.calc [hidden] { display: none; }
+
+.calc { padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+.calc__head.section-head { margin-bottom: clamp(1.1rem, 0.8rem + 0.8vw, 1.6rem); }
+.calc__head.section-head::before { margin-bottom: clamp(0.9rem, 0.6rem + 0.8vw, 1.3rem); }
+.calc__body { align-items: stretch; }
+
+/* The form: real labelled controls, numbers in mono, square edges. */
+.calc__form { grid-column: 1 / span 4; display: grid; gap: 1.05rem; align-content: start; padding-bottom: 0.5rem; }
+.calc__form legend, .calc__form .selector legend { margin-bottom: 0.45rem; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.calc__form .field { gap: 0.45rem; }
+.calc__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.calc__input { position: relative; }
+.calc__input input { min-height: 3.1rem; padding-right: 2.75rem; font-family: var(--mono); font-size: 1.1rem; font-weight: 500; letter-spacing: -0.02em; -moz-appearance: textfield; appearance: textfield; }
+.calc__input input::-webkit-inner-spin-button, .calc__input input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.calc__unit { position: absolute; top: 50%; right: 0.9rem; transform: translateY(-50%); font-family: var(--mono); font-size: var(--fs-small); color: var(--ink-2); pointer-events: none; }
+.calc__form select {
+  min-height: 3.1rem; padding-right: 2.5rem; appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 1.3rem) 55%, calc(100% - 0.95rem) 55%;
+  background-size: 0.36rem 0.36rem; background-repeat: no-repeat;
+}
+/* The segmented choices can hold two lines; their note is the allowance. */
+.calc__choice .selector__face { min-height: 3.5rem; padding: 0.55rem 0.7rem 0.6rem; }
+.calc__choice .selector__name { font-size: 0.92rem; line-height: 1.2; white-space: normal; }
+.calc__choice--measure .selector__face { min-height: 2.9rem; justify-content: center; }
+/* A square tick box. */
+.calc__check { position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; font-size: 0.95rem; font-weight: 500; cursor: pointer; }
+.calc__check input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; border: 1px solid var(--ink); background: var(--white); appearance: none; cursor: pointer; }
+.calc__check input:checked { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px var(--white); }
+.calc__check input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.calc__check-note { margin-left: 0.35rem; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; color: var(--ink-2); }
+
+/* The plan: a grey drawing sheet with the measurement grid, the room drawn to scale on it. */
+.calc__plan { grid-column: 5 / span 5; display: flex; align-items: flex-start; padding: 3.25rem clamp(0.75rem, 1.5vw, 1.75rem) 1.5rem; }
+.calc__plan-box { position: relative; z-index: 2; width: 100%; aspect-ratio: 640 / 560; }
+.plan .plan__floor { fill: var(--white); }
+.plan .plan__wall { fill: none; stroke: var(--ink); stroke-width: 8; }
+.plan .plan__gap { fill: var(--white); }
+.plan .plan__glass { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.plan .plan__door { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.plan .plan__unit { fill: var(--blue); }
+.plan .plan__unit--hidden { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-dasharray: 7 5; }
+.plan .plan__grille { fill: none; stroke: var(--white); stroke-width: 1.6; }
+.plan .plan__grille--duct { fill: var(--white); stroke: var(--blue); stroke-width: 2.4; }
+.plan .plan__air { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-dasharray: 1 8; stroke-linecap: round; }
+.plan .plan__duct { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 7 5; }
+.plan .plan__bar { fill: var(--white); stroke: var(--ink); stroke-width: 1.4; }
+.plan .plan__bar--solid { fill: var(--ink); }
+.plan__note, .plan__scale { position: absolute; z-index: 3; font-family: var(--mono); font-size: var(--fs-micro); line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
+.plan__note { transform: translate(-50%, -50%); }
+.plan__scale { transform: translate(0, -50%); color: var(--ink); }
+/* The unit's name, as a call-out label. */
+.plan__tag { position: absolute; z-index: 3; transform: translate(0, -50%); padding: 0.2rem 0.45rem; background: var(--blue); color: var(--on-blue); font-family: var(--mono); font-size: 0.75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.plan__area { position: absolute; z-index: 3; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.15rem; padding: 0.15rem 0.4rem; background: var(--white); text-align: center; }
+.plan__m2 { font-family: var(--mono); font-size: clamp(1.15rem, 0.8rem + 1vw, 1.8rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.plan__room { font-size: var(--fs-micro); color: var(--ink-2); white-space: nowrap; }
+
+/* The result: the bold part. A blue field with the load as a large figure, then the unit. */
+.calc__result {
+  grid-column: 10 / -1; margin-right: calc(var(--gutter) * -1);
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding: 1.35rem clamp(1.25rem, 0.8rem + 1.4vw, 2.25rem) 1.75rem;
+}
+.calc__result > * { position: relative; z-index: 2; }
+.calc__label { font-size: var(--fs-small); color: var(--on-blue-2); }
+.calc__load { font-family: var(--mono); font-weight: 500; font-size: clamp(3.2rem, 1.8rem + 3.4vw, 5.4rem); line-height: 0.9; letter-spacing: -0.065em; white-space: nowrap; }
+.calc__load .unit { margin-left: 0.22em; font-size: 0.32em; letter-spacing: 0; }
+.calc__watts { font-family: var(--mono); font-size: var(--fs-micro); color: var(--on-blue-2); }
+.calc__rec { display: grid; justify-items: start; gap: 0.4rem; margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--white); }
+.calc__model { font-size: clamp(1.55rem, 1.25rem + 0.9vw, 2.15rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+.calc__code { display: block; margin-top: 0.35rem; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: 0; color: var(--on-blue-2); }
+.calc__spec { font-family: var(--mono); font-size: var(--fs-small); font-weight: 500; }
+.calc__why { max-width: 38ch; font-size: var(--fs-small); color: var(--on-blue-2); }
+.calc__rec .button { margin-top: 0.6rem; }
+.calc__note { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--hair-on-blue); font-size: var(--fs-small); color: var(--on-blue-2); }
+.calc__rec + .calc__note { margin-top: max(1.25rem, auto); }
+.calc__note a { color: var(--on-blue); font-weight: 600; }
+.calc__wait { max-width: 22ch; font-size: var(--fs-lead); line-height: 1.3; }
+.calc__result :focus-visible { outline-color: var(--white); }
+.is-stale { opacity: 0.3; }
+
+/* The working: a real table under the drawing and the result. */
+.calc__working { margin-top: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem); align-items: start; }
+.calc__working-note { grid-column: 1 / span 4; padding-top: 1rem; font-size: var(--fs-small); color: var(--ink-2); max-width: 34ch; }
+.calc__sheet-wrap { grid-column: 5 / -1; }
+.calc__sheet { font-size: 0.92rem; }
+.calc__sheet caption { font-weight: 600; color: var(--ink); }
+.calc__sheet tbody th { width: 26%; }
+.calc__sheet td:nth-child(2) { font-family: var(--font); letter-spacing: 0; }
+.calc__sheet :is(th, td):last-child { text-align: right; }
+.calc__sheet tfoot :is(th, td) { border-top: 2px solid var(--ink); border-bottom: 0; padding-top: 0.9rem; font-weight: 600; }
+.calc__sheet tfoot td:last-child { font-size: 1.15rem; }
+.calc__sheet td:nth-child(3) { color: var(--ink-2); }
+
+/* Without scripts: the reference table in the calculator's place. */
+.calc__fallback { grid-column: 1 / -1; display: grid; gap: 1rem; }
+.calc__fallback > p { max-width: 60ch; font-size: var(--fs-small); color: var(--ink-2); }
+.calc__ref tbody th { width: 16%; }
+.calc__ref td span { display: block; margin-top: 0.15rem; }
+.calc__ref td a { color: var(--blue); font-weight: 600; }
+html:not(.js) .calc__head > p { display: none; }
+
+/* 3. The guide ------------------------------------------------------------ */
+
+.g-body { align-items: start; padding-block: 0 var(--section); }
+
+/* Contents: a ruled list with reference numbers, kept in view beside the guide on a wide screen. */
+.g-toc { grid-column: 1 / span 3; position: sticky; top: 1.5rem; padding-right: 1rem; }
+.g-toc__title { padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); font-size: var(--fs-small); font-weight: 600; }
+.g-toc__list a { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-small); text-decoration: none; }
+.g-toc__list a:hover { color: var(--blue); }
+.g-toc__list .ref { color: var(--ink-2); }
+.g-toc__back { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; color: var(--blue); }
+
+.g-main { grid-column: 4 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 2rem + 2.5vw, 4.75rem); }
+.g-main > * { min-width: 0; }
+/* Each section opens on a strong rule across the column, like a sheet in a manual. */
+.g-sec { padding-top: 1rem; border-top: 2px solid var(--ink); scroll-margin-top: 1.5rem; }
+.g-sec > .h2 { max-width: 22em; margin-bottom: 1.25rem; }
+.g-sec .prose { color: var(--ink); }
+.g-sec .prose a:not(.link) { color: var(--blue); }
+
+/* The method: numbered steps, the number in a blue square. */
+.prose .g-steps { padding-left: 0; list-style: none; counter-reset: step; border-top: 1px solid var(--hair); }
+.g-steps li { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); counter-increment: step; }
+.g-steps li::before { content: counter(step, decimal-leading-zero); align-self: start; display: grid; place-items: center; width: 1.85rem; height: 1.85rem; background: var(--blue); color: var(--on-blue); font-family: var(--mono); font-size: 0.75rem; font-weight: 600; }
+
+/* Room sizes against capacity. */
+.g-table { margin-top: 1.5rem; }
+.g-sizes td:nth-child(2) { font-family: var(--font); letter-spacing: 0; white-space: normal; color: var(--ink-2); }
+.g-sizes td:last-child { white-space: normal; }
+.g-sizes a { color: var(--blue); font-weight: 600; }
+.g-sizes tbody th { width: 18%; font-family: var(--mono); font-weight: 500; }
+
+/* The allowances: the figure set large on the left, what it means on the right. */
+.g-factors { margin-top: 1.5rem; border-top: 2px solid var(--ink); }
+.g-factor { display: grid; grid-template-columns: minmax(10rem, 2fr) minmax(0, 5fr); column-gap: var(--gap); padding: 1.25rem 0 1.4rem; border-bottom: 1px solid var(--hair); }
+.g-factor__value { font-family: var(--mono); font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.9rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; color: var(--blue); }
+.g-factor__text { display: grid; gap: 0.4rem; }
+.g-factor__text p { max-width: 62ch; color: var(--ink-2); }
+
+/* 4. The worked example --------------------------------------------------- */
+
+/* A blue sheet that runs off the right edge: the photo, the room, and the working with its answer. */
+.g-example {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 3vw, 3.5rem); align-items: start;
+  margin-right: calc(var(--gutter) * -1);
+  padding: clamp(2.5rem, 2rem + 2vw, 3.75rem) clamp(1.25rem, 1rem + 2vw, 3.25rem) clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  scroll-margin-top: 1rem;
+}
+.g-example > * { position: relative; z-index: 2; }
+.g-example__photo { grid-column: 1 / -1; }
+.g-example__photo picture { aspect-ratio: 21 / 9; overflow: hidden; background: var(--paper); }
+.g-example__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: none; }
+.g-example__photo .fig-label { position: static; max-width: none; padding-top: 0.75rem; }
+.g-example__body { display: grid; gap: 1rem; justify-items: start; }
+.g-example__body .h2 { margin-bottom: 0.25rem; padding-top: 1rem; border-top: 1px solid var(--white); }
+.g-example__body p { max-width: 52ch; color: var(--on-blue-2); }
+.g-example__body p a { color: var(--on-blue); font-weight: 600; }
+.g-example__body .actions { margin-top: 0.5rem; }
+.g-example__table { width: 100%; border-top: 1px solid var(--white); font-size: 0.92rem; }
+.g-example__table caption { padding-bottom: 0.7rem; caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--on-blue-2); }
+.g-example__table :is(th, td) { padding: 0.6rem 0; border-bottom: 1px solid var(--hair-on-blue); text-align: left; font-weight: 400; vertical-align: baseline; }
+.g-example__table td { padding-left: 1rem; font-family: var(--mono); white-space: nowrap; }
+.g-example__table td:first-of-type { color: var(--on-blue-2); }
+.g-example__table td:last-child { text-align: right; }
+.g-example__table tfoot :is(th, td) { border-top: 2px solid var(--white); border-bottom: 0; font-weight: 600; }
+.g-example__answer { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+.g-example__figure { font-family: var(--mono); font-size: clamp(3rem, 2rem + 3vw, 4.75rem); font-weight: 500; line-height: 0.85; letter-spacing: -0.065em; }
+.g-example__figure .unit { font-size: 0.34em; }
+.g-example__unit { display: grid; gap: 0.2rem; padding-bottom: 0.2rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.g-example__unit span { font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: 0; color: var(--on-blue-2); }
+.g-example :focus-visible { outline-color: var(--white); }
+
+/* 5. Figures, questions and the author ------------------------------------ */
+
+.g-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 3vw, 3.5rem); align-items: start; }
+.g-split .prose li + li { margin-top: 0.5rem; }
+.g-figure picture { aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
+.g-figure img { width: 100%; height: 100%; object-fit: cover; }
+
+.g-faq .qa-list { margin-top: 0.5rem; }
+.g-faq .h2 + .qa-list { border-top: 0; }
+
+/* The author box: a strong rule, her initials in the brand colour, the facts in a ruled list. */
+.g-author { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.3fr); gap: 1.5rem var(--gap); padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+.g-author__who { display: flex; align-items: center; gap: 0.9rem; align-self: start; }
+.g-author__mark { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; background: var(--blue); color: var(--on-blue); font-family: var(--mono); font-size: 1rem; font-weight: 600; }
+.g-author__name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; }
+.g-author__role { font-size: var(--fs-small); color: var(--ink-2); }
+.g-author__bio { font-size: var(--fs-small); color: var(--ink-2); max-width: 46ch; }
+.g-author__facts { font-size: var(--fs-small); border-top: 1px solid var(--hair); }
+.g-author__facts > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--hair); }
+.g-author__facts dt { color: var(--ink-2); }
+
+/* 6. Find an installer ---------------------------------------------------- */
+
+.g-band__grid { align-items: end; row-gap: 2rem; padding-block: var(--section); }
+.g-band__text { grid-column: 1 / span 7; display: grid; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--white); }
+.g-band__text .lead { max-width: 46ch; }
+.g-band__stat { grid-column: 9 / -1; padding-top: 1rem; border-top: 1px solid var(--hair-on-blue); }
+.g-band__form { grid-column: 1 / span 7; display: grid; gap: 1rem; }
+.g-band__form .inline-form { max-width: 36rem; }
+.g-band__more { font-size: var(--fs-small); color: var(--on-blue-2); }
+.g-band__more a { font-weight: 600; }
+
+/* 7. Small screens -------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  /* The form keeps its column; the result goes over the plan beside it. */
+  .calc__form { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+  .calc__result { grid-column: 6 / -1; grid-row: 1; }
+  .calc__plan { grid-column: 6 / -1; grid-row: 2; margin-right: calc(var(--gutter) * -1); }
+  .calc__result .calc__rec { grid-template-columns: minmax(0, 1fr); }
+  .calc__working-note { grid-column: 1 / -1; padding-top: 0; margin-bottom: 0.75rem; max-width: 60ch; }
+  .calc__sheet-wrap { grid-column: 1 / -1; }
+
+  .g-head__text { grid-column: 1 / span 7; }
+  .g-short { grid-column: 8 / -1; }
+  .g-author { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .g-author__facts { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1099px) {
+  /* The contents come above the guide, open, no longer pinned. */
+  .g-toc { grid-column: 1 / -1; position: static; margin-bottom: 2.5rem; padding-right: 0; }
+  .g-toc__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  .g-main { grid-column: 1 / -1; }
+  .g-example { margin-left: calc(var(--gutter) * -1); }
+}
+
+@media (max-width: 899px) {
+  .g-head__text, .g-short { grid-column: 1 / -1; }
+  .g-short { margin-top: 2rem; }
+
+  /* One column: the form, the answer, then the drawing and the working. */
+  .calc__form { grid-column: 1 / -1; grid-row: auto; padding-bottom: 2rem; }
+  .calc__result { order: 1; }
+  .calc__plan { order: 2; }
+  .calc__result { grid-column: 1 / -1; grid-row: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .calc__plan { grid-column: 1 / -1; grid-row: auto; margin-inline: calc(var(--gutter) * -1); padding: 3.25rem var(--gutter) 1.25rem; }
+
+  .g-example { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .g-example__photo picture { aspect-ratio: 3 / 2; }
+  .g-split { grid-template-columns: minmax(0, 1fr); }
+  .g-figure { max-width: 36rem; }
+  .g-factor { grid-template-columns: minmax(0, 1fr); row-gap: 0.5rem; }
+
+  .g-band__text, .g-band__stat, .g-band__form { grid-column: 1 / -1; }
+}
+
+@media (max-width: 699px) {
+  .g-head { padding-top: 1rem; }
+  .g-head__text .h1 { margin-top: 1.25rem; }
+  .byline { grid-template-columns: auto minmax(0, 1fr); }
+  .byline__dates { grid-column: 2; text-align: left; }
+
+  .calc__choice .selector__face { padding-inline: 0.55rem; }
+  .calc__choice .selector__name { font-size: 0.86rem; }
+  .calc__result .calc__rec .button { width: 100%; }
+  .plan__tag { font-size: 0.68rem; padding: 0.12rem 0.3rem; }
+  .plan__m2 { font-size: 1.05rem; }
+  .plan__note, .plan__scale, .plan__room { font-size: 0.62rem; }
+  .plan .plan__wall { stroke-width: 10; }
+
+  .g-toc__list { grid-template-columns: minmax(0, 1fr); }
+  .g-author { grid-template-columns: minmax(0, 1fr); }
+  .g-example__table { font-size: 0.85rem; }
+  .g-example__table td { white-space: normal; }
+  .g-example__table td:last-child { white-space: nowrap; }
+}
